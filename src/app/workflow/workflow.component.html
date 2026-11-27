@@ -1,0 +1,215 @@
+<section class="background-color">
+    <div id="workflow">
+        <div class="placed">
+
+            <div class="workflow-dashboard">
+
+                <header class="terminal-header">
+                    <h2>DEVNEXT<span class="terminal-cursor">_</span></h2>
+                    <span>DEVELOPER ACTIVITY MONITOR</span>
+                </header>
+
+                <div class="terminal-separator"></div>
+
+                <div class="terminal-date">
+                    <span>NOVEMBER 2026</span>
+                    <span class="terminal-clock">00:35:42</span>
+                </div>
+
+                <div class="terminal-separator"></div>
+
+                <div class="terminal-status">
+
+                    <div class="terminal-row">
+                        <span>HOME SERVER</span>
+                        <span class="status-active">● ONLINE</span>
+                    </div>
+
+                    <div class="terminal-row">
+                        <span>SESSION</span>
+                        <span class="status-active">[ ACTIVE ]</span>
+                    </div>
+
+                    <div class="terminal-row">
+                        <span>PROJECT</span>
+                        <span>JOIN-ANGULAR</span>
+                    </div>
+
+                    <div class="terminal-row">
+                        <span>SESSION TIME</span>
+                        <span>01:37:24</span>
+                    </div>
+
+                </div>
+
+                <div class="terminal-separator"></div>
+
+                <div class="terminal-statistics">
+
+                    <div class="statistics-row">
+                        <span>STATISTICS</span>
+                        <span>WEEK</span>
+                        <span>TOTAL</span>
+                    </div>
+
+                    <div class="statistics-row">
+                        <span>COMMITS</span>
+                        <span>24</span>
+                        <span>284</span>
+                    </div>
+
+                    <div class="statistics-row">
+                        <span>SESSIONS</span>
+                        <span>12</span>
+                        <span>142</span>
+                    </div>
+
+                    <div class="statistics-row">
+                        <span>HOURS</span>
+                        <span>28h 14m</span>
+                        <span>386h 12m</span>
+                    </div>
+
+                </div>
+
+                <div class="terminal-separator"></div>
+
+                <footer class="terminal-footer">
+                    <span>LAST SYNC: 00:35:40</span>
+                    <span>DEVNEXT<span class="terminal-cursor">_</span></span>
+                </footer>
+
+            </div>
+
+            <div class="workflow-git">
+
+                <header class="terminal-header">
+                    <h2>GIT LOG<span class="terminal-cursor">_</span></h2>
+                    <span class="status-active">● DEVELOPER ONLINE</span>
+                </header>
+
+                <div class="terminal-separator"></div>
+
+                <div class="terminal-last-commit">
+
+                    <div class="terminal-row">
+                        <span>LAST COMMIT</span>
+                        <span>26.11.2026</span>
+                    </div>
+
+                    <div class="terminal-row">
+                        <span></span>
+                        <span>23:48:12</span>
+                    </div>
+
+                </div>
+
+                <div class="terminal-separator"></div>
+
+                <div class="contributions">
+
+                    <span>CONTRIBUTIONS / 2026</span>
+
+                    <div class="calendar-scroll">
+
+                        <div class="calendar">
+
+                            <div class="calendar-months">
+                                <span>JAN</span>
+                                <span>FEB</span>
+                                <span>MAR</span>
+                                <span>APR</span>
+                                <span>MAY</span>
+                                <span>JUN</span>
+                                <span>JUL</span>
+                                <span>AUG</span>
+                                <span>SEP</span>
+                                <span>OCT</span>
+                                <span>NOV</span>
+                                <span>DEC</span>
+                            </div>
+
+                            <div class="calendar-grid">
+
+                                @for (week of calendarWeeks; track $index) {
+
+                                <div class="calendar-week">
+
+                                    @for (day of week; track $index) {
+                                    <div class="calendar-day" [attr.data-level]="day">
+                                    </div>
+                                    }
+
+                                </div>
+
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="calendar-legend">
+                        <span>LESS</span>
+                        <div class="calendar-day" data-level="0"></div>
+                        <div class="calendar-day" data-level="1"></div>
+                        <div class="calendar-day" data-level="2"></div>
+                        <div class="calendar-day" data-level="3"></div>
+                        <div class="calendar-day" data-level="4"></div>
+                        <span>MORE</span>
+                    </div>
+
+                </div>
+
+                <div class="terminal-separator"></div>
+
+                <div class="terminal-commits">
+
+                    <div class="terminal-search">
+                        <input type="search" placeholder="Search commits..." aria-label="Search commits">
+                    </div>
+
+                    <div class="activity-log">
+
+                        <div class="activity-entry">
+                            <span class="commit-date">26.11.2026 / 23:48:12</span>
+                            <span>session: end</span>
+                            <span class="commit-message">
+                                implement board search functionality
+                            </span>
+                        </div>
+
+                        <div class="activity-entry">
+                            <span class="commit-date">26.11.2026 / 21:14:08</span>
+                            <span>session: start</span>
+                            <span class="commit-message">
+                                board search functionality
+                            </span>
+                        </div>
+
+                        <div class="activity-entry">
+                            <span class="commit-date">26.11.2026 / 17:23:41</span>
+                            <span>feat(board)</span>
+                            <span class="commit-message">
+                                improve board layout and styling
+                            </span>
+                        </div>
+
+                        <div class="activity-entry">
+                            <span class="commit-date">26.11.2026 / 15:18:24</span>
+                            <span>session: start</span>
+                            <span class="commit-message">
+                                search component improvements
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>

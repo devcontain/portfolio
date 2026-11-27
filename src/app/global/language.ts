@@ -45,6 +45,7 @@ export class Language {
         navleft: 'About Me',
         navmid: 'Skills',
         navright: 'Projects',
+        navworkflow: 'Workflow',
 
         buttonleft: 'View My Work',
         buttonright: 'Contact Me',
@@ -87,6 +88,7 @@ export class Language {
         navleft: 'Über mich',
         navmid: 'Skills',
         navright: 'Projekte',
+        navworkflow: 'Arbeitsablauf',
 
         buttonleft: 'Arbeiten',
         buttonright: 'Kontakt',

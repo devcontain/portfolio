@@ -1,6 +1,6 @@
 <section>
 
-    <div class="contentmax">
+    <div class="contentmax" id="workflow">
 
         <input class="checkbox" type="checkbox" id="toggle_button" [(ngModel)]="isChecked">
         <label for="toggle_button" class="toggle_button">
@@ -31,6 +31,10 @@
                 </a>
                 <a (click)="scrollToId('projects')" (click)="backgroundClick()">
                     {{ languageService.currentHeader.navright }}
+                    <img src="../../../../assets/img/point_green.png">
+                </a>
+                <a (click)="scrollToId('workflow')" (click)="backgroundClick()">
+                    {{ languageService.currentHeader.navworkflow }}
                     <img src="../../../../assets/img/point_green.png">
                 </a>
             </nav>
