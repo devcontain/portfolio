@@ -1,10 +1,6 @@
 @use '../scss_global/global.style' as *;
 
-$terminal-bg: #000000;
-$terminal-fg: #9ab992;
-$terminal-muted: #799373;
-$terminal-line: #394a35;
-$terminal-active: #b9e8a4;
+$terminal-muted: #9a9a9a;
 
 section.background-color {
     @include display(flex, center, center, row);
@@ -12,439 +8,695 @@ section.background-color {
 }
 
 #workflow {
-    @include display(flex, center, center, row);
+    @include display(flex, flex-start, stretch, column);
     max-width: 1920px;
     min-height: 100%;
     width: 100%;
+    box-sizing: border-box;
     color: $c-fg;
     cursor: default;
-    padding-top: 164px;
-    padding-bottom: 164px;
+    padding: 164px 112px;
     background-color: $c-bg;
-
-    >div.placed {
-        @include display(flex, space-around, flex-start, row);
-        width: 100%;
-        height: auto;
-    }
 }
 
-.workflow-dashboard,
-.workflow-git {
-    @include display(flex, flex-start, stretch, column);
-    width: 568px;
-    min-width: 0;
-    box-sizing: border-box;
-    padding: 32px;
-    background-color: $terminal-bg;
-    border-radius: 30px;
-    border: 1px solid $c-accent;
-    color: $terminal-fg;
-    font-family: 'VT323', monospace;
-    font-size: 24px;
-    font-weight: 400;
-}
-
-.workflow-git {
-    margin-top: 64px;
-}
-
-.terminal-header {
+.workflow-header {
+    @include display(flex, flex-start, flex-start, column);
+    width: 100%;
+    gap: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid $c-accent;
 
     >h2 {
         margin: 0;
-        font-size: 48px;
-        font-weight: 400;
-        letter-spacing: 6px;
+        font-size: 64px;
+        font-weight: 700;
+        color: $c-accent;
     }
 
-    >span {
-        font-size: 20px;
-        letter-spacing: 2px;
-    }
-}
-
-.terminal-separator {
-    width: 100%;
-    margin: 20px 0;
-    border-bottom: 1px dashed $terminal-line;
-}
-
-.terminal-date {
-    @include display(flex, center, flex-start, column);
-    gap: 8px;
-}
-
-.terminal-clock {
-    font-size: 64px;
-    line-height: 64px;
-    letter-spacing: 4px;
-    font-variant-numeric: tabular-nums;
-}
-
-.terminal-status,
-.terminal-last-commit {
-    @include display(flex, center, stretch, column);
-    gap: 8px;
-}
-
-.terminal-row {
-    @include display(flex, space-between, center, row);
-    gap: 16px;
-
-    >span:last-child {
-        text-align: right;
-        overflow-wrap: anywhere;
+    >p {
+        margin: 0;
+        font-size: 18px;
+        color: $c-fg;
     }
 }
 
-.status-active {
-    color: $terminal-active;
-}
-
-.status-offline {
-    color: #ce7777;
-}
-
-.terminal-statistics {
-    @include display(flex, center, stretch, column);
-    gap: 8px;
-}
-
-.statistics-row {
+.workflow-status {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 120px 120px;
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 48px;
+    padding: 32px 0;
+    border-bottom: 1px solid $c-accent;
+}
 
-    >span:not(:first-child) {
-        text-align: right;
+.server-status {
+    @include display(flex, flex-start, center, row);
+    gap: 32px;
+
+    >h3 {
+        margin: 0;
+        font-size: 42px;
+        font-weight: 400;
+        letter-spacing: 3px;
     }
 }
 
-.terminal-footer {
-    @include display(flex, space-between, center, row);
+.vertical-separator {
+    width: 1px;
+    height: 40px;
+    flex-shrink: 0;
+    background-color: rgba($c-accent, 0.6);
+}
+
+.status-online {
+    @include display(flex, flex-start, center, row);
     gap: 12px;
     font-size: 18px;
-    color: $terminal-muted;
+    letter-spacing: 1px;
+    white-space: nowrap;
 }
 
-/* CONTRIBUTION CALENDAR */
+.status-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: $c-accent;
+    animation: status-pulse 2s ease-out infinite;
+
+    &.inactive {
+        box-sizing: border-box;
+        background-color: transparent;
+        border: 1px solid $terminal-muted;
+        animation: none;
+    }
+}
+
+@keyframes status-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba($c-accent, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 7px rgba($c-accent, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba($c-accent, 0);
+    }
+}
+
+.current-project {
+    @include display(flex, center, end, column);
+    gap: 8px;
+    padding-left: 48px;
+
+    >span {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    >h4 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 600;
+    }
+}
 
 .contributions {
     @include display(flex, flex-start, stretch, column);
-    gap: 12px;
+    gap: 24px;
+    padding: 32px 0;
+    border-bottom: 1px solid $c-accent;
+}
+
+.contributions-header {
+    @include display(flex, space-between, center, row);
+    gap: 16px;
+    margin-bottom: 24px;
+
+    >h3 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 400;
+        letter-spacing: 2px;
+    }
+
+    >span {
+        font-size: 16px;
+        color: $terminal-muted;
+        white-space: nowrap;
+    }
 }
 
 .calendar-scroll {
     width: 100%;
     overflow-x: auto;
     scrollbar-width: thin;
-    scrollbar-color: $terminal-line $terminal-bg;
+    scrollbar-color: $c-accent $c-bg;
+
+    >.calendar {
+        margin: 0 auto;
+    }
 }
 
 .calendar {
     width: 100%;
-    min-width: 480px;
+    max-width: 1000px;
+    min-width: 640px;
 }
 
 .calendar-months {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 2px;
+    gap: 4px;
     font-size: 14px;
-    padding-bottom: 8px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+
+    >span {
+        white-space: nowrap;
+    }
 }
 
 .calendar-grid {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    gap: 2px;
+    gap: 4px;
     width: 100%;
 }
 
 .calendar-week {
-    @include display(flex, flex-start, stretch, column);
-    gap: 2px;
+    display: grid;
+    grid-template-rows: repeat(7, auto);
+    align-content: start;
+    gap: 4px;
+    min-width: 0;
 }
 
 .calendar-day {
+    display: block;
+    box-sizing: border-box;
     width: 100%;
+    height: auto;
     aspect-ratio: 1 / 1;
-    border-radius: 2px;
-    background-color: #17221a;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background-color: rgba($c-accent, 0.06);
 
     &[data-level="0"] {
-        background-color: #17221a;
+        background-color: rgba($c-accent, 0.06);
     }
 
     &[data-level="1"] {
-        background-color: #25482c;
+        background-color: rgba($c-accent, 0.20);
     }
 
     &[data-level="2"] {
-        background-color: #386c40;
+        background-color: rgba($c-accent, 0.40);
     }
 
     &[data-level="3"] {
-        background-color: #598d50;
+        background-color: rgba($c-accent, 0.65);
     }
 
     &[data-level="4"] {
-        background-color: #9ab992;
+        background-color: $c-accent;
+    }
+
+    &.calendar-empty {
+        visibility: hidden;
+    }
+}
+
+button.calendar-day {
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-expanded="true"] {
+        border-color: $c-fg;
+        outline: none;
     }
 }
 
 .calendar-legend {
-    @include display(flex, flex-end, center, row);
-    gap: 4px;
+    @include display(flex, flex-start, center, row);
+    gap: 6px;
     font-size: 14px;
+    margin-top: 8px;
 
     >.calendar-day {
-        width: 10px;
-        height: 10px;
+        width: 16px;
+        height: 16px;
+    }
+
+    >span:first-child {
+        margin-right: 8px;
+    }
+
+    >span:last-child {
+        margin-left: 8px;
     }
 }
 
-/* COMMIT SEARCH */
-
-.terminal-commits {
-    @include display(flex, flex-start, stretch, column);
-    gap: 16px;
+.workflow-footer {
+    @include display(flex, space-between, flex-start, row);
+    gap: 32px;
+    padding-top: 28px;
 }
 
-.terminal-search {
-    width: 100%;
-
-    >input {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 10px 12px;
-        background-color: $terminal-bg;
-        border: 1px solid $terminal-line;
-        border-radius: 6px;
-        color: $terminal-fg;
-        font-family: 'VT323', monospace;
-        font-size: 22px;
-        outline: none;
-
-        &::placeholder {
-            color: $terminal-muted;
-        }
-
-        &:focus {
-            border-color: $terminal-fg;
-        }
-    }
+.latest-session,
+.current-session {
+    @include display(flex, flex-start, flex-start, column);
+    gap: 12px;
 }
 
-/* COMMIT LOG */
-
-.activity-log {
-    @include display(flex, flex-start, stretch, column);
-    gap: 16px;
-    height: 260px;
-    overflow-y: auto;
-    padding-right: 12px;
-    scrollbar-width: thin;
-    scrollbar-color: $terminal-line $terminal-bg;
+.current-session {
+    align-items: flex-end;
 }
 
-.activity-entry {
-    @include display(flex, flex-start, stretch, column);
-    flex-shrink: 0;
-    gap: 4px;
-    font-size: 22px;
-    overflow-wrap: anywhere;
-    padding-bottom: 12px;
-    border-bottom: 1px dashed $terminal-line;
-
-    &:last-child {
-        border-bottom: none;
-    }
-}
-
-.commit-date {
+.session-label {
     font-size: 16px;
-    color: $terminal-muted;
 }
 
-.commit-message {
-    margin-left: 16px;
-    font-size: 20px;
-    color: $terminal-muted;
-}
+.session-details {
+    @include display(flex, flex-start, center, row);
+    gap: 24px;
+    min-height: 32px;
+    font-size: 16px;
 
-/* TERMINAL CURSOR */
-
-.terminal-cursor {
-    animation: blink 1s step-end infinite;
-}
-
-@keyframes blink {
-    50% {
-        opacity: 0;
+    >.vertical-separator {
+        height: 28px;
     }
 }
 
-/* RESPONSIVE */
+.session-time {
+    font-size: 28px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.session-date {
+    color: $terminal-muted;
+    white-space: nowrap;
+}
+
+.session-active {
+    @include display(flex, flex-start, center, row);
+    gap: 12px;
+    color: $c-accent;
+}
+
+.session-inactive {
+    @include display(flex, flex-start, center, row);
+    gap: 12px;
+    color: $terminal-muted;
+
+    >strong {
+        font-size: 24px;
+        font-weight: 600;
+    }
+}
+
+.activity-tooltip {
+    position: fixed;
+    z-index: 100;
+    @include display(flex, flex-start, stretch, column);
+    gap: 12px;
+    width: 280px;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+    padding: 16px;
+    border: 1px solid $c-accent;
+    border-radius: 8px;
+    background-color: $c-bg;
+    color: $c-fg;
+    pointer-events: none;
+    font-size: 14px;
+    line-height: 1.5;
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: var(--tooltip-arrow-x, 50%);
+        bottom: -10px;
+        margin-left: -10px;
+        border-top: 10px solid $c-accent;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: var(--tooltip-arrow-x, 50%);
+        bottom: -8px;
+        margin-left: -9px;
+        border-top: 9px solid $c-bg;
+        border-left: 9px solid transparent;
+        border-right: 9px solid transparent;
+    }
+
+    &.tooltip-below {
+
+        &::before {
+            top: -10px;
+            bottom: auto;
+            border-top: 0;
+            border-bottom: 10px solid $c-accent;
+        }
+
+        &::after {
+            top: -8px;
+            bottom: auto;
+            border-top: 0;
+            border-bottom: 9px solid $c-bg;
+        }
+    }
+}
+
+.tooltip-date {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.tooltip-separator {
+    width: 100%;
+    border-bottom: 1px solid $c-accent;
+}
+
+.tooltip-details {
+    @include display(flex, flex-start, flex-start, column);
+    gap: 4px;
+}
+
+.tooltip-project {
+    color: $c-accent;
+}
 
 @include respond(1450px) {
 
     #workflow {
-        padding-top: 64px;
-        padding-bottom: 64px;
+        padding: 96px 64px;
+    }
 
-        >div.placed {
-            flex-direction: column;
-            align-items: center;
-            gap: 64px;
+    .workflow-status {
+        gap: 32px;
+    }
+
+    .server-status {
+        gap: 24px;
+
+        >h3 {
+            font-size: 36px;
         }
     }
 
-    .workflow-dashboard,
-    .workflow-git {
-        width: 702px;
+    .status-online {
+        font-size: 16px;
     }
 
-    .workflow-git {
-        margin-top: 0;
+    .current-project {
+        padding-left: 32px;
     }
 
-    .activity-log {
-        height: 320px;
+    .session-details {
+        gap: 16px;
+    }
+}
+
+@include respond(1200px) {
+
+    #workflow {
+        padding: 64px 48px;
+    }
+
+    .server-status {
+        gap: 16px;
+
+        >h3 {
+            font-size: 32px;
+        }
+    }
+
+    .status-online {
+        font-size: 14px;
+        letter-spacing: 0;
+    }
+
+    .current-project {
+
+        >span {
+            font-size: 14px;
+        }
+
+        >h4 {
+            font-size: 22px;
+        }
+    }
+
+    .contributions-header {
+
+        >h3 {
+            font-size: 22px;
+        }
+    }
+
+    .session-details {
+        font-size: 14px;
+    }
+
+    .session-time {
+        font-size: 24px;
     }
 }
 
 @include respond(950px) {
 
-    .workflow-dashboard,
-    .workflow-git {
-        width: 602px;
+    #workflow {
+        padding: 64px 32px;
+    }
+
+    .workflow-header {
+
+        >h2 {
+            font-size: 56px;
+        }
+    }
+
+    .workflow-status {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .server-status {
+        justify-content: space-between;
+
+        >.vertical-separator {
+            display: none;
+        }
+    }
+
+    .current-project {
+        padding-left: 0;
+        border-left: none;
+    }
+
+    .session-details {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+
+        >.vertical-separator {
+            display: none;
+        }
+    }
+
+    .current-session {
+
+        .session-details {
+            align-items: flex-end;
+        }
     }
 }
 
 @include respond(700px) {
 
-    .workflow-dashboard,
-    .workflow-git {
-        width: 502px;
-        font-size: 22px;
-    }
+    .contributions-header {
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 8px;
 
-    .statistics-row {
-        grid-template-columns: minmax(0, 1fr) 100px 100px;
-    }
-
-    .terminal-header {
-
-        >h2 {
-            font-size: 42px;
+        >h3 {
+            font-size: 20px;
+            letter-spacing: 1px;
         }
 
         >span {
-            font-size: 18px;
+            font-size: 14px;
         }
     }
 
-    .terminal-clock {
-        font-size: 54px;
+    .calendar-months,
+    .calendar-grid,
+    .calendar-week {
+        gap: 3px;
+    }
+
+    .calendar-months {
+        font-size: 12px;
+    }
+
+    .workflow-footer {
+        gap: 16px;
     }
 }
 
 @include respond(590px) {
 
-    .workflow-dashboard,
-    .workflow-git {
-        width: 452px;
-        font-size: 20px;
+    #workflow {
+        padding: 48px 24px;
     }
 
-    .terminal-header {
+    .workflow-header {
+        gap: 16px;
+        padding-bottom: 24px;
 
         >h2 {
-            font-size: 36px;
+            font-size: 48px;
         }
 
-        >span {
+        >p {
             font-size: 16px;
+        }
+    }
+
+    .workflow-status {
+        padding: 24px 0;
+    }
+
+    .server-status {
+
+        >h3 {
+            font-size: 28px;
             letter-spacing: 1px;
         }
     }
 
-    .statistics-row {
-        grid-template-columns: minmax(0, 1fr) 85px 95px;
+    .status-online {
         gap: 8px;
+        font-size: 12px;
     }
 
-    .terminal-footer {
-        font-size: 16px;
+    .current-project {
+
+        >h4 {
+            font-size: 20px;
+        }
     }
 
-    .activity-entry {
-        font-size: 20px;
+    .contributions {
+        padding: 24px 0;
+        gap: 16px;
     }
 
-    .commit-message {
-        font-size: 18px;
+    .session-label {
+        font-size: 14px;
+    }
+
+    .session-date {
+        font-size: 12px;
+    }
+
+    .session-time {
+        font-size: 22px;
     }
 }
 
 @include respond(490px) {
-
     #workflow {
-        padding-top: 48px;
-        padding-bottom: 48px;
+        padding: 48px 16px;
+    }
 
-        >div.placed {
-            gap: 32px;
+    .workflow-header {
+        >h2 {
+            font-size: 42px;
         }
     }
 
-    .workflow-dashboard,
-    .workflow-git {
-        width: calc(100% - 32px);
-        max-width: 360px;
-        padding: 24px;
-        font-size: 18px;
-    }
-
-    .terminal-clock {
-        font-size: 48px;
-    }
-
-    .terminal-row {
+    .server-status {
         gap: 8px;
+
+        >h3 {
+            font-size: 26px;
+        }
     }
 
-    .statistics-row {
-        grid-template-columns: minmax(0, 1fr) auto auto;
-        gap: 8px;
+    .status-dot {
+        width: 8px;
+        height: 8px;
     }
 
-    .terminal-footer {
-        font-size: 14px;
+    .contributions-header {
+        >h3 {
+            font-size: 18px;
+        }
     }
 
-    .terminal-separator {
-        margin: 16px 0;
+    .calendar-legend {
+        font-size: 12px;
+
+        >.calendar-day {
+            width: 12px;
+            height: 12px;
+        }
     }
 
-    .activity-log {
-        height: 260px;
+    .session-details {
+        font-size: 12px;
     }
 
-    .terminal-search {
+    .session-active {
+        gap: 6px;
+    }
 
-        >input {
+    .session-time {
+        font-size: 20px;
+    }
+
+    .session-inactive {
+        >strong {
             font-size: 18px;
         }
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@include respond(350px) {
 
-    .terminal-cursor {
+    .server-status {
+        flex-wrap: wrap;
+    }
+
+    .workflow-footer {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .current-session {
+        align-items: flex-start;
+
+        .session-details {
+            align-items: flex-start;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .status-dot {
         animation: none;
     }
 }
