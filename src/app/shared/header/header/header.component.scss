@@ -49,7 +49,6 @@ section {
         >div.second {
             @include display(flex, end, center, row);
             z-index: 100;
-            translate: -50% 0;
         }
     }
 }
@@ -126,7 +125,6 @@ input[type="radio"].toggle {
 .toggle_button {
     @include display(none, space-between, null, column);
     @include position(relative, 9999, 23px, 30px);
-    translate: 50% 0;
 
     &:hover {
         cursor: pointer;
@@ -200,5 +198,19 @@ nav {
 
     .toggle_button {
         display: flex;
+    }
+}
+
+@media (max-width: 500px) {
+    section {
+        >div.contentmax {
+            >div.second {
+                translate: -50% 0;
+            }
+
+            >label.toggle_button {
+                translate: 50% 0;
+            }
+        }
     }
 }
