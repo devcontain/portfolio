@@ -1,19 +1,19 @@
 @use '../../../scss_global/global.style' as *;
 
 section {
-    @include display(flex, space-around, center, row);
+    @include display(flex, center, center, row);
     @include position(absolute, null, 98px, 100%);
     color: $c-fg;
-    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 13.56%, rgba(0, 0, 0, 0.6) 84.01%);
+    background: linear-gradient(0deg,
+            rgba(0, 0, 0, 0) 13.56%,
+            rgba(0, 0, 0, 0.6) 84.01%);
 
     >div.contentmax {
-        @include display(flex, space-around, center, row);
-        width: 100%;
-        max-width: 1920px;
+        @include display(flex, space-between, center, row);
 
         >div.menu {
             @include display(flex, start, center, row);
-            @include position(null, 99, null, 668px);
+            z-index: 99;
             gap: 24px;
 
             nav {
@@ -25,7 +25,6 @@ section {
                     @include display(flex, center, center, column);
                     font-family: var(--ff-fira);
                     font-size: 20px;
-
                     color: $c-fg;
                     text-decoration: none;
                     margin-top: 6px;
@@ -34,23 +33,23 @@ section {
                     >img {
                         visibility: hidden;
                     }
-                }
 
-                >a:hover {
-                    cursor: pointer;
-                    color: $c-accent;
-                }
+                    &:hover {
+                        cursor: pointer;
+                        color: $c-accent;
 
-                >a:hover img {
-                    background: url('../../../../assets/img/point_green.png') no-repeat center/contain;
-                    visibility: visible;
+                        img {
+                            visibility: visible;
+                        }
+                    }
                 }
             }
         }
 
         >div.second {
             @include display(flex, end, center, row);
-            @include position(null, 100, null, 568px);
+            z-index: 100;
+            translate: -50% 0;
         }
     }
 }
@@ -126,15 +125,14 @@ input[type="radio"].toggle {
 
 .toggle_button {
     @include display(none, space-between, null, column);
-    @include position(absolute, 9999, 23px, 30px);
-    top: 40px;
-    right: 25px;
+    @include position(relative, 9999, 23px, 30px);
+    translate: 50% 0;
 
     &:hover {
         cursor: pointer;
 
         .bar {
-            background-color: $c-accent
+            background-color: $c-accent;
         }
     }
 }
@@ -154,94 +152,53 @@ nav {
     border-radius: 100px;
 }
 
-/* Responsive */
-@include respond(1400px) {
-    section>div.contentmax {
-        justify-content: center;
-
-        >div.menu,
-        >div.second {
-            width: 40%;
-        }
-    }
-}
+/* RESPONSIVE */
 
 @include respond(1000px) {
-    #toggle_button:checked~.menu nav {
-        display: flex;
-    }
 
     #toggle_button:checked~.menu {
         display: flex;
     }
 
-    section {
-        justify-content: start;
+    #toggle_button:checked~.menu nav {
+        display: flex;
+    }
 
+    section {
         >div.contentmax {
-            @include display(flex, center, center, column);
+            @include display(flex, space-between, center, row-reverse);
+
             >div.menu {
                 @include display(none, center, center, row);
                 @include position(fixed, 9999999999, 100%, 100%);
-                left: 0;
-                right: 0;
-                top: 0;
-                bottom: 0;
+                inset: 0;
                 background-color: rgba(6, 21, 19, 0.76);
-            }
 
-            >div.menu nav {
-                display: none;
-                height: min-content;
-                width: 300px;
-
-                @include display(flex, center, center, column);
-                position: fixed;
-                top: 100px;
-                right: 8px;
-                padding: 24px 0;
-                background: linear-gradient(55.22deg, $c-bg 36.26%, #08463B 93.28%);
-                border-radius: 30px;
-                border: 1px solid $c-accent;
+                nav {
+                    @include display(flex, center, center, column);
+                    height: min-content;
+                    width: 300px;
+                    max-width: calc(100% - 2 * var(--section-padding-x));
+                    position: fixed;
+                    top: 100px;
+                    right: var(--section-padding-x);
+                    padding: 24px 0;
+                    background: linear-gradient(55.22deg,
+                            $c-bg 36.26%,
+                            #08463B 93.28%);
+                    border-radius: 30px;
+                    border: 1px solid $c-accent;
+                    box-sizing: border-box;
+                }
             }
 
             >div.second {
                 justify-content: start;
-                position: absolute;
-                left: 25px;
             }
         }
     }
 
     .toggle_button {
         display: flex;
-    }
-}
-
-html.no-scroll {
-    overflow-y: hidden;
-}
-
-@include respond(500px) {
-    section>div.contentmax>div.second {
-        left: -45px;
-    }
-}
-
-@include respond(450px) {
-    section>div.contentmax>div.second {
-        left: -35px;
-    }
-}
-
-@include respond(400px) {
-    section>div.contentmax>div.second {
-        left: -30px;
-    }
-}
-
-@include respond(350px) {
-    section>div.contentmax>div.second {
-        left: -20px;
     }
 }

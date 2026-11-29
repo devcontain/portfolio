@@ -7,7 +7,7 @@ section.background-color {
 
 #banner {
     @include display(flex, center, center, row);
-    @include position(null, null, 100vh);
+    @include position(relative, null, 100vh, 100%);
     margin-inline: auto;
 }
 
@@ -60,8 +60,8 @@ app-marquee {
 .arrow-box {
     @extend %badge;
     @include position(absolute, null, 48px, 32px);
-    margin-left: 164px;
-    margin-bottom: 264px;
+    left: -16px;
+    bottom: 264px;
 }
 
 .arrow {
@@ -73,41 +73,45 @@ app-marquee {
 .line-content {
     @include display(flex, space, flex-end);
     @include position(absolute, null, 100vh, 100%);
-    max-width: 1920px;
+    inset: 0;
 }
 
 .line {
     @include display(flex, space-between, flex-end);
-    @include position(absolute, null, 100vh, 100%);
+    @include position(relative, null, 100vh, 100%);
 }
 
-.line-left-pos {
-    @include display(flex, end, null, column);
-    @include position(relative, 1, 100vh, 100%);
+.line-left-pos,
+.line-right-pos {
+    position: relative;
+    height: 100%;
+    width: 0;
+    flex-shrink: 0;
 }
 
 .line-left {
-    @include position(absolute, null, 240px, 1px);
-    margin-left: 180px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 240px;
+    width: 1px;
     background-color: $c-accent;
 }
 
-.line-right-pos {
-    @include display(flex, end, end);
-    @include position(relative, null, 100vh, 150px);
-}
-
 .line-right {
-    @include position(absolute, null, 200px, 1px);
-    margin-right: 180px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    height: 200px;
+    width: 1px;
     background-color: $c-accent;
 }
 
 .git-pos {
     @include display(flex, center, center);
     @include position(absolute, 999999);
-    margin-right: 153px;
-    margin-bottom: 214px;
+    right: -27px;
+    bottom: 214px;
 
     >img:last-child {
         @include position(null, null, 8px, 8px);
@@ -127,9 +131,11 @@ app-marquee {
 
 .mail-pos {
     @include position(absolute, 999999);
-    margin-right: 84px;
-    margin-bottom: 350px;
-    rotate: -90deg;
+    right: 0;
+    translate: 38% 0;
+    bottom: 258px;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
 
     >a {
         font-family: var(--ff-karla);
@@ -147,8 +153,8 @@ app-marquee {
     @include display(none, center, center);
     position: absolute;
     z-index: 999999;
-    margin-right: 103px;
-    margin-bottom: 252px;
+    right: -27px;
+    bottom: 252px;
 
     >img:last-child {
         @include position(null, null, 8px, 8px);
@@ -170,11 +176,11 @@ app-marquee {
     }
 
     .mail-pos {
-        margin-bottom: 418px;
+        bottom: 292px;
     }
 
     .git-pos {
-        margin-bottom: 254px;
+        bottom: 254px;
     }
 }
 
@@ -187,25 +193,25 @@ app-marquee {
         font-size: 28px;
     }
 
-    .arrow-box {
+    /*     .arrow-box {
         margin-left: 124px;
-    }
+    } */
 
-    .line-left {
+    /*     .line-left {
         margin-left: 140px;
-    }
+    } */
 
-    .mail-pos {
+    /*     .mail-pos {
         margin-right: 34px;
-    }
+    } */
 
-    .git-pos {
+    /*     .git-pos {
         margin-right: 103px;
-    }
+    } */
 
-    .line-right {
+    /*     .line-right {
         margin-right: 130px;
-    }
+    } */
 }
 
 @include respond(1100px) {
@@ -252,27 +258,22 @@ app-marquee {
     }
 
     .arrow-box {
-        margin-left: 24px;
-        margin-bottom: 204px;
+        bottom: 204px;
     }
 
     .line-left {
-        margin-left: 40px;
         height: 186px;
     }
 
     .mail-img-pos {
-        margin-bottom: 232px;
-        margin-right: 3px;
+        bottom: 232px;
     }
 
     .git-pos {
-        margin-bottom: 196px;
-        margin-right: 3px;
+        bottom: 196px;
     }
 
     .line-right {
         height: 186px;
-        margin-right: 30px;
     }
 }

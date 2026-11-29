@@ -287,4 +287,15 @@ export class WorkflowComponent implements OnInit, OnDestroy {
   closeTooltip(): void {
     this.hideTooltip();
   }
+
+  scrollToId(id: string) {
+    const sliderElement = document.getElementById(id);
+    if (sliderElement) {
+      const offsetTop = sliderElement.offsetTop;
+      window.scrollTo({
+        top: offsetTop,
+        behavior: 'smooth'
+      });
+    }
+  }
 }
