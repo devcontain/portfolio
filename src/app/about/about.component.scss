@@ -7,23 +7,21 @@ section.background-color {
 
 #aboutme {
     @include display(flex, center, center, row);
-    max-width: 1920px;
     min-height: 100%;
     color: $c-fg;
-    width: 100%;
     cursor: default;
     padding-top: 164px;
     padding-bottom: 164px;
     background-color: $c-bg;
 
     >div.placed {
-        @include display(flex, space-around, center, row);
+        @include display(flex, space-between, center, row);
         width: 100%;
         height: 706px;
 
         .pictures {
-            @include display(flex, flex-start, center, column);
-            width: 100%;
+            @include display(flex, flex-start, flex-start, column);
+            width: 616px;
             height: 100%;
 
             >img.front {
@@ -42,8 +40,8 @@ section.background-color {
 }
 
 .about-me-text {
-    @include display(flex, flex-end, center, column);
-    width: 100%;
+    @include display(flex, flex-end, flex-end, column);
+    width: 602px;
     height: 100%;
     text-align: justify;
 }
@@ -108,34 +106,39 @@ span.hover-text:hover {
     color: #ffffffed;
 }
 
-@include respond(1450px) {
+@include respond(1600px) {
     #aboutme {
         padding-top: 64px;
         padding-bottom: 64px;
-        
+
         >div.placed {
             flex-direction: column;
+            align-items: center;
             height: 1812px;
 
             .pictures {
+                width: 100%;
+                align-items: center;
                 justify-content: center;
 
                 >img.front {
                     height: 668px;
                     width: 668px;
-                    margin-left: 48px;
+                    /*                     margin-left: 48px; */
                 }
 
                 >img.behind {
                     height: 668px;
                     width: 668px;
-                    margin-top: 48px;
+                    /*                     margin-top: 48px; */
                 }
             }
         }
     }
 
     .about-me-text {
+        width: 100%;
+        align-items: center;
         justify-content: center;
     }
 
