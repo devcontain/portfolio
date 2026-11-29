@@ -9,19 +9,22 @@ $psp: ">div.projects>div.single-project>div.place-single-project";
 }
 
 section {
-    @include display(flex, space-around, center, row);
-    @include position(null, null, 100%);
-    max-width: 1920px;
-    margin-inline: auto;
+    @include display(flex, space-between, center, row);
     color: $c-fg;
-    overflow: hidden;
+    gap: 48px;
     cursor: default;
 
     >div.preview-projects {
-        width: 280px;
+        position: relative;
+        width: 540px;
+        flex-shrink: 0;
 
         >div {
             position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            margin-top: 86px;
         }
     }
 
@@ -163,19 +166,23 @@ section {
 }
 
 .join-position {
-    padding-bottom: 400px;
+    top: -220px;
 }
 
 .loco-position {
-    padding-bottom: 200px;
+    top: -110px;
+}
+
+.glueck-position {
+    top: 0;
 }
 
 .devnext-position {
-    padding-top: 200px;
+    top: 110px;
 }
 
 .devault-position {
-    padding-top: 320px;
+    top: 220px;
 }
 
 .short-line {
@@ -203,10 +210,16 @@ img.back {
 
 img.pre {
     @include position(absolute, 1, 300px, 500px);
+    left: 0;
+    top: 0;
+    translate: 0 -50%;
 }
 
 img.back {
     @include position(absolute, null, 300px, 500px);
+    left: 0;
+    top: 0;
+    translate: 0 -50%;
     margin-top: 20px;
     margin-left: 40px;
 }
@@ -257,80 +270,12 @@ img.back {
     }
 }
 
-@include respond(1700px) {
-    section {
-        div.preview-projects {
-            width: 158px;
-        }
-    }
-}
-
-@include respond(1550px) {
-    section {
-        >div {
-            width: 750px;
-
-            #{$psp} {
-                width: 650px;
-            }
-        }
-    }
-
-    img.pre {
-        @include position($z: 1, $h: 260px, $w: 440px);
-    }
-
-    img.back {
-        @include position($z: null, $h: 260px, $w: 440px);
-    }
-}
-
-@include respond(1400px) {
-    section {
-        >div {
-            width: 600px;
-
-            #{$psp} {
-                width: 550px;
-            }
-        }
-    }
-}
-
-@include respond(1250px) {
-    section {
-        >div {
-            width: 412px;
-
-            #{$psp} {
-                align-items: start;
-                flex-direction: column;
-                width: 400px;
-                gap: 10px;
-            }
-        }
-    }
-}
-
-@include respond(1075px) {
-    section {
-        justify-content: start;
-
-        >div {
-            padding-left: 32px;
-        }
-
-        >div.preview-projects {
-            padding-left: 252px;
-        }
-    }
-}
-
-@include respond(975px) {
+@include respond(1500px) {
     section {
         justify-content: center;
+        gap: 0;
 
-        div.preview-projects {
+        >div.preview-projects {
             display: none;
         }
 
@@ -338,8 +283,20 @@ img.back {
             width: 702px;
             padding-left: 0;
 
+            .projects {
+                .single-project {
+                    height: auto;
+                    min-height: 109px;
+                    padding-block: 16px;
+                    box-sizing: border-box;
+                }
+            }
+
             #{$psp} {
+                align-items: start;
+                flex-direction: column;
                 width: 670px;
+                gap: 10px;
             }
         }
     }
@@ -349,7 +306,6 @@ img.back {
     section {
         >div {
             width: 602px;
-            padding-left: 0;
 
             #{$psp} {
                 width: 570px;
@@ -384,8 +340,10 @@ img.back {
 
 @include respond(490px) {
     section {
+        padding-inline: 20px;
+
         >div {
-            width: calc(100% - 40px);
+            width: 100%;
             min-width: 0;
 
             >div.portfolio-header {

@@ -81,9 +81,9 @@
 }
 
 .skill-pos {
-    @include display(flex, space-around, center, row);
+    @include display(flex, space-between, flex-start, row);
     width: 100%;
-    height: auto;
+    height: 706px;
 }
 
 h3 {
@@ -120,10 +120,11 @@ img.icon {
 .icon-container-pos {
     @include display(flex, flex-end, center, column);
     width: 632px;
+    height: 100%;
 }
 
 .icons {
-    @include position(null, null, 100%, 100%);
+    @include position(null, null, auto, 100%);
     @include display(flex, start, center);
     flex-wrap: wrap;
     gap: 72px;
@@ -193,14 +194,10 @@ img.icon {
     }
 }
 
-@include respond(1450px) {
+@include respond(1600px) {
     .skill-pos {
-        @include display(flex, center, center, column);
-    }
-
-    .skill-pos {
-        flex-direction: column;
-        justify-content: space-around;
+        @include display(flex, space-around, center, column);
+        height: auto;
     }
 
     .skill-set-container {
@@ -219,7 +216,7 @@ img.icon {
     }
 
     .icon-container-pos {
-        height: 100%;
+        height: auto;
     }
 
     .responsive-pos {
@@ -241,6 +238,15 @@ img.icon {
     h3 {
         font-size: 24px;
         padding-bottom: 10px;
+    }
+
+    .icons>div .bubble {
+        content: url("../../assets/img/bubble_interest_right.png");
+        transform: translateX(-73%);
+    }
+
+    .icons>div>img.with-bubble:hover~.bubble {
+        transform: translateX(-73%) translateY(18px);
     }
 }
 
@@ -323,5 +329,12 @@ img.icon {
 
     h5 {
         font-size: 20px;
+    }
+}
+
+@include respond(370px) {
+    .icons>div .bubble {
+        width: 170px;
+        height: auto;
     }
 }
