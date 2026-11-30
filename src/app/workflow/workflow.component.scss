@@ -12,11 +12,22 @@ section.background-color {
     min-height: 100%;
     width: 100%;
     box-sizing: border-box;
+    font-family: var(--ff-karla);
     color: $c-fg;
     cursor: default;
     padding-block: 164px;
     background-color: $c-bg;
     flex-shrink: 0;
+}
+
+.workflow-header>h2,
+.server-status>h3,
+.current-project>h4,
+.contributions-header>h3,
+.session-time,
+.session-inactive>strong,
+.tooltip-date {
+    font-family: var(--ff-fira);
 }
 
 .workflow-header {
