@@ -17,13 +17,12 @@ body {
 section {
   @include display(flex, null, null, row);
   @include position($h: 310px);
-  flex: 1 1 auto;
+  position: relative;
   background-color: $c-bg;
-  max-width: 1920px;
   color: $c-fg;
 
   >div {
-    @include display(flex, space-around, center, row);
+    @include display(flex, space-between, flex-end, row);
     width: 100%;
     padding-bottom: 32px;
     background: $c-bg;
@@ -31,6 +30,9 @@ section {
     >span {
       @include display(flex, flex-end);
       @include position($p: absolute);
+      left: 50%;
+      top: 65%;
+      translate: -50% 0;
       font-family: var(--ff-fira);
       color: $c-accent;
     }
@@ -41,11 +43,11 @@ section {
 
     >div.place-logo {
       @include display(flex, flex-end, flex-start, column);
-      width: 668px;
+      width: auto;
 
       >div.logos {
         display: flex;
-        padding-top: 32px;
+        margin-bottom: 32px;
       }
 
       >span {
@@ -63,7 +65,7 @@ section {
 
     >div.place-links {
       @include display(flex, center, flex-end, column);
-      width: 568px;
+      width: auto;
       gap: 10px;
 
       >div {
@@ -105,7 +107,7 @@ span:hover img {
   visibility: hidden;
 }
 
-.logo {
+/* .logo {
   background-size: contain;
   background-repeat: no-repeat;
   background-image: url("./../../../../assets/img/logo_sp_full.png");
@@ -118,9 +120,9 @@ span:hover img {
 .logo:hover {
   background-image: url("./../../../../assets/img/logo_sp_empty.png");
   cursor: pointer;
-}
+} */
 
-@include respond(1400px) {
+/* @include respond(1400px) {
   .background-color {
     display: unset;
   }
@@ -131,8 +133,8 @@ span:hover img {
 
   .place-logo {
     padding-left: 32px;
-  }
-}
+  } */
+
 
 @include respond(720px) {
   section {
@@ -140,38 +142,23 @@ span:hover img {
     min-height: 388px;
 
     >div {
-      @include display(flex, space-around, center, row);
+      @include display(flex, space-between, center, row);
 
       >span {
-        margin-top: 290px;
+        top: auto;
+        bottom: 32px;
+        left: 50%;
+        translate: -50% 0;
       }
     }
   }
 }
 
 @include respond(500px) {
-  .place-logo {
-    padding-left: 12px;
-  }
-
-  .place-links {
-    padding-right: 0px;
-  }
-
-  .logo {
-    width: 170px;
-    height: 0px;
-    padding-bottom: 128px;
-  }
-
-  section {
+  >div.place-links {
     >div {
-      >div.place-links {
-        >div {
-          >a {
-            width: 112px;
-          }
-        }
+      >a {
+        width: 112px;
       }
     }
   }

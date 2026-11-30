@@ -1,18 +1,14 @@
 @use '../scss_global/global.style' as *;
 
-/* section.background-color {
-    display: flex;
+section.background-color {
+    @include display(flex, center, center, row);
     background-color: $c-bg;
 }
- */
 
-/* innerer Container ist nun #contact (vorher: section) */
 #contact {
-    @include display(flex, space-around, center);
-    @include position(null, null, 100%);
-    flex: 1 1 auto;
-    max-width: 1920px;
+    @include display(flex, space-between, center);
     margin-inline: auto;
+    column-gap: 48px;
     color: $c-fg;
     background-color: $c-bg;
     padding-top: 64px;
@@ -114,7 +110,6 @@
     cursor: text;
 }
 
-/* Hover-Linienlogik bleibt identisch */
 form:has(.cip1:hover) .ll1,
 form:has(.cip1:hover) .ll2,
 .cip1:hover~.ll2 {
@@ -346,27 +341,31 @@ textarea {
     }
 }
 
-/* --- Breakpoints angepasst auf #contact --- */
-@include respond(1400px) {
+@include respond(1600px) {
     #contact {
-        height: 100%;
+        height: auto;
         justify-content: space-between;
         align-items: center;
         flex-direction: column;
 
-        div.contact-me {
+        >div.contact-me {
+            width: 100%;
             padding-bottom: 64px;
             height: unset;
         }
 
-        >div.form-contain>form .con-information-pos {
-            padding-right: 58px;
-            padding-left: 58px;
+        >div.form-contain {
+            width: 100%;
+
+            >form .con-information-pos {
+                padding-right: 58px;
+                padding-left: 58px;
+            }
         }
     }
 }
 
-@include respond(710px) {
+/* @include respond(710px) {
     #contact>div.form-contain {
         width: 536px;
     }
@@ -384,23 +383,18 @@ textarea {
     #contact>div.contact-me {
         width: 476px;
     }
-}
+} */
 
 @include respond(520px) {
     #contact>div.form-contain {
-        width: 356px;
-
         >form .con-information-pos {
-            padding-right: 0;
+            padding-right: 16px;
+            padding-left: 16px;
         }
 
         >form .con-button-pos {
             padding-top: 74px;
         }
-    }
-
-    #contact>div.contact-me {
-        width: 356px;
     }
 }
 
@@ -409,24 +403,18 @@ textarea {
         padding-top: 48px;
     }
 
-    #contact>div.form-contain {
-        width: 326px;
-    }
-
     #contact>div.contact-me {
-        width: 326px;
-
         >div {
             flex-direction: column;
         }
     }
 
     #contact>div.contact-me>div span.farbcode-green {
-        padding-left: 0px;
+        padding-left: 0;
     }
 }
 
-@include respond(380px) {
+/* @include respond(380px) {
     #contact>div.form-contain {
         width: 286px;
     }
@@ -434,4 +422,4 @@ textarea {
     #contact>div.contact-me {
         width: 286px;
     }
-}
+} */

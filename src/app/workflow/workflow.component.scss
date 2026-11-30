@@ -9,14 +9,14 @@ section.background-color {
 
 #workflow {
     @include display(flex, flex-start, stretch, column);
-    max-width: 1920px;
     min-height: 100%;
     width: 100%;
     box-sizing: border-box;
     color: $c-fg;
     cursor: default;
-    padding: 164px 112px;
+    padding-block: 164px;
     background-color: $c-bg;
+    flex-shrink: 0;
 }
 
 .workflow-header {
@@ -401,7 +401,7 @@ button.calendar-day {
 @include respond(1450px) {
 
     #workflow {
-        padding: 96px 64px;
+        padding-block: 96px;
     }
 
     .workflow-status {
@@ -432,7 +432,7 @@ button.calendar-day {
 @include respond(1200px) {
 
     #workflow {
-        padding: 64px 48px;
+        padding-block: 64px;
     }
 
     .server-status {
@@ -449,7 +449,6 @@ button.calendar-day {
     }
 
     .current-project {
-
         >span {
             font-size: 14px;
         }
@@ -460,7 +459,6 @@ button.calendar-day {
     }
 
     .contributions-header {
-
         >h3 {
             font-size: 22px;
         }
@@ -476,13 +474,7 @@ button.calendar-day {
 }
 
 @include respond(950px) {
-
-    #workflow {
-        padding: 64px 32px;
-    }
-
     .workflow-header {
-
         >h2 {
             font-size: 56px;
         }
@@ -517,7 +509,6 @@ button.calendar-day {
     }
 
     .current-session {
-
         .session-details {
             align-items: flex-end;
         }
@@ -557,9 +548,8 @@ button.calendar-day {
 }
 
 @include respond(590px) {
-
     #workflow {
-        padding: 48px 24px;
+        padding-block: 48px;
     }
 
     .workflow-header {
@@ -676,7 +666,6 @@ button.calendar-day {
 }
 
 @include respond(350px) {
-
     .server-status {
         flex-wrap: wrap;
     }
