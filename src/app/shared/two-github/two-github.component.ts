@@ -20,6 +20,11 @@ export class TwoGithubComponent {
 
   public isCloseHovered = false;
 
+  /**
+   * eturns the GitHub repository URL for the active project and selected version.
+   * @param 'old' | 'new'} version - The repository version to retrieve. 
+   * @returns {string} The corresponding GitHub repository URL.
+   */
   public getGithubUrl(version: 'old' | 'new'): string {
     const links = {
       portfolio: {
@@ -57,15 +62,26 @@ export class TwoGithubComponent {
     return this.isCloseHovered ? this.img.closeHover : this.img.closeDefault;
   }
 
+  /**
+   * Closes the GitHub modal and restores page scrolling.
+   */
   public close(): void {
     document.documentElement.classList.remove('no-scroll');
     this.githubService.close();
   }
 
+  /**
+   * Checks whether the GitHub modal is currently open.
+   * @returns {boolean} True if the modal is open. 
+   */
   public isOpen(): boolean {
     return this.githubService.isOpen();
   }
 
+  /**
+   * Returns the currently selected GitHub project type.
+   * @returns {HubType} The active GitHub project type.
+   */
   public getHubType(): HubType {
     return this.githubService.hubType();
   }

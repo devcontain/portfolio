@@ -245,6 +245,11 @@ export class ProjectCartComponent implements OnInit {
     return this.order[this.currentIndex];
   }
 
+  /**
+   * Opens the selected project link or handles GitHub navigation through the GitHub service.
+   * @param {LinkKind} kind - The type of project link to open. 
+   * @returns {void}
+   */
   goTo(kind: LinkKind): void {
     if (kind === 'github') {
       if (this.carts.setJoin) {

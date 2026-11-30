@@ -72,17 +72,6 @@ export class HeaderComponent {
     return { start, distance: end - start };
   }
 
-  /*   private easeInOut(t: number): number {
-      if (t <= 0) return 0;
-      if (t >= 1) return 1;
-  
-      Erste Hälfte: Ease-In (beschleunigt)
-      if (t < 0.5) return 2 * t * t;
-  
-      Zweite Hälfte: Ease-Out (abgebremst)
-      return 1 - Math.pow(2 - 2 * t, 2) / 2;
-    } */
-
   /**
    * Calculate scroll metrics for a target element
    * @param {HTMLElement} el - element to measure position of

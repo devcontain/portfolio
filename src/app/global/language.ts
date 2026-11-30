@@ -31,10 +31,22 @@ export class Language {
         this.safeSet(this.STORAGE_KEY, normalized);
     }
 
+    /**
+     * Safely retrieves a value from localStorage in the browser.
+     * @param {string} key - The storage key to retrieve. 
+     * @returns {string | null} The stored value or null if unavailable.
+     */
     private safeGet(key: string): string | null {
         if (!this.isBrowser) return null;
         try { return localStorage.getItem(key); } catch { return null; }
     }
+
+    /**
+     * Safely stores a value in localStorage in the browser.
+     * @param {string} key - The storage key. 
+     * @param {string} value - The value to store. 
+     * @returns {void}
+     */
     private safeSet(key: string, value: string): void {
         if (!this.isBrowser) return;
         try { localStorage.setItem(key, value); } catch { }
