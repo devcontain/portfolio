@@ -365,26 +365,6 @@ textarea {
     }
 }
 
-/* @include respond(710px) {
-    #contact>div.form-contain {
-        width: 536px;
-    }
-
-    #contact>div.contact-me {
-        width: 536px;
-    }
-}
-
-@include respond(600px) {
-    #contact>div.form-contain {
-        width: 476px;
-    }
-
-    #contact>div.contact-me {
-        width: 476px;
-    }
-} */
-
 @include respond(520px) {
     #contact>div.form-contain {
         >form .con-information-pos {
@@ -413,13 +393,3 @@ textarea {
         padding-left: 0;
     }
 }
-
-/* @include respond(380px) {
-    #contact>div.form-contain {
-        width: 286px;
-    }
-
-    #contact>div.contact-me {
-        width: 286px;
-    }
-} */

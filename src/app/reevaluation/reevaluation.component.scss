@@ -1,325 +1,259 @@
 @use '../scss_global/global.style' as *;
 
 section {
-  @include display(flex, center, center, column);
-  @include position(null, null, 100%);
-  background-color: $c-bg;
-  color: $c-fg;
-  padding-top: 148px;
-  padding-bottom: 148px;
-
-  >div {
     @include display(flex, center, center, column);
-    width: 100%;
-    overflow: hidden;
+    background-color: $c-bg;
+    color: $c-fg;
+    padding-block: 148px;
 
-    >h1 {
-      color: $c-accent;
-      font-family: var(--ff-fira);
-      font-size: 32px;
-      text-align: center;
-      margin: 0 32px 48px;
-      user-select: none;
+    >div {
+        @include display(flex, center, center, column);
+        width: 100%;
+        overflow: hidden;
+
+        >h1 {
+            color: $c-accent;
+            font-family: var(--ff-fira);
+            font-size: 32px;
+            text-align: center;
+            margin: 0 32px 48px;
+            user-select: none;
+        }
     }
-  }
-}
-
-.single-comment-field {
-  @include display(flex, center, center, column);
-  @include position(null, null, 300px, 600px);
-  border: 1px solid $c-accent;
-  background-color: #2b3a37;
-  border-radius: 16px;
-  font-family: var(--ff-fira);
-  cursor: default;
-  user-select: none;
-  transition: background-color 300ms ease-in-out;
-
-  >span {
-    @include display(flex, center, center, column);
-    width: 100%;
-    gap: 48px;
-  }
-}
-
-.show-mid-color {
-  background-color: #3DCFB64D;
-}
-
-.preview {
-  @include position(null, null, 250px, 500px);
-  background-color: #2b3a37;
-  transition: background-color 300ms ease-in-out;
-}
-
-.show-container {
-  @include display(flex, center, center);
-  width: 100%;
-  gap: 24px;
-
-  >div.quotes-img-pos {
-    @include display(flex, baseline, baseline);
-    @include position(absolute, 9, 322px, 700px);
-  }
-}
-
-img.quotes {
-  display: block;
-  user-select: none;
-}
-
-.box-shadow {
-  @include position(absolute, 5, 400px, 100%);
-  left: 0;
-  top: 0;
-  bottom: 0;
-  box-shadow: inset 525px 0 150px -220px rgba(28, 28, 28, .5),
-    inset -525px 0 150px -220px rgba(28, 28, 28, .5);
-}
-
-.box-shadow-second {
-  @include position(absolute, 4, 400px, 100%);
-  right: 0;
-  top: 0;
-  bottom: 0;
-  box-shadow: inset 150px 0 15px 0 rgb(28, 28, 28),
-    inset -150px 0 15px 0 rgb(28, 28, 28);
 }
 
 .comment-field {
-  display: flex;
-  min-height: 400px;
-  position: relative;
-  overflow: hidden;
+    --card-center-width: clamp(500px, 38vw, 720px);
+    --card-center-height: 360px;
+    --card-side-width: calc(var(--card-center-width) * 5 / 6);
+    --card-side-height: 300px;
+    --card-gap: 24px;
+    --section-edge: max(var(--section-padding-x),
+            calc((100% - var(--section-max-width)) / 2 + var(--section-padding-x)));
+    --shadow-transition: 148px;
+    position: relative;
+    width: 100%;
+    height: calc(var(--card-center-height) + 100px);
+    overflow: hidden;
+}
+
+.show-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    >div.quotes-img-pos {
+        position: absolute;
+        z-index: 9;
+        left: 50%;
+        top: 50%;
+        width: calc(var(--card-center-width) + 100px);
+        height: calc(var(--card-center-height) + 22px);
+        translate: -50% -50%;
+        pointer-events: none;
+    }
+}
+
+img.quotes {
+    display: block;
+    user-select: none;
+    pointer-events: none;
+}
+
+.single-comment-field {
+    @include display(flex, center, center, column);
+    position: absolute;
+    top: 50%;
+    left: var(--from-x);
+    width: var(--from-width);
+    height: var(--from-height);
+    translate: 0 -50%;
+    box-sizing: border-box;
+    border: 1px solid $c-accent;
+    background-color: #2b3a37;
+    border-radius: 16px;
+    font-family: var(--ff-fira);
+    cursor: default;
+    user-select: none;
+
+    >span {
+        @include display(flex, center, center, column);
+        width: 90%;
+        gap: 48px;
+        text-align: center;
+    }
+
+    &.is-moving {
+        animation-name: slideCard;
+        animation-duration: var(--ad, 1s);
+        animation-timing-function: var(--atf, ease-in-out);
+        animation-fill-mode: both;
+    }
+}
+
+.show-mid-color {
+    background-color: #3DCFB64D;
+}
+
+@keyframes slideCard {
+    from {
+        left: var(--from-x);
+        width: var(--from-width);
+        height: var(--from-height);
+    }
+
+    to {
+        left: var(--to-x);
+        width: var(--to-width);
+        height: var(--to-height);
+    }
+}
+
+.box-shadow {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+
+    background: linear-gradient(to right,
+            $c-bg var(--section-edge),
+            rgba($c-bg, 0) calc(var(--section-edge) + var(--shadow-transition)),
+            rgba($c-bg, 0) calc(100% - var(--section-edge) - var(--shadow-transition)),
+            $c-bg calc(100% - var(--section-edge)));
 }
 
 .place-name {
-  @include display(flex, center, center);
-  @include position($h: 32px);
-  gap: 16px;
+    @include display(flex, center, center, row);
+    width: 100%;
+    min-height: 32px;
+    gap: 16px;
 }
 
 .line {
-  @include position(null, null, 1px, 200px);
-  background-color: $c-accent;
-}
-
-.d-none {
-  display: none;
+    height: 1px;
+    width: 200px;
+    flex-shrink: 1;
+    background-color: $c-accent;
 }
 
 .place-arrows {
-  @include display(flex, center, center);
-  margin-top: 32px;
-  padding-top: 32px;
-  width: 100%;
-  gap: 18px;
+    @include display(flex, center, center);
 
-  >button {
-    border: none;
-    background: none;
-    padding: 0;
-    cursor: pointer;
+    margin-top: 32px;
+    padding-top: 32px;
+    width: 100%;
+    gap: 18px;
 
-    transition: transform 120ms ease, box-shadow 200ms ease, filter 200ms ease;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-  }
+    >button {
+        border: none;
+        background: none;
+        padding: 0;
+        cursor: pointer;
 
-  >button:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px currentColor;
-  }
+        transition:
+            transform 120ms ease,
+            box-shadow 200ms ease,
+            filter 200ms ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
 
-  >button.b-right:active {
-    transform: translateX(-5px);
-  }
+    >button:disabled {
+        cursor: default;
+    }
 
-  >button.b-left:active {
-    transform: translateX(5px);
-  }
+    >button:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px currentColor;
+    }
+
+    >button.b-right:active {
+        transform: translateX(-5px);
+    }
+
+    >button.b-left:active {
+        transform: translateX(5px);
+    }
 }
 
 .left-arrow,
 .right-arrow {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
-  display: block;
-  cursor: pointer;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
+    cursor: pointer;
 }
 
 .point-slider {
-  @include display(flex, center, center);
-  width: 12px;
-  height: 12px;
-  margin: 5px;
-  background-color: #fff;
-  border-radius: 50%;
-}
+    @include display(flex, center, center);
+    width: 12px;
+    height: 12px;
+    margin: 5px;
+    background-color: #fff;
+    border-radius: 50%;
 
-.point-slider.active {
-  background-color: gray;
-}
-
-.a {
-  animation-duration: var(--ad, 1s);
-  animation-timing-function: var(--atf, ease-in-out);
-  animation-fill-mode: both;
-  backface-visibility: hidden;
-}
-
-.outleft,
-.in-left-mid,
-.outright,
-.in-right-mid,
-.mid-left,
-.mid-right,
-.left-in,
-.right-in {
-  @extend .a;
-}
-
-.outleft {
-  animation-name: outLeft;
-}
-
-.outright {
-  animation-name: outRight;
-}
-
-.in-left-mid {
-  animation-name: inLeftMid;
-}
-
-.in-right-mid {
-  animation-name: inRightMid;
-}
-
-.mid-left {
-  animation-name: midLeft;
-}
-
-.mid-right {
-  animation-name: midRight;
-}
-
-.left-in {
-  animation-name: leftIn;
-  margin-left: -524px;
-}
-
-.right-in {
-  animation-name: rightIn;
-  margin-right: -524px;
+    &.active {
+        background-color: gray;
+    }
 }
 
 .swipe-area {
-  touch-action: pan-y;
-}
-
-.box-shadow,
-.box-shadow-second,
-.show-container>div.quotes-img-pos,
-img.quotes {
-  pointer-events: none;
-}
-
-@include respond(1700px) {
-  .box-shadow {
-    box-shadow: inset 425px 0 150px -220px rgba(28, 28, 28, .5),
-      inset -425px 0 150px -220px rgba(28, 28, 28, .5);
-  }
-}
-
-@include respond(1200px) {
-  .box-shadow {
-    box-shadow: inset 225px 0 200px -220px rgba(28, 28, 28, .5),
-      inset -225px 0 200px -220px rgba(28, 28, 28, .5);
-  }
-}
-
-@include respond(950px) {
-  .box-shadow {
-    box-shadow: none;
-  }
-
-  .box-shadow-second {
-    box-shadow: inset 72px 0 15px 0 rgb(28, 28, 28),
-      inset -72px 0 15px 0 rgb(28, 28, 28);
-  }
+    touch-action: pan-y;
 }
 
 @include respond(800px) {
-  .single-comment-field {
-    width: 500px;
-  }
-
-  .show-container>div.quotes-img-pos {
-    height: 318px;
-    width: 628px;
-  }
+    .comment-field {
+        --card-center-width: 500px;
+        --card-side-width: 500px;
+        --card-center-height: 300px;
+        --card-side-height: 250px;
+    }
 }
 
 @include respond(715px) {
-  .single-comment-field {
-    width: 400px;
-
-    >span {
-      width: 80%;
+    .comment-field {
+        --card-center-width: 400px;
+        --card-side-width: 400px;
     }
-  }
 
-  .preview {
-    width: 400px;
-  }
-
-  .show-container>div.quotes-img-pos {
-    height: 318px;
-    width: 506px;
-  }
-
-  .left-in {
-    margin-left: -424px;
-  }
-
-  .right-in {
-    margin-right: -424px;
-  }
+    .single-comment-field {
+        >span {
+            width: 80%;
+        }
+    }
 }
 
-@include respond(580px) {
-  .show-container>div.quotes-img-pos {
-    width: 464px;
-  }
+@include respond(550px) {
+    .box-shadow {
+        display: none;
+    }
 }
 
 @include respond(480px) {
-  .show-container>div.quotes-img-pos {
-    width: 308px;
-  }
+    .comment-field {
+        --card-center-width: min(284px, calc(100% - 36px));
+        --card-side-width: var(--card-center-width);
+        --shadow-transition: 48px;
+    }
 
-  .single-comment-field {
-    width: 284px;
-  }
+    .show-container {
+        >div.quotes-img-pos {
+            width: calc(var(--card-center-width) + 24px);
+        }
+    }
 
-  .preview {
-    width: 284px;
-  }
+    .line {
+        width: 150px;
+    }
 
-  .line {
-    width: 150px;
-  }
+    .place-arrows {
+        gap: 4px;
+    }
+}
 
-  .left-in {
-    margin-left: -308px;
-  }
-
-  .right-in {
-    margin-right: -308px;
-  }
-
-  .place-arrows {
-    gap: 4px;
-  }
+@media (prefers-reduced-motion: reduce) {
+    .single-comment-field.is-moving {
+        animation-duration: 1ms;
+    }
 }

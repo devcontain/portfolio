@@ -1,21 +1,26 @@
 <section>
     <div>
-        <h1>{{ languageService.currentHeader.headerrevaluation }}</h1>
-
+        <h1>
+            {{ languageService.currentHeader.headerrevaluation }}
+        </h1>
         <div class="comment-field">
             <div class="show-container">
                 <div class="quotes-img-pos">
                     <img class="quotes" [src]="img.quotes" alt="quotes">
                 </div>
-
-                @for (offset of [0, 1, 2, 3, 4]; track offset; let index = $index) {
-                <div [ngClass]="animationClasses[index]" [style.--ad]="animationDuration"
-                    [style.--atf]="animationTiming" [class.swipe-area]="index === 2"
-                    (pointerdown)="onPointerDown($event, index)" (pointermove)="onPointerMove($event, index)"
-                    (pointerup)="onPointerUp($event, index)" (pointercancel)="onPointerCancel($event, index)"
-                    (pointerleave)="onPointerCancel($event, index)">
+                @for (index of cardSlots; track index) {
+                <div class="single-comment-field" [class.is-moving]="isAnimating"
+                    [class.show-mid-color]="isCenterAfterAnimation(index)" [class.swipe-area]="index === 2"
+                    [style.--from-x]="getStartGeometry(index).x" [style.--from-width]="getStartGeometry(index).width"
+                    [style.--from-height]="getStartGeometry(index).height" [style.--to-x]="getEndGeometry(index).x"
+                    [style.--to-width]="getEndGeometry(index).width" [style.--to-height]="getEndGeometry(index).height"
+                    [style.--ad]="animationDuration" [style.--atf]="animationTiming"
+                    (animationend)="finishAnimation($event, index)" (pointerdown)="onPointerDown($event, index)"
+                    (pointermove)="onPointerMove($event, index)" (pointerup)="onPointerUp($event, index)"
+                    (pointercancel)="onPointerCancel($event, index)" (pointerleave)="onPointerCancel($event, index)">
                     <span>
                         {{ getReevaluationText(index) }}
+
                         <div class="place-name">
                             <div class="line"></div>
                             {{ getReevaluationName(index) }}
@@ -24,22 +29,19 @@
                 </div>
                 }
             </div>
-
             <div class="box-shadow"></div>
-            <div class="box-shadow-second"></div>
         </div>
 
         <div class="place-arrows">
-            <button class="b-left" (click)="changeSlide('left')">
+            <button class="b-left" (click)="changeSlide('left')" [disabled]="isAnimating">
                 <img class="left-arrow" [src]="leftArrowSrc" (mouseenter)="onLeftEnter()" (mouseleave)="onLeftLeave()"
                     alt="left">
             </button>
-
-            @for (slide of slides; track slide; let i = $index) {
-            <div class="point-slider" [ngClass]="{ 'active': isActive(i) }"></div>
+            @for (slide of slides; track i; let i = $index) {
+            <div class="point-slider" [class.active]="isActive(i)">
+            </div>
             }
-
-            <button class="b-right" (click)="changeSlide('right')">
+            <button class="b-right" (click)="changeSlide('right')" [disabled]="isAnimating">
                 <img class="right-arrow" [src]="rightArrowSrc" (mouseenter)="onRightEnter()"
                     (mouseleave)="onRightLeave()" alt="right">
             </button>
