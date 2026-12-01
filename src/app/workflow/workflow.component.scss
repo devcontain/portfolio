@@ -7,8 +7,13 @@ section.background-color {
     background-color: $c-bg;
 }
 
-#workflow {
+#workflow,
+.contributions,
+.activity-tooltip {
     @include display(flex, flex-start, stretch, column);
+}
+
+#workflow {
     min-height: 100%;
     width: 100%;
     box-sizing: border-box;
@@ -21,6 +26,14 @@ section.background-color {
 }
 
 .workflow-header>h2,
+.workflow-header>p,
+.server-status>h3,
+.current-project>h4,
+.contributions-header>h3 {
+    margin: 0;
+}
+
+.workflow-header>h2,
 .server-status>h3,
 .current-project>h4,
 .contributions-header>h3,
@@ -30,22 +43,24 @@ section.background-color {
     font-family: var(--ff-fira);
 }
 
-.workflow-header {
+.workflow-header,
+.tooltip-details {
     @include display(flex, flex-start, flex-start, column);
+}
+
+.workflow-header {
     width: 100%;
     gap: 24px;
     padding-bottom: 32px;
     border-bottom: 1px solid $c-accent;
 
     >h2 {
-        margin: 0;
         font-size: 64px;
         font-weight: 700;
         color: $c-accent;
     }
 
     >p {
-        margin: 0;
         font-size: 18px;
         color: $c-fg;
     }
@@ -60,12 +75,18 @@ section.background-color {
     border-bottom: 1px solid $c-accent;
 }
 
-.server-status {
+.server-status,
+.status-online,
+.session-details,
+.session-active,
+.session-inactive {
     @include display(flex, flex-start, center, row);
+}
+
+.server-status {
     gap: 32px;
 
     >h3 {
-        margin: 0;
         font-size: 42px;
         font-weight: 400;
         letter-spacing: 3px;
@@ -80,7 +101,6 @@ section.background-color {
 }
 
 .status-online {
-    @include display(flex, flex-start, center, row);
     gap: 12px;
     font-size: 18px;
     letter-spacing: 1px;
@@ -129,14 +149,12 @@ section.background-color {
     }
 
     >h4 {
-        margin: 0;
         font-size: 26px;
         font-weight: 600;
     }
 }
 
 .contributions {
-    @include display(flex, flex-start, stretch, column);
     gap: 24px;
     padding: 32px 0;
     border-bottom: 1px solid $c-accent;
@@ -148,7 +166,6 @@ section.background-color {
     margin-bottom: 24px;
 
     >h3 {
-        margin: 0;
         font-size: 26px;
         font-weight: 400;
         letter-spacing: 2px;
@@ -178,9 +195,14 @@ section.background-color {
     min-width: 640px;
 }
 
-.calendar-months {
+.calendar-months,
+.calendar-grid,
+.calendar-week {
     display: grid;
     gap: 4px;
+}
+
+.calendar-months {
     font-size: 14px;
     letter-spacing: 1px;
     margin-bottom: 12px;
@@ -191,16 +213,12 @@ section.background-color {
 }
 
 .calendar-grid {
-    display: grid;
-    gap: 4px;
     width: 100%;
 }
 
 .calendar-week {
-    display: grid;
     grid-template-rows: repeat(7, auto);
     align-content: start;
-    gap: 4px;
     min-width: 0;
 }
 
@@ -211,15 +229,10 @@ section.background-color {
     height: auto;
     aspect-ratio: 1 / 1;
     min-width: 0;
-    aspect-ratio: 1 / 1;
     padding: 0;
     border: 1px solid transparent;
     border-radius: 3px;
     background-color: rgba($c-accent, 0.06);
-
-    &[data-level="0"] {
-        background-color: rgba($c-accent, 0.06);
-    }
 
     &[data-level="1"] {
         background-color: rgba($c-accent, 0.20);
@@ -294,7 +307,6 @@ button.calendar-day {
 }
 
 .session-details {
-    @include display(flex, flex-start, center, row);
     gap: 24px;
     min-height: 32px;
     font-size: 16px;
@@ -316,15 +328,16 @@ button.calendar-day {
     white-space: nowrap;
 }
 
-.session-active {
-    @include display(flex, flex-start, center, row);
+.session-active,
+.session-inactive {
     gap: 12px;
+}
+
+.session-active {
     color: $c-accent;
 }
 
 .session-inactive {
-    @include display(flex, flex-start, center, row);
-    gap: 12px;
     color: $terminal-muted;
 
     >strong {
@@ -336,7 +349,6 @@ button.calendar-day {
 .activity-tooltip {
     position: fixed;
     z-index: 100;
-    @include display(flex, flex-start, stretch, column);
     gap: 12px;
     width: 280px;
     max-width: calc(100vw - 32px);
@@ -349,11 +361,16 @@ button.calendar-day {
     pointer-events: none;
     font-size: 14px;
     line-height: 1.5;
+    transform: translateY(-100%);
 
-    &::before {
+    &::before,
+    &::after {
         content: '';
         position: absolute;
         left: var(--tooltip-arrow-x, 50%);
+    }
+
+    &::before {
         bottom: -10px;
         margin-left: -10px;
         border-top: 10px solid $c-accent;
@@ -362,9 +379,6 @@ button.calendar-day {
     }
 
     &::after {
-        content: '';
-        position: absolute;
-        left: var(--tooltip-arrow-x, 50%);
         bottom: -8px;
         margin-left: -9px;
         border-top: 9px solid $c-bg;
@@ -373,18 +387,21 @@ button.calendar-day {
     }
 
     &.tooltip-below {
+        transform: none;
+
+        &::before,
+        &::after {
+            bottom: auto;
+            border-top: 0;
+        }
 
         &::before {
             top: -10px;
-            bottom: auto;
-            border-top: 0;
             border-bottom: 10px solid $c-accent;
         }
 
         &::after {
             top: -8px;
-            bottom: auto;
-            border-top: 0;
             border-bottom: 9px solid $c-bg;
         }
     }
@@ -401,7 +418,6 @@ button.calendar-day {
 }
 
 .tooltip-details {
-    @include display(flex, flex-start, flex-start, column);
     gap: 4px;
 }
 

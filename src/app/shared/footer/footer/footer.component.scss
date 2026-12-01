@@ -107,35 +107,6 @@ span:hover img {
   visibility: hidden;
 }
 
-/* .logo {
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-image: url("./../../../../assets/img/logo_sp_full.png");
-  background-position: center;
-  width: 196px;
-  height: 72px;
-  padding-bottom: 48px;
-}
-
-.logo:hover {
-  background-image: url("./../../../../assets/img/logo_sp_empty.png");
-  cursor: pointer;
-} */
-
-/* @include respond(1400px) {
-  .background-color {
-    display: unset;
-  }
-
-  .place-links {
-    padding-right: 32px;
-  }
-
-  .place-logo {
-    padding-left: 32px;
-  } */
-
-
 @include respond(720px) {
   section {
     height: auto;
@@ -155,10 +126,14 @@ span:hover img {
 }
 
 @include respond(500px) {
-  >div.place-links {
+  section {
     >div {
-      >a {
-        width: 112px;
+      >div.place-links {
+        >div {
+          >a {
+            width: 112px;
+          }
+        }
       }
     }
   }

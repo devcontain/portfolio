@@ -1,4 +1,18 @@
-import { Component, HostListener, OnInit, OnDestroy, signal } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  OnInit,
+  OnDestroy,
+  signal,
+  computed,
+  effect,
+  inject
+} from '@angular/core';
+
+import {
+  DevnextService,
+  ContributionDay
+} from '../shared/services/devnext.service';
 
 interface ActivityDay {
   date: string;
@@ -9,13 +23,6 @@ interface ActivityDay {
   commits: number;
   projects: string[];
   level: number;
-}
-
-interface ActivityData {
-  developmentMinutes: number;
-  sessions: number;
-  commits: number;
-  projects: string[];
 }
 
 interface CalendarMonth {
@@ -39,30 +46,45 @@ interface TooltipPosition {
 })
 export class WorkflowComponent implements OnInit, OnDestroy {
 
-  serverOnline = true;
-  currentProject = 'Join – Angular Migration';
+  private readonly devnextService = inject(DevnextService);
 
-  sessionActive = signal(true);
-  currentSessionTime = signal('01:37:24');
-  latestSession = {
-    duration: '03:24:18',
-    date: '26.11.2026 · 23:48'
-  };
+  readonly serverOnline = this.devnextService.serverOnline;
+  readonly currentProject = this.devnextService.currentProject;
 
-  private sessionStartedAt = Date.now() - 5844000;
-  private sessionInterval?: ReturnType<typeof setInterval>;
+  readonly sessionActive = this.devnextService.sessionActive;
+  readonly sessionPaused = this.devnextService.sessionPaused;
+
+  readonly currentSessionTime = computed(() =>
+    this.formatSessionTime(
+      this.devnextService.currentSessionSeconds()
+    )
+  );
+
+  readonly latestSession = computed(() => ({
+    duration: this.formatSessionTime(
+      this.devnextService.latestSessionSeconds()
+    ),
+
+    date: this.formatSessionDate(
+      this.devnextService.latestSessionEndedAt()
+    )
+  }));
 
   calendarYear = new Date().getFullYear();
+
   calendarWeeks: (ActivityDay | null)[][] = [];
   calendarMonths: CalendarMonth[] = [];
   calendarColumns = '';
+
   activityLevels = [0, 1, 2, 3, 4];
+
   monthNames = [
     'JAN', 'FEB', 'MAR', 'APR',
     'MAY', 'JUN', 'JUL', 'AUG',
     'SEP', 'OCT', 'NOV', 'DEC'
   ];
 
+  private activityData = new Map<string, ContributionDay>();
 
   selectedDay = signal<ActivityDay | null>(null);
 
@@ -73,38 +95,49 @@ export class WorkflowComponent implements OnInit, OnDestroy {
     below: false
   });
 
-  activityData: Record<string, ActivityData> = {
+  constructor() {
+    effect(() => {
+      const contributions =
+        this.devnextService.contributions();
 
-    '2026-11-26': {
-      developmentMinutes: 384,
-      sessions: 3,
-      commits: 8,
-      projects: ['Join – Angular Migration']
-    },
-
-    '2026-11-27': {
-      developmentMinutes: 245,
-      sessions: 2,
-      commits: 4,
-      projects: ['Mindora']
-    },
-
-    '2026-11-28': {
-      developmentMinutes: 192,
-      sessions: 1,
-      commits: 3,
-      projects: ['Portfolio – Workflow']
-    }
-
-  };
+      this.updateActivityData(contributions);
+    });
+  }
 
   ngOnInit(): void {
     this.createCalendar();
-    this.startSessionTimer();
+    this.devnextService.start();
   }
 
   ngOnDestroy(): void {
-    clearInterval(this.sessionInterval);
+    this.devnextService.stop();
+  }
+
+  private updateActivityData(
+    contributions: ContributionDay[]
+  ): void {
+
+    this.activityData = new Map(
+      contributions.map(day => [day.date, day])
+    );
+
+    if (contributions.length > 0) {
+      this.calendarYear = Number(
+        contributions[0].date.substring(0, 4)
+      );
+    }
+
+    this.createCalendar();
+
+    const selected = this.selectedDay();
+
+    if (selected) {
+      this.selectedDay.set(
+        this.createActivityDay(
+          new Date(`${selected.date}T00:00:00`)
+        )
+      );
+    }
   }
 
   createCalendar(): void {
@@ -114,6 +147,7 @@ export class WorkflowComponent implements OnInit, OnDestroy {
     const firstDay = new Date(this.calendarYear, 0, 1);
     const currentDay = new Date(this.calendarYear, 0, 1);
     const offset = (firstDay.getDay() + 6) % 7;
+
     const days: (ActivityDay | null)[] = [];
 
     for (let i = 0; i < offset; i++) {
@@ -121,6 +155,7 @@ export class WorkflowComponent implements OnInit, OnDestroy {
     }
 
     while (currentDay.getFullYear() === this.calendarYear) {
+
       if (currentDay.getDate() === 1) {
         this.calendarMonths.push({
           name: this.monthNames[currentDay.getMonth()],
@@ -129,6 +164,7 @@ export class WorkflowComponent implements OnInit, OnDestroy {
       }
 
       days.push(this.createActivityDay(currentDay));
+
       currentDay.setDate(currentDay.getDate() + 1);
     }
 
@@ -147,12 +183,11 @@ export class WorkflowComponent implements OnInit, OnDestroy {
   createActivityDay(date: Date): ActivityDay {
     const dateKey = this.formatDateKey(date);
 
-    const activity = this.activityData[dateKey] ?? {
-      developmentMinutes: 0,
-      sessions: 0,
-      commits: 0,
-      projects: []
-    };
+    const activity = this.activityData.get(dateKey);
+
+    const developmentMinutes = Math.floor(
+      (activity?.developmentSeconds ?? 0) / 60
+    );
 
     return {
       date: dateKey,
@@ -163,99 +198,95 @@ export class WorkflowComponent implements OnInit, OnDestroy {
         year: 'numeric'
       }),
 
-      developmentMinutes: activity.developmentMinutes,
+      developmentMinutes,
+
       duration: this.formatDevelopmentTime(
-        activity.developmentMinutes
+        developmentMinutes
       ),
 
-      sessions: activity.sessions,
-      commits: activity.commits,
-      projects: activity.projects,
-      level: this.getActivityLevel(
-        activity.developmentMinutes
-      )
+      sessions: activity?.sessions ?? 0,
+      commits: activity?.count ?? 0,
+      projects: activity?.projects ?? [],
+      level: activity?.level ?? 0
     };
-
-  }
-
-  getActivityLevel(minutes: number): number {
-
-    if (minutes === 0) {
-      return 0;
-    }
-
-    if (minutes < 60) {
-      return 1;
-    }
-
-    if (minutes < 180) {
-      return 2;
-    }
-
-    if (minutes < 360) {
-      return 3;
-    }
-
-    return 4;
-
   }
 
   formatDateKey(date: Date): string {
     const year = date.getFullYear();
+
     const month = String(date.getMonth() + 1)
       .padStart(2, '0');
+
     const day = String(date.getDate())
       .padStart(2, '0');
+
     return `${year}-${month}-${day}`;
   }
 
   formatDevelopmentTime(minutes: number): string {
     const hours = Math.floor(minutes / 60);
     const remainingMinutes = minutes % 60;
+
     return `${hours}h ${remainingMinutes}m`;
   }
 
-  /* CURRENT SESSION TIMER */
-
-  startSessionTimer(): void {
-    this.updateSessionTime();
-    this.sessionInterval = setInterval(() => {
-      if (this.sessionActive()) {
-        this.updateSessionTime();
-      }
-    }, 1000);
-  }
-
-  updateSessionTime(): void {
+  formatSessionTime(totalSeconds: number): string {
     const elapsedSeconds = Math.max(
       0,
-      Math.floor((Date.now() - this.sessionStartedAt) / 1000)
+      Math.floor(totalSeconds)
     );
 
     const hours = Math.floor(elapsedSeconds / 3600);
+
     const minutes = Math.floor(
       (elapsedSeconds % 3600) / 60
     );
 
     const seconds = elapsedSeconds % 60;
-    this.currentSessionTime.set(
+
+    return (
       `${String(hours).padStart(2, '0')}:` +
       `${String(minutes).padStart(2, '0')}:` +
       `${String(seconds).padStart(2, '0')}`
     );
+  }
 
+  formatSessionDate(timestamp: string | null): string {
+    if (!timestamp) {
+      return '—';
+    }
+
+    const date = new Date(timestamp);
+
+    const formattedDate = date.toLocaleDateString('de-DE', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      timeZone: 'Europe/Berlin'
+    });
+
+    const formattedTime = date.toLocaleTimeString('de-DE', {
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Europe/Berlin'
+    });
+
+    return `${formattedDate} · ${formattedTime}`;
   }
 
   showTooltip(day: ActivityDay, event: Event): void {
     const element = event.currentTarget as HTMLElement;
     const rect = element.getBoundingClientRect();
+
     const tooltipWidth = Math.min(
       280,
       window.innerWidth - 32
     );
+
     const tooltipHeight = 210 + day.projects.length * 28;
     const center = rect.left + rect.width / 2;
     const below = rect.top < tooltipHeight + 24;
+
     let x = center - tooltipWidth / 2;
 
     x = Math.max(
@@ -275,7 +306,6 @@ export class WorkflowComponent implements OnInit, OnDestroy {
     });
 
     this.selectedDay.set(day);
-
   }
 
   hideTooltip(): void {
@@ -288,10 +318,12 @@ export class WorkflowComponent implements OnInit, OnDestroy {
     this.hideTooltip();
   }
 
-  scrollToId(id: string) {
+  scrollToId(id: string): void {
     const sliderElement = document.getElementById(id);
+
     if (sliderElement) {
       const offsetTop = sliderElement.offsetTop;
+
       window.scrollTo({
         top: offsetTop,
         behavior: 'smooth'

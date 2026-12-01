@@ -9,29 +9,35 @@
         <div class="workflow-status">
             <div class="server-status">
                 <h3>devnext</h3>
+
                 <div class="vertical-separator"></div>
+
                 <div class="status-online">
-                    <span class="status-dot" [class.inactive]="!serverOnline">
+                    <span class="status-dot" [class.inactive]="!serverOnline()">
                     </span>
                     <span>
-                        {{ serverOnline
+                        {{ serverOnline()
                         ? 'HOME SERVER ONLINE'
                         : 'HOME SERVER OFFLINE' }}
                     </span>
                 </div>
             </div>
+
             <div class="current-project">
                 <span>CURRENTLY WORKING ON</span>
-                <h4>{{ currentProject }}</h4>
+                <h4>{{ currentProject() }}</h4>
             </div>
         </div>
+
         <div class="contributions">
             <header class="contributions-header">
                 <h3>DEVELOPMENT ACTIVITY / {{ calendarYear }}</h3>
                 <span>Calendar year</span>
             </header>
+
             <div class="calendar-scroll">
                 <div class="calendar">
+
                     <div class="calendar-months" [style.grid-template-columns]="calendarColumns">
                         @for (month of calendarMonths; track month.name) {
                         <span [style.grid-column]="month.column">
@@ -43,10 +49,12 @@
                     <div class="calendar-grid" [style.grid-template-columns]="calendarColumns">
                         @for (week of calendarWeeks; track $index) {
                         <div class="calendar-week">
+
                             @for (day of week; track $index) {
                             @if (day) {
                             <button type="button" class="calendar-day" [attr.data-level]="day.level"
-                                [attr.aria-label]="day.dateLabel" [attr.aria-expanded]="selectedDay() === day"
+                                [attr.aria-label]="day.dateLabel"
+                                [attr.aria-expanded]="selectedDay()?.date === day.date"
                                 (mouseenter)="showTooltip(day, $event)" (mouseleave)="hideTooltip()"
                                 (focus)="showTooltip(day, $event)" (blur)="hideTooltip()"
                                 (click)="showTooltip(day, $event)" (keydown.escape)="hideTooltip()">
@@ -55,73 +63,112 @@
                             <span class="calendar-day calendar-empty"></span>
                             }
                             }
+
                         </div>
                         }
                     </div>
+
                 </div>
             </div>
+
             <div class="calendar-legend">
                 <span>Less</span>
+
                 @for (level of activityLevels; track level) {
                 <span class="calendar-day" [attr.data-level]="level">
                 </span>
                 }
+
                 <span>More</span>
             </div>
         </div>
+
         <footer class="workflow-footer">
+
             <div class="latest-session">
                 <span class="session-label">Latest session</span>
+
                 <div class="session-details">
                     <strong class="session-time">
-                        {{ latestSession.duration }}
+                        {{ latestSession().duration }}
                     </strong>
+
                     <div class="vertical-separator"></div>
+
                     <span class="session-date">
-                        {{ latestSession.date }}
+                        {{ latestSession().date }}
                     </span>
                 </div>
             </div>
+
             <div class="current-session">
                 <span class="session-label">Current session</span>
+
                 <div class="session-details">
+
                     @if (sessionActive()) {
+
                     <div class="session-active">
                         <span class="status-dot"></span>
                         <strong class="session-time">
                             {{ currentSessionTime() }}
                         </strong>
                     </div>
+
                     <div class="vertical-separator"></div>
                     <span>Session active</span>
+
+                    } @else if (sessionPaused()) {
+
+                    <div class="session-inactive">
+                        <span class="status-dot inactive"></span>
+                        <strong class="session-time">
+                            {{ currentSessionTime() }}
+                        </strong>
+                    </div>
+
+                    <div class="vertical-separator"></div>
+                    <span>Session paused</span>
+
                     } @else {
+
                     <div class="session-inactive">
                         <span class="status-dot inactive"></span>
                         <strong>Inactive</strong>
                     </div>
+
                     }
+
                 </div>
             </div>
+
         </footer>
+
         @if (selectedDay(); as day) {
         <div class="activity-tooltip" role="tooltip" [class.tooltip-below]="tooltipPosition().below"
             [style.left.px]="tooltipPosition().x" [style.top.px]="tooltipPosition().y"
             [style.--tooltip-arrow-x]="tooltipPosition().arrow + 'px'">
+
             <strong class="tooltip-date">
                 {{ day.dateLabel }}
             </strong>
+
             <div class="tooltip-separator"></div>
+
             <div class="tooltip-details">
                 <span>Development time: {{ day.duration }}</span>
                 <span>Sessions: {{ day.sessions }}</span>
                 <span>Commits: {{ day.commits }}</span>
             </div>
+
             @for (project of day.projects; track project) {
             <span class="tooltip-project">
                 {{ project }}
             </span>
             }
+
         </div>
         }
+
     </div>
 </section>
