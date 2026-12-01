@@ -2,8 +2,8 @@
     <div id="workflow" class="section-container">
 
         <header class="workflow-header">
-            <h2>Workflow</h2>
-            <p>Track sessions, commits and continuous project progress.</p>
+            <h2>{{ languageService.workflow.header }}</h2>
+            <p>{{ languageService.workflow.description }}</p>
         </header>
 
         <div class="workflow-status">
@@ -24,15 +24,18 @@
             </div>
 
             <div class="current-project">
-                <span>CURRENTLY WORKING ON</span>
+                <span>{{ languageService.workflow.currentProject }}</span>
                 <h4>{{ currentProject() }}</h4>
             </div>
         </div>
 
         <div class="contributions">
             <header class="contributions-header">
-                <h3>DEVELOPMENT ACTIVITY / {{ calendarYear }}</h3>
-                <span>Calendar year</span>
+                <h3>
+                    {{ languageService.workflow.developmentActivity }}
+                    / {{ calendarYear }}
+                </h3>
+                <span>{{ languageService.workflow.calendarYear }}</span>
             </header>
 
             <div class="calendar-scroll">
@@ -72,21 +75,23 @@
             </div>
 
             <div class="calendar-legend">
-                <span>Less</span>
+                <span>{{ languageService.workflow.less }}</span>
 
                 @for (level of activityLevels; track level) {
                 <span class="calendar-day" [attr.data-level]="level">
                 </span>
                 }
 
-                <span>More</span>
+                <span>{{ languageService.workflow.more }}</span>
             </div>
         </div>
 
         <footer class="workflow-footer">
 
             <div class="latest-session">
-                <span class="session-label">Latest session</span>
+                <span class="session-label">
+                    {{ languageService.workflow.latestSession }}
+                </span>
 
                 <div class="session-details">
                     <strong class="session-time">
@@ -102,7 +107,9 @@
             </div>
 
             <div class="current-session">
-                <span class="session-label">Current session</span>
+                <span class="session-label">
+                    {{ languageService.workflow.currentSession }}
+                </span>
 
                 <div class="session-details">
 
@@ -116,7 +123,10 @@
                     </div>
 
                     <div class="vertical-separator"></div>
-                    <span>Session active</span>
+
+                    <span>
+                        {{ languageService.workflow.sessionActive }}
+                    </span>
 
                     } @else if (sessionPaused()) {
 
@@ -128,13 +138,18 @@
                     </div>
 
                     <div class="vertical-separator"></div>
-                    <span>Session paused</span>
+
+                    <span>
+                        {{ languageService.workflow.sessionPaused }}
+                    </span>
 
                     } @else {
 
                     <div class="session-inactive">
                         <span class="status-dot inactive"></span>
-                        <strong>Inactive</strong>
+                        <strong>
+                            {{ languageService.workflow.sessionInactive }}
+                        </strong>
                     </div>
 
                     }
@@ -156,9 +171,15 @@
             <div class="tooltip-separator"></div>
 
             <div class="tooltip-details">
-                <span>Development time: {{ day.duration }}</span>
-                <span>Sessions: {{ day.sessions }}</span>
-                <span>Commits: {{ day.commits }}</span>
+                <span>
+                    {{ languageService.workflow.developmentTime }}: {{ day.duration }}
+                </span>
+                <span>
+                    {{ languageService.workflow.sessions }}: {{ day.sessions }}
+                </span>
+                <span>
+                    {{ languageService.workflow.commits }}: {{ day.commits }}
+                </span>
             </div>
 
             @for (project of day.projects; track project) {

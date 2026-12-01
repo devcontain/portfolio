@@ -207,6 +207,50 @@ export class Language {
         button: 'Absenden'
     };
 
+    public workflowtxtenglish = {
+        header: 'Workflow',
+        description: 'Track sessions, commits and continuous project progress.',
+        currentProject: 'CURRENTLY WORKING ON',
+        developmentActivity: 'DEVELOPMENT ACTIVITY',
+        calendarYear: 'Calendar year',
+
+        latestSession: 'Latest session',
+        currentSession: 'Current session',
+
+        sessionActive: 'Session active',
+        sessionPaused: 'Session paused',
+        sessionInactive: 'Inactive',
+
+        developmentTime: 'Development time',
+        sessions: 'Sessions',
+        commits: 'Commits',
+
+        less: 'Less',
+        more: 'More'
+    };
+
+    public workflowtxtgerman = {
+        header: 'Arbeitsablauf',
+        description: 'Entwicklungssitzungen, Commits und kontinuierlicher Projektfortschritt.',
+        currentProject: 'AKTUELLES PROJEKT',
+        developmentActivity: 'ENTWICKLUNGSAKTIVITÄT',
+        calendarYear: 'Kalenderjahr',
+
+        latestSession: 'Letzte Sitzung',
+        currentSession: 'Aktuelle Sitzung',
+
+        sessionActive: 'Sitzung aktiv',
+        sessionPaused: 'Sitzung pausiert',
+        sessionInactive: 'Inaktiv',
+
+        developmentTime: 'Entwicklungszeit',
+        sessions: 'Sitzungen',
+        commits: 'Commits',
+
+        less: 'Weniger',
+        more: 'Mehr'
+    };
+
     get currentHeader(): any {
         return this.toggleValue === 'false' ? this.english : this.german;
     }
@@ -217,5 +261,9 @@ export class Language {
 
     get contact(): any {
         return this.toggleValue === 'false' ? this.contacttxtenglish : this.contacttxtgerman;
+    }
+
+    get workflow(): any {
+        return this.toggleValue === 'false' ? this.workflowtxtenglish : this.workflowtxtgerman;
     }
 }

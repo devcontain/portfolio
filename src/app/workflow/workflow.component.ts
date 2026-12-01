@@ -14,6 +14,8 @@ import {
   ContributionDay
 } from '../shared/services/devnext.service';
 
+import { Language } from '../global/language';
+
 interface ActivityDay {
   date: string;
   dateLabel: string;
@@ -47,6 +49,7 @@ interface TooltipPosition {
 export class WorkflowComponent implements OnInit, OnDestroy {
 
   private readonly devnextService = inject(DevnextService);
+  public readonly languageService = inject(Language);
 
   readonly serverOnline = this.devnextService.serverOnline;
   readonly currentProject = this.devnextService.currentProject;

@@ -48,11 +48,17 @@ section.background-color {
     @include display(flex, flex-start, flex-start, column);
 }
 
+.workflow-header,
+.workflow-status,
+.contributions,
+.tooltip-separator {
+    border-bottom: 1px solid $c-accent;
+}
+
 .workflow-header {
     width: 100%;
     gap: 24px;
     padding-bottom: 32px;
-    border-bottom: 1px solid $c-accent;
 
     >h2 {
         font-size: 64px;
@@ -62,7 +68,6 @@ section.background-color {
 
     >p {
         font-size: 18px;
-        color: $c-fg;
     }
 }
 
@@ -72,7 +77,6 @@ section.background-color {
     align-items: center;
     gap: 48px;
     padding: 32px 0;
-    border-bottom: 1px solid $c-accent;
 }
 
 .server-status,
@@ -157,7 +161,6 @@ section.background-color {
 .contributions {
     gap: 24px;
     padding: 32px 0;
-    border-bottom: 1px solid $c-accent;
 }
 
 .contributions-header {
@@ -357,7 +360,6 @@ button.calendar-day {
     border: 1px solid $c-accent;
     border-radius: 8px;
     background-color: $c-bg;
-    color: $c-fg;
     pointer-events: none;
     font-size: 14px;
     line-height: 1.5;
@@ -414,7 +416,6 @@ button.calendar-day {
 
 .tooltip-separator {
     width: 100%;
-    border-bottom: 1px solid $c-accent;
 }
 
 .tooltip-details {
@@ -470,16 +471,17 @@ button.calendar-day {
         }
     }
 
-    .status-online {
+    .status-online,
+    .current-project>span,
+    .session-details {
         font-size: 14px;
+    }
+
+    .status-online {
         letter-spacing: 0;
     }
 
     .current-project {
-        >span {
-            font-size: 14px;
-        }
-
         >h4 {
             font-size: 22px;
         }
@@ -489,10 +491,6 @@ button.calendar-day {
         >h3 {
             font-size: 22px;
         }
-    }
-
-    .session-details {
-        font-size: 14px;
     }
 
     .session-time {
@@ -514,25 +512,21 @@ button.calendar-day {
 
     .server-status {
         justify-content: space-between;
+    }
 
-        >.vertical-separator {
-            display: none;
-        }
+    .server-status>.vertical-separator,
+    .session-details>.vertical-separator {
+        display: none;
     }
 
     .current-project {
         padding-left: 0;
-        border-left: none;
     }
 
     .session-details {
         flex-direction: column;
         align-items: flex-start;
         gap: 8px;
-
-        >.vertical-separator {
-            display: none;
-        }
     }
 
     .current-session {
@@ -592,7 +586,8 @@ button.calendar-day {
         }
     }
 
-    .workflow-status {
+    .workflow-status,
+    .contributions {
         padding: 24px 0;
     }
 
@@ -617,7 +612,6 @@ button.calendar-day {
     }
 
     .contributions {
-        padding: 24px 0;
         gap: 16px;
     }
 
@@ -664,17 +658,17 @@ button.calendar-day {
         }
     }
 
-    .calendar-legend {
+    .calendar-legend,
+    .session-details {
         font-size: 12px;
+    }
+
+    .calendar-legend {
 
         >.calendar-day {
             width: 12px;
             height: 12px;
         }
-    }
-
-    .session-details {
-        font-size: 12px;
     }
 
     .session-active {
