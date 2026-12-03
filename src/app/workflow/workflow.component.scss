@@ -2,14 +2,17 @@
 
 $terminal-muted: #9a9a9a;
 
+// ============================================================
+// Layout
+// ============================================================
+
 section.background-color {
     @include display(flex, center, center, row);
     background-color: $c-bg;
 }
 
 #workflow,
-.contributions,
-.activity-tooltip {
+.contributions {
     @include display(flex, flex-start, stretch, column);
 }
 
@@ -39,20 +42,35 @@ section.background-color {
 .contributions-header>h3,
 .session-time,
 .session-inactive>strong,
-.tooltip-date {
+.growth-total {
     font-family: var(--ff-fira);
 }
 
 .workflow-header,
-.tooltip-details {
+.latest-session,
+.current-session {
     @include display(flex, flex-start, flex-start, column);
 }
 
 .workflow-header,
 .workflow-status,
-.contributions,
-.tooltip-separator {
+.contributions {
     border-bottom: 1px solid $c-accent;
+}
+
+.server-status,
+.status-online,
+.session-details,
+.session-active,
+.session-inactive {
+    @include display(flex, flex-start, center, row);
+}
+
+.contributions-header,
+.growth-controls,
+.growth-dates {
+    @include display(flex, space-between, center, row);
+    gap: 16px;
 }
 
 .workflow-header {
@@ -77,14 +95,6 @@ section.background-color {
     align-items: center;
     gap: 48px;
     padding: 32px 0;
-}
-
-.server-status,
-.status-online,
-.session-details,
-.session-active,
-.session-inactive {
-    @include display(flex, flex-start, center, row);
 }
 
 .server-status {
@@ -164,8 +174,6 @@ section.background-color {
 }
 
 .contributions-header {
-    @include display(flex, space-between, center, row);
-    gap: 16px;
     margin-bottom: 24px;
 
     >h3 {
@@ -181,113 +189,94 @@ section.background-color {
     }
 }
 
-.calendar-scroll {
-    width: 100%;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    scrollbar-color: $c-accent $c-bg;
+.growth-controls,
+.growth-dates {
+    flex-wrap: wrap;
+}
 
-    >.calendar {
-        margin: 0 auto;
+.growth-total {
+    color: $c-accent;
+
+    >strong {
+        font-size: 42px;
+        font-weight: 500;
     }
-}
-
-.calendar {
-    width: 100%;
-    max-width: 1000px;
-    min-width: 640px;
-}
-
-.calendar-months,
-.calendar-grid,
-.calendar-week {
-    display: grid;
-    gap: 4px;
-}
-
-.calendar-months {
-    font-size: 14px;
-    letter-spacing: 1px;
-    margin-bottom: 12px;
 
     >span {
-        white-space: nowrap;
-    }
-}
-
-.calendar-grid {
-    width: 100%;
-}
-
-.calendar-week {
-    grid-template-rows: repeat(7, auto);
-    align-content: start;
-    min-width: 0;
-}
-
-.calendar-day {
-    display: block;
-    box-sizing: border-box;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    min-width: 0;
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: 3px;
-    background-color: rgba($c-accent, 0.06);
-
-    &[data-level="1"] {
-        background-color: rgba($c-accent, 0.20);
-    }
-
-    &[data-level="2"] {
-        background-color: rgba($c-accent, 0.40);
-    }
-
-    &[data-level="3"] {
-        background-color: rgba($c-accent, 0.65);
-    }
-
-    &[data-level="4"] {
-        background-color: $c-accent;
-    }
-
-    &.calendar-empty {
-        visibility: hidden;
-    }
-}
-
-button.calendar-day {
-    cursor: pointer;
-
-    &:hover,
-    &:focus-visible,
-    &[aria-expanded="true"] {
-        border-color: $c-fg;
-        outline: none;
-    }
-}
-
-.calendar-legend {
-    @include display(flex, flex-start, center, row);
-    gap: 6px;
-    font-size: 14px;
-    margin-top: 8px;
-
-    >.calendar-day {
-        width: 16px;
-        height: 16px;
-    }
-
-    >span:first-child {
-        margin-right: 8px;
-    }
-
-    >span:last-child {
         margin-left: 8px;
+        font-size: 20px;
     }
 }
+
+.growth-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    >button {
+        padding: 8px 16px;
+        border: 1px solid rgba($c-accent, 0.3);
+        border-radius: 4px;
+        background-color: transparent;
+        color: $c-fg;
+        font-family: inherit;
+        cursor: pointer;
+
+        &:hover,
+        &.active {
+            border-color: $c-accent;
+            color: $c-accent;
+            background-color: rgba($c-accent, 0.08);
+        }
+    }
+}
+
+.growth-chart {
+    width: 100%;
+
+    >svg {
+        display: block;
+        width: 100%;
+        height: 220px;
+        overflow: visible;
+    }
+}
+
+.growth-grid {
+    stroke: rgba($c-accent, 0.15);
+    stroke-dasharray: 4 6;
+    vector-effect: non-scaling-stroke;
+}
+
+.growth-area {
+    fill: rgba($c-accent, 0.12);
+}
+
+.growth-line {
+    fill: none;
+    stroke: $c-accent;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.growth-point {
+    fill: $c-accent;
+}
+
+.growth-dates {
+    margin-top: 16px;
+    color: $terminal-muted;
+    font-size: 14px;
+}
+
+.growth-empty {
+    padding: 64px 0;
+    text-align: center;
+    color: $terminal-muted;
+}
+
 
 .workflow-footer {
     @include display(flex, space-between, flex-start, row);
@@ -297,7 +286,6 @@ button.calendar-day {
 
 .latest-session,
 .current-session {
-    @include display(flex, flex-start, flex-start, column);
     gap: 12px;
 }
 
@@ -347,83 +335,6 @@ button.calendar-day {
         font-size: 24px;
         font-weight: 600;
     }
-}
-
-.activity-tooltip {
-    position: fixed;
-    z-index: 100;
-    gap: 12px;
-    width: 280px;
-    max-width: calc(100vw - 32px);
-    box-sizing: border-box;
-    padding: 16px;
-    border: 1px solid $c-accent;
-    border-radius: 8px;
-    background-color: $c-bg;
-    pointer-events: none;
-    font-size: 14px;
-    line-height: 1.5;
-    transform: translateY(-100%);
-
-    &::before,
-    &::after {
-        content: '';
-        position: absolute;
-        left: var(--tooltip-arrow-x, 50%);
-    }
-
-    &::before {
-        bottom: -10px;
-        margin-left: -10px;
-        border-top: 10px solid $c-accent;
-        border-left: 10px solid transparent;
-        border-right: 10px solid transparent;
-    }
-
-    &::after {
-        bottom: -8px;
-        margin-left: -9px;
-        border-top: 9px solid $c-bg;
-        border-left: 9px solid transparent;
-        border-right: 9px solid transparent;
-    }
-
-    &.tooltip-below {
-        transform: none;
-
-        &::before,
-        &::after {
-            bottom: auto;
-            border-top: 0;
-        }
-
-        &::before {
-            top: -10px;
-            border-bottom: 10px solid $c-accent;
-        }
-
-        &::after {
-            top: -8px;
-            border-bottom: 9px solid $c-bg;
-        }
-    }
-}
-
-.tooltip-date {
-    font-size: 18px;
-    font-weight: 600;
-}
-
-.tooltip-separator {
-    width: 100%;
-}
-
-.tooltip-details {
-    gap: 4px;
-}
-
-.tooltip-project {
-    color: $c-accent;
 }
 
 @include respond(1450px) {
@@ -481,16 +392,9 @@ button.calendar-day {
         letter-spacing: 0;
     }
 
-    .current-project {
-        >h4 {
-            font-size: 22px;
-        }
-    }
-
-    .contributions-header {
-        >h3 {
-            font-size: 22px;
-        }
+    .current-project>h4,
+    .contributions-header>h3 {
+        font-size: 22px;
     }
 
     .session-time {
@@ -499,10 +403,9 @@ button.calendar-day {
 }
 
 @include respond(950px) {
-    .workflow-header {
-        >h2 {
-            font-size: 56px;
-        }
+
+    .workflow-header>h2 {
+        font-size: 56px;
     }
 
     .workflow-status {
@@ -553,22 +456,13 @@ button.calendar-day {
         }
     }
 
-    .calendar-months,
-    .calendar-grid,
-    .calendar-week {
-        gap: 3px;
-    }
-
-    .calendar-months {
-        font-size: 12px;
-    }
-
     .workflow-footer {
         gap: 16px;
     }
 }
 
 @include respond(590px) {
+
     #workflow {
         padding-block: 48px;
     }
@@ -591,12 +485,9 @@ button.calendar-day {
         padding: 24px 0;
     }
 
-    .server-status {
-
-        >h3 {
-            font-size: 28px;
-            letter-spacing: 1px;
-        }
+    .server-status>h3 {
+        font-size: 28px;
+        letter-spacing: 1px;
     }
 
     .status-online {
@@ -604,23 +495,34 @@ button.calendar-day {
         font-size: 12px;
     }
 
-    .current-project {
-
-        >h4 {
-            font-size: 20px;
-        }
+    .current-project>h4 {
+        font-size: 20px;
     }
 
     .contributions {
         gap: 16px;
     }
 
-    .session-label {
-        font-size: 14px;
+    .growth-total>strong {
+        font-size: 32px;
     }
 
+    .growth-buttons>button {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .growth-chart>svg {
+        height: 160px;
+    }
+
+    .growth-dates,
     .session-date {
         font-size: 12px;
+    }
+
+    .session-label {
+        font-size: 14px;
     }
 
     .session-time {
@@ -629,14 +531,13 @@ button.calendar-day {
 }
 
 @include respond(490px) {
+
     #workflow {
         padding: 48px 16px;
     }
 
-    .workflow-header {
-        >h2 {
-            font-size: 42px;
-        }
+    .workflow-header>h2 {
+        font-size: 42px;
     }
 
     .server-status {
@@ -652,23 +553,12 @@ button.calendar-day {
         height: 8px;
     }
 
-    .contributions-header {
-        >h3 {
-            font-size: 18px;
-        }
+    .contributions-header>h3 {
+        font-size: 18px;
     }
 
-    .calendar-legend,
     .session-details {
         font-size: 12px;
-    }
-
-    .calendar-legend {
-
-        >.calendar-day {
-            width: 12px;
-            height: 12px;
-        }
     }
 
     .session-active {
@@ -679,14 +569,13 @@ button.calendar-day {
         font-size: 20px;
     }
 
-    .session-inactive {
-        >strong {
-            font-size: 18px;
-        }
+    .session-inactive>strong {
+        font-size: 18px;
     }
 }
 
 @include respond(350px) {
+
     .server-status {
         flex-wrap: wrap;
     }
@@ -706,6 +595,7 @@ button.calendar-day {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .status-dot {
         animation: none;
     }

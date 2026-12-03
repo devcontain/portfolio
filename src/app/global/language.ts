@@ -226,7 +226,11 @@ export class Language {
         commits: 'Commits',
 
         less: 'Less',
-        more: 'More'
+        more: 'More',
+
+        developmentHistory: 'DEVELOPMENT HISTORY',
+        hours: 'Hours',
+        noActivity: 'No development activity recorded yet.'
     };
 
     public workflowtxtgerman = {
@@ -248,7 +252,11 @@ export class Language {
         commits: 'Commits',
 
         less: 'Weniger',
-        more: 'Mehr'
+        more: 'Mehr',
+
+        developmentHistory: 'ENTWICKLUNGSVERLAUF',
+        hours: 'Stunden',
+        noActivity: 'Noch keine Entwicklungsaktivität erfasst.',
     };
 
     get currentHeader(): any {
