@@ -69,128 +69,6 @@ section.background-color {
 .contributions-header,
 .growth-controls,
 .growth-dates {
-    @include display(flex, space-between, center, row);
-    gap: 16px;
-}
-
-.workflow-header {
-    width: 100%;
-    gap: 24px;
-    padding-bottom: 32px;
-
-    >h2 {
-        font-size: 64px;
-        font-weight: 700;
-        color: $c-accent;
-    }
-
-    >p {
-        font-size: 18px;
-    }
-}
-
-.workflow-status {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    gap: 48px;
-    padding: 32px 0;
-}
-
-.server-status {
-    gap: 32px;
-
-    >h3 {
-        font-size: 42px;
-        font-weight: 400;
-        letter-spacing: 3px;
-    }
-}
-
-.vertical-separator {
-    width: 1px;
-    height: 40px;
-    flex-shrink: 0;
-    background-color: rgba($c-accent, 0.6);
-}
-
-.status-online {
-    gap: 12px;
-    font-size: 18px;
-    letter-spacing: 1px;
-    white-space: nowrap;
-}
-
-.status-dot {
-    display: inline-block;
-    flex-shrink: 0;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: $c-accent;
-    animation: status-pulse 2s ease-out infinite;
-
-    &.inactive {
-        box-sizing: border-box;
-        background-color: transparent;
-        border: 1px solid $terminal-muted;
-        animation: none;
-    }
-}
-
-@keyframes status-pulse {
-    0% {
-        box-shadow: 0 0 0 0 rgba($c-accent, 0.6);
-    }
-
-    70% {
-        box-shadow: 0 0 0 7px rgba($c-accent, 0);
-    }
-
-    100% {
-        box-shadow: 0 0 0 0 rgba($c-accent, 0);
-    }
-}
-
-.current-project {
-    @include display(flex, center, end, column);
-    gap: 8px;
-    padding-left: 48px;
-
-    >span {
-        font-size: 16px;
-        letter-spacing: 1px;
-    }
-
-    >h4 {
-        font-size: 26px;
-        font-weight: 600;
-    }
-}
-
-.contributions {
-    gap: 24px;
-    padding: 32px 0;
-}
-
-.contributions-header {
-    margin-bottom: 24px;
-
-    >h3 {
-        font-size: 26px;
-        font-weight: 400;
-        letter-spacing: 2px;
-    }
-
-    >span {
-        font-size: 16px;
-        color: $terminal-muted;
-        white-space: nowrap;
-    }
-}
-
-.growth-controls,
-.growth-dates {
     flex-wrap: wrap;
 }
 
@@ -200,45 +78,73 @@ section.background-color {
     >strong {
         font-size: 42px;
         font-weight: 500;
+        font-variant-numeric: tabular-nums;
     }
 
     >span {
         margin-left: 8px;
-        font-size: 20px;
+        font-size: 16px;
+        color: $terminal-muted;
     }
 }
 
 .growth-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 16px;
 
     >button {
-        padding: 8px 16px;
-        border: 1px solid rgba($c-accent, 0.3);
-        border-radius: 4px;
+        padding: 4px 2px;
+        border: none;
+        border-bottom: 1px solid transparent;
         background-color: transparent;
-        color: $c-fg;
+        color: $terminal-muted;
         font-family: inherit;
+        font-size: 12px;
         cursor: pointer;
 
         &:hover,
         &.active {
-            border-color: $c-accent;
+            border-bottom-color: $c-accent;
             color: $c-accent;
-            background-color: rgba($c-accent, 0.08);
+        }
+
+        &:focus-visible {
+            outline: 1px solid $c-accent;
+            outline-offset: 3px;
         }
     }
 }
 
 .growth-chart {
     width: 100%;
+}
+
+.growth-plot {
+    display: flex;
+    width: 100%;
 
     >svg {
         display: block;
-        width: 100%;
+        flex: 1;
+        min-width: 0;
         height: 220px;
         overflow: visible;
+    }
+}
+
+.growth-axis {
+    position: relative;
+    width: 48px;
+    flex-shrink: 0;
+    color: $terminal-muted;
+    font-size: 12px;
+
+    >span {
+        position: absolute;
+        right: 12px;
+        transform: translateY(-50%);
+        font-variant-numeric: tabular-nums;
     }
 }
 
@@ -267,8 +173,9 @@ section.background-color {
 
 .growth-dates {
     margin-top: 16px;
+    margin-left: 48px;
     color: $terminal-muted;
-    font-size: 14px;
+    font-size: 12px;
 }
 
 .growth-empty {
@@ -507,12 +414,16 @@ section.background-color {
         font-size: 32px;
     }
 
-    .growth-buttons>button {
-        padding: 6px 12px;
-        font-size: 12px;
+    .growth-buttons {
+        gap: 10px;
     }
 
-    .growth-chart>svg {
+    .growth-buttons>button {
+        padding: 4px 2px;
+        font-size: 11px;
+    }
+
+    .growth-plot>svg {
         height: 160px;
     }
 

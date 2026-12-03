@@ -35,58 +35,56 @@
                 <h3>
                     {{ languageService.workflow.developmentHistory }}
                 </h3>
-                <span>{{ calendarYear() }}</span>
             </header>
 
-            <div class="growth-controls">
+            <div class="growth-total">
+                <strong>
+                    {{ growthTotal().toFixed(growthMetric() === 'hours' ? 1 : 0) }}
+                </strong>
 
-                <div class="growth-total">
-                    <strong>
-                        {{ growthTotal().toFixed(growthMetric() === 'hours' ? 1 : 0) }}
-                    </strong>
-
-                    @if (growthMetric() === 'hours') {
-                    <span>h</span>
-                    }
-                </div>
-
-                <div class="growth-buttons">
-                    <button type="button" [class.active]="growthMetric() === 'hours'"
-                        (click)="growthMetric.set('hours')">
-                        {{ languageService.workflow.hours }}
-                    </button>
-
-                    <button type="button" [class.active]="growthMetric() === 'commits'"
-                        (click)="growthMetric.set('commits')">
-                        {{ languageService.workflow.commits }}
-                    </button>
-
-                    <button type="button" [class.active]="growthMetric() === 'sessions'"
-                        (click)="growthMetric.set('sessions')">
-                        {{ languageService.workflow.sessions }}
-                    </button>
-                </div>
-
+                @switch (growthMetric()) {
+                @case ('sessions') {
+                <span>{{ languageService.workflow.sessions }}</span>
+                }
+                @case ('commits') {
+                <span>{{ languageService.workflow.commits }}</span>
+                }
+                @case ('hours') {
+                <span>h</span>
+                }
+                }
             </div>
 
             @if (growthData().length > 0) {
 
             <div class="growth-chart">
 
-                <svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img"
-                    [attr.aria-label]="languageService.workflow.developmentHistory">
+                <div class="growth-plot">
 
-                    @for (y of [20, 65, 110, 155, 200]; track y) {
-                    <line class="growth-grid" x1="0" [attr.y1]="y" x2="1000" [attr.y2]="y" />
-                    }
+                    <div class="growth-axis">
+                        @for (tick of growthTicks(); track tick.y) {
+                        <span [style.top.%]="tick.y / 2">
+                            {{ tick.value }}
+                        </span>
+                        }
+                    </div>
 
-                    <path class="growth-area" [attr.d]="growthArea()" />
+                    <svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img"
+                        [attr.aria-label]="languageService.workflow.developmentHistory">
 
-                    <path class="growth-line" [attr.d]="growthLine()" />
+                        @for (tick of growthTicks(); track tick.y) {
+                        <line class="growth-grid" x1="0" [attr.y1]="tick.y" x2="1000" [attr.y2]="tick.y" />
+                        }
 
-                    <circle class="growth-point" cx="1000" [attr.cy]="200 - growthTotal() / growthMax() * 180" r="4" />
+                        <path class="growth-area" [attr.d]="growthArea()" />
 
-                </svg>
+                        <path class="growth-line" [attr.d]="growthLine()" />
+
+                        <circle class="growth-point" cx="1000" [attr.cy]="getGrowthY(growthTotal())" r="3" />
+
+                    </svg>
+
+                </div>
 
                 <div class="growth-dates">
                     <span>{{ growthData()[0].date }}</span>
@@ -102,6 +100,48 @@
             </div>
 
             }
+
+            <div class="growth-controls">
+
+                <div class="growth-buttons">
+
+                    <button type="button" [class.active]="growthMetric() === 'sessions'"
+                        [attr.aria-pressed]="growthMetric() === 'sessions'" (click)="growthMetric.set('sessions')">
+                        {{ languageService.workflow.sessions }}
+                    </button>
+
+                    <button type="button" [class.active]="growthMetric() === 'commits'"
+                        [attr.aria-pressed]="growthMetric() === 'commits'" (click)="growthMetric.set('commits')">
+                        {{ languageService.workflow.commits }}
+                    </button>
+
+                    <button type="button" [class.active]="growthMetric() === 'hours'"
+                        [attr.aria-pressed]="growthMetric() === 'hours'" (click)="growthMetric.set('hours')">
+                        {{ languageService.workflow.hours }}
+                    </button>
+
+                </div>
+
+                <div class="growth-buttons">
+
+                    <button type="button" [class.active]="growthPeriod() === 30"
+                        [attr.aria-pressed]="growthPeriod() === 30" (click)="growthPeriod.set(30)">
+                        30D
+                    </button>
+
+                    <button type="button" [class.active]="growthPeriod() === 180"
+                        [attr.aria-pressed]="growthPeriod() === 180" (click)="growthPeriod.set(180)">
+                        180D
+                    </button>
+
+                    <button type="button" [class.active]="growthPeriod() === 365"
+                        [attr.aria-pressed]="growthPeriod() === 365" (click)="growthPeriod.set(365)">
+                        365D
+                    </button>
+
+                </div>
+
+            </div>
 
         </div>
 

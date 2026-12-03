@@ -43,22 +43,56 @@ export class WorkflowComponent implements OnInit, OnDestroy {
     )
   }));
 
-  readonly calendarYear = computed(() =>
-    Number(
-      this.devnextService.contributions()[0]?.date.substring(0, 4)
-      ?? new Date().getFullYear()
-    )
-  );
-
-  readonly growthMetric = signal<GrowthMetric>('hours');
+  readonly growthMetric = signal<GrowthMetric>('sessions');
+  readonly growthPeriod = signal<30 | 180 | 365>(30);
 
   readonly growthData = computed<GrowthPoint[]>(() => {
     const metric = this.growthMetric();
+    const period = this.growthPeriod();
+
+    const statistics = this.devnextService.statistics();
+
+    if (!statistics) return [];
+
     const today = this.formatDateKey(new Date());
 
     const days = this.devnextService.contributions()
       .filter(day => day.date <= today)
       .sort((a, b) => a.date.localeCompare(b.date));
+
+    const getValue = (day: typeof days[number]): number => {
+      switch (metric) {
+        case 'hours':
+          return day.developmentSeconds / 3600;
+
+        case 'commits':
+          return day.count;
+
+        case 'sessions':
+          return day.sessions;
+      }
+    };
+
+    const recordedTotal = days.reduce(
+      (total, day) => total + getValue(day),
+      0
+    );
+
+    const historicalTotal = Math.max(
+      0,
+      statistics[metric].total - recordedTotal
+    );
+
+    let total = historicalTotal;
+
+    const cumulative = days.map(day => {
+      total += getValue(day);
+
+      return {
+        date: day.date,
+        value: total
+      };
+    });
 
     const firstActivity = days.findIndex(day =>
       day.developmentSeconds > 0 ||
@@ -66,53 +100,80 @@ export class WorkflowComponent implements OnInit, OnDestroy {
       day.sessions > 0
     );
 
-    if (firstActivity === -1) return [];
+    if (firstActivity === -1 && historicalTotal === 0) {
+      return [];
+    }
 
-    let total = 0;
+    const startIndex = Math.max(
+      0,
+      cumulative.length - period,
+      historicalTotal === 0 ? firstActivity : 0
+    );
 
-    return days.slice(firstActivity).map(day => {
-      switch (metric) {
-        case 'hours':
-          total += day.developmentSeconds / 3600;
-          break;
+    const visible = cumulative.slice(startIndex);
 
-        case 'commits':
-          total += day.count;
-          break;
+    if (visible.length === 0) return [];
 
-        case 'sessions':
-          total += day.sessions;
-          break;
-      }
+    const previousDate = new Date(
+      `${visible[0].date}T00:00:00`
+    );
 
-      return {
-        date: day.date,
-        value: total
-      };
-    });
+    previousDate.setDate(previousDate.getDate() - 1);
+
+    return [
+      {
+        date: this.formatDateKey(previousDate),
+        value: startIndex > 0
+          ? cumulative[startIndex - 1].value
+          : historicalTotal
+      },
+      ...visible
+    ];
   });
 
-  readonly growthTotal = computed(() => {
-    const data = this.growthData();
-    return data[data.length - 1]?.value ?? 0;
+  readonly growthTotal = computed(() =>
+    this.devnextService.statistics()?.[this.growthMetric()].total ?? 0
+  );
+
+  readonly growthMin = computed(() => {
+    const first = this.growthData()[0]?.value ?? 0;
+
+    return Math.floor(first);
   });
+
+  readonly growthStep = computed(() =>
+    Math.max(
+      1,
+      Math.ceil(
+        (this.growthTotal() - this.growthMin()) / 4
+      )
+    )
+  );
 
   readonly growthMax = computed(() =>
-    Math.max(1, this.growthTotal())
+    this.growthMin() + this.growthStep() * 4
   );
+
+  readonly growthTicks = computed(() =>
+    Array.from({ length: 5 }, (_, index) => ({
+      value: this.growthMax() - index * this.growthStep(),
+      y: 20 + index * 45
+    }))
+  );
+
+  getGrowthY(value: number): number {
+    const min = this.growthMin();
+    const max = this.growthMax();
+
+    return 200 - (value - min) / (max - min) * 180;
+  }
 
   readonly growthLine = computed(() => {
     const data = this.growthData();
-    const max = this.growthMax();
-
-    if (data.length === 1) {
-      const y = 200 - data[0].value / max * 180;
-      return `M 0 200 L 1000 ${y}`;
-    }
 
     return data.map((point, index) => {
-      const x = index / (data.length - 1) * 1000;
-      const y = 200 - point.value / max * 180;
+      const x = index / Math.max(1, data.length - 1) * 1000;
+      const y = this.getGrowthY(point.value);
 
       return `${index === 0 ? 'M' : 'L'} ${x} ${y}`;
     }).join(' ');
