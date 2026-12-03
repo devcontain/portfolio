@@ -61,14 +61,16 @@ export class HeaderComponent {
     return true;
   }
 
-  /**
-   * Calculate scroll metrics for a target element
-   * @param {HTMLElement} el - element to measure position of
-   * @returns {{start: number, distance: number}} start offset and distance to target element
-   */
   private scrollMetrics(el: HTMLElement): { start: number; distance: number } {
     const start = window.pageYOffset;
-    const end = el.getBoundingClientRect().top + start;
+    const rect = el.getBoundingClientRect();
+
+    let end = rect.top + start;
+
+    if (el.id === 'workflow') {
+      end += (rect.height - window.innerHeight) / 2;
+    }
+
     return { start, distance: end - start };
   }
 

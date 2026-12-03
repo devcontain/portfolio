@@ -2,10 +2,6 @@
 
 $terminal-muted: #9a9a9a;
 
-// ============================================================
-// Layout
-// ============================================================
-
 section.background-color {
     @include display(flex, center, center, row);
     background-color: $c-bg;
@@ -69,7 +65,133 @@ section.background-color {
 .contributions-header,
 .growth-controls,
 .growth-dates {
+    @include display(flex, space-between, center, row);
+    gap: 16px;
+}
+
+.workflow-header {
+    width: 100%;
+    gap: 24px;
+    padding-bottom: 32px;
+
+    >h2 {
+        font-size: 64px;
+        font-weight: 700;
+        color: $c-accent;
+    }
+
+    >p {
+        font-size: 18px;
+    }
+}
+
+.workflow-status {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 48px;
+    padding: 32px 0;
+}
+
+.server-status {
+    gap: 32px;
+
+    >h3 {
+        font-size: 42px;
+        font-weight: 400;
+        letter-spacing: 3px;
+    }
+}
+
+.vertical-separator {
+    width: 1px;
+    height: 40px;
+    flex-shrink: 0;
+    background-color: rgba($c-accent, 0.6);
+}
+
+.status-online {
+    gap: 12px;
+    font-size: 18px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.status-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: $c-accent;
+    animation: status-pulse 2s ease-out infinite;
+
+    &.inactive {
+        box-sizing: border-box;
+        background-color: transparent;
+        border: 1px solid $terminal-muted;
+        animation: none;
+    }
+}
+
+@keyframes status-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba($c-accent, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 7px rgba($c-accent, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba($c-accent, 0);
+    }
+}
+
+.current-project {
+    @include display(flex, center, end, column);
+    gap: 8px;
+    padding-left: 48px;
+
+    >span {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    >h4 {
+        font-size: 26px;
+        font-weight: 600;
+    }
+}
+
+.contributions {
+    gap: 24px;
+    padding: 32px 0;
+}
+
+.contributions-header {
+    margin-bottom: 8px;
+
+    >h3 {
+        font-size: 26px;
+        font-weight: 400;
+        letter-spacing: 2px;
+    }
+
+    >span {
+        font-size: 16px;
+        color: $terminal-muted;
+        white-space: nowrap;
+    }
+}
+
+.growth-controls,
+.growth-dates {
     flex-wrap: wrap;
+}
+
+.growth-controls {
+    margin-left: 48px;
 }
 
 .growth-total {
@@ -94,19 +216,30 @@ section.background-color {
     gap: 16px;
 
     >button {
+        width: auto;
+        height: auto;
+        min-width: 0;
+        min-height: 0;
+        margin: 0;
         padding: 4px 2px;
         border: none;
+        border-radius: 0;
         border-bottom: 1px solid transparent;
-        background-color: transparent;
+        background: transparent;
+        box-shadow: none;
         color: $terminal-muted;
         font-family: inherit;
         font-size: 12px;
+        font-weight: 400;
+        line-height: 1.4;
         cursor: pointer;
 
         &:hover,
         &.active {
             border-bottom-color: $c-accent;
             color: $c-accent;
+            background: transparent;
+            box-shadow: none;
         }
 
         &:focus-visible {
@@ -183,7 +316,6 @@ section.background-color {
     text-align: center;
     color: $terminal-muted;
 }
-
 
 .workflow-footer {
     @include display(flex, space-between, flex-start, row);
@@ -427,6 +559,19 @@ section.background-color {
         height: 160px;
     }
 
+    .growth-axis {
+        width: 32px;
+
+        >span {
+            right: 8px;
+        }
+    }
+
+    .growth-controls,
+    .growth-dates {
+        margin-left: 32px;
+    }
+
     .growth-dates,
     .session-date {
         font-size: 12px;
@@ -466,6 +611,11 @@ section.background-color {
 
     .contributions-header>h3 {
         font-size: 18px;
+    }
+
+    .growth-controls {
+        margin-left: 0;
+        gap: 12px;
     }
 
     .session-details {
