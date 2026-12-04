@@ -367,14 +367,119 @@ textarea {
 
 @include respond(520px) {
     #contact>div.form-contain {
-        >form .con-information-pos {
-            padding-right: 16px;
-            padding-left: 16px;
+        >form>div.con-information-pos {
+            padding: 20px 16px;
+        }
+    }
+}
+
+@include respond(590px) {
+    #contact {
+        padding-block: 48px;
+
+        >div.contact-me {
+            padding-bottom: 48px;
+
+            >h1 {
+                font-size: 48px;
+                line-height: 48px;
+            }
+
+            >h2 {
+                font-size: 20px;
+                line-height: 24px;
+                padding-bottom: 16px;
+            }
+
+            >h2.distance-second {
+                padding-top: 24px;
+            }
+
+            >span,
+            >div span {
+                font-size: 16px;
+                text-align: left;
+            }
+
+            >div {
+                padding-top: 24px;
+            }
         }
 
-        >form .con-button-pos {
-            padding-top: 74px;
+        >div.form-contain {
+            >form {
+                .contact-question {
+                    font-size: 20px;
+                    line-height: 24px;
+                    padding-bottom: 16px;
+                }
+
+                >div.con-information-pos {
+                    padding: 24px;
+                }
+            }
         }
+    }
+
+    input,
+    textarea {
+        font-size: 16px;
+    }
+
+    textarea {
+        box-sizing: border-box;
+    }
+
+    .validation-slot {
+        font-size: 14px;
+        min-height: 40px;
+        line-height: 20px;
+    }
+
+    .con-police-pos {
+        font-size: 14px;
+        padding-top: 24px;
+        height: auto;
+    }
+
+    .con-button-pos {
+        margin-top: 24px;
+        padding-bottom: 16px;
+    }
+}
+
+@include respond(490px) {
+    #contact {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 48px 16px;
+
+        >div.contact-me {
+            >h1 {
+                font-size: 42px;
+                line-height: 44px;
+            }
+
+            >h2 {
+                font-size: 18px;
+                line-height: 22px;
+            }
+        }
+
+        >div.form-contain {
+            >form {
+                .contact-question {
+                    font-size: 18px;
+                    line-height: 22px;
+                }
+            }
+        }
+    }
+
+    .validation-slot {
+        font-size: 12px;
+        line-height: 18px;
+        min-height: 36px;
     }
 }
 
@@ -391,5 +496,34 @@ textarea {
 
     #contact>div.contact-me>div span.farbcode-green {
         padding-left: 0;
+    }
+}
+
+@include respond(350px) {
+    #contact {
+        >div.contact-me {
+            >h1 {
+                font-size: 36px;
+                line-height: 38px;
+            }
+
+            >span,
+            >div span {
+                font-size: 14px;
+            }
+        }
+
+        >div.form-contain {
+            >form {
+                >div.con-information-pos {
+                    padding: 16px 12px;
+                }
+
+                .contact-question {
+                    font-size: 17px;
+                    line-height: 21px;
+                }
+            }
+        }
     }
 }

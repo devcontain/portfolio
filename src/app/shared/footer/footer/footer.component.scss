@@ -35,6 +35,7 @@ section {
       translate: -50% 0;
       font-family: var(--ff-fira);
       color: $c-accent;
+      white-space: nowrap;
     }
 
     >span:hover {
