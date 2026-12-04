@@ -167,19 +167,23 @@ input {
     }
 }
 
+:host .button:not(.is-active) {
+    opacity: 0.4;
+    cursor: default;
+}
+
 :host .button:not(.is-active):hover .btn-span-one,
 :host .button:not(.is-active):hover .btn-span-sec {
     animation: none !important;
     cursor: default !important;
-    border-color: unset !important;
-    color: unset !important;
+    color: inherit !important;
 }
 
 :host .button:not(.is-active):hover {
     animation: none !important;
     cursor: default !important;
-    border-color: unset !important;
-    color: none !important;
+    border-color: #fff !important;
+    color: #fff !important;
 }
 
 .con-button-pos {
@@ -230,7 +234,6 @@ textarea {
     min-block-size: 3.5rlh;
 }
 
-/* Checkbox */
 .container {
     position: relative;
     padding-left: 35px;
@@ -282,7 +285,6 @@ textarea {
     transform: rotate(45deg);
 }
 
-/* Overlay */
 .mail-sent-overlay {
     position: fixed;
     inset: 0;

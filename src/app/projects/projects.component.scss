@@ -4,7 +4,8 @@ $psp: ">div.projects>div.single-project>div.place-single-project";
 
 .background-color {
     background-color: $c-bg;
-    padding-block: var(--section-padding-y);
+    padding-top: 64px;
+    padding-bottom: var(--section-padding-y);
 }
 
 section {
@@ -36,7 +37,7 @@ section {
 
         .portfolio-header {
             @include display(flex, center, start, column);
-            padding-bottom: 64px;
+            padding-bottom: 32px;
 
             h1 {
                 padding-bottom: 32px;
@@ -56,9 +57,9 @@ section {
             }
 
             span {
-                @include position(null, null, 44px, 456px);
+                @include position(null, null, auto, 456px);
                 max-width: 100%;
-                padding-bottom: 32px;
+                padding-bottom: 0px;
                 font-family: var(--ff-karla);
                 font-size: var(--fs-body);
                 line-height: var(--lh-body);
@@ -274,7 +275,7 @@ img.back {
 
 @include respond(1500px) {
     section {
-        justify-content: center;
+        justify-content: flex-start;
         gap: 0;
 
         >div.preview-projects {
@@ -282,7 +283,7 @@ img.back {
         }
 
         >div {
-            width: 702px;
+            width: 100%;
             padding-left: 0;
 
             .projects {
@@ -295,46 +296,19 @@ img.back {
             }
 
             #{$psp} {
-                align-items: start;
-                flex-direction: column;
-                width: 670px;
+                width: 100%;
                 gap: 10px;
             }
         }
     }
 }
 
-@include respond(950px) {
+@include respond(850px) {
     section {
         >div {
-            width: 602px;
-
             #{$psp} {
-                width: 570px;
-            }
-        }
-    }
-}
-
-@include respond(700px) {
-    section {
-        >div {
-            width: 502px;
-
-            #{$psp} {
-                width: 470px;
-            }
-        }
-    }
-}
-
-@include respond(590px) {
-    section {
-        >div {
-            width: 452px;
-
-            #{$psp} {
-                width: 420px;
+                align-items: start;
+                flex-direction: column;
             }
         }
     }
@@ -342,7 +316,7 @@ img.back {
 
 @include respond(490px) {
     section {
-        padding-inline: 20px;
+        padding-inline: 16px;
 
         >div {
             width: 100%;
