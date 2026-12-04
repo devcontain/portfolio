@@ -114,7 +114,8 @@ span:hover img {
     min-height: 388px;
 
     >div {
-      @include display(flex, space-between, center, row);
+      @include display(flex, space-between, flex-end, row);
+      padding-bottom: 112px;
 
       >span {
         top: auto;
@@ -129,11 +130,28 @@ span:hover img {
 @include respond(500px) {
   section {
     >div {
-      >div.place-logo {
+      padding-bottom: 170px;
 
-        >div.logos,
-        >span {
+      >div.place-logo {
+        >div.logos {
           margin-left: -28px;
+          margin-bottom: 0;
+        }
+
+        >span {
+          position: absolute;
+          left: 50%;
+          translate: -50% 0;
+          margin-left: 0;
+          white-space: nowrap;
+
+          &:nth-last-child(2) {
+            bottom: 88px;
+          }
+
+          &:last-child {
+            bottom: 62px;
+          }
         }
       }
 

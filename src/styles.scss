@@ -33,6 +33,11 @@
     margin: 0;
 }
 
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #07aa8c #021814;
+}
+
 html.no-scroll {
     scroll-behavior: smooth;
     overflow-y: hidden;
