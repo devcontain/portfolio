@@ -42,8 +42,8 @@ section {
             h1 {
                 padding-bottom: 32px;
                 font-family: var(--ff-fira);
-                font-size: 64px;
-                line-height: 1;
+                font-size: var(--fs-section-heading);
+                line-height: var(--lh-heading);
                 color: $c-accent;
                 overflow-wrap: anywhere;
             }
@@ -51,8 +51,8 @@ section {
             h2 {
                 padding-bottom: 32px;
                 font-family: var(--ff-karla);
-                font-size: 24px;
-                line-height: 28.06px;
+                font-size: var(--fs-section-subheading);
+                line-height: var(--lh-heading);
                 color: $c-accent;
             }
 
@@ -61,7 +61,8 @@ section {
                 max-width: 100%;
                 padding-bottom: 32px;
                 font-family: var(--ff-karla);
-                font-size: 18px;
+                font-size: var(--fs-body);
+                line-height: var(--lh-body);
             }
         }
 
@@ -87,13 +88,15 @@ section {
 
                     h3 {
                         font-family: var(--ff-fira);
-                        font-size: 24px;
+                        font-size: var(--fs-project-heading);
+                        line-height: var(--lh-heading);
                         overflow-wrap: anywhere;
                     }
 
                     span {
                         font-family: var(--ff-karla);
-                        font-size: 18px;
+                        font-size: var(--fs-body);
+                        line-height: var(--lh-body);
                     }
 
                     >div {
@@ -369,10 +372,6 @@ img.back {
                     justify-content: flex-start;
                     column-gap: 12px;
                     row-gap: 8px;
-                }
-
-                span {
-                    font-size: 16px;
                 }
             }
         }

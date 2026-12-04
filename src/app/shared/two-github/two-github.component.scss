@@ -37,6 +37,8 @@
             #08463B 93.28%);
 
     font-family: var(--ff-karla);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
     color: $c-fg;
 
     animation: cardPop 240ms cubic-bezier(.2, .8, .2, 1) both;
@@ -67,14 +69,15 @@
 
     h2 {
         font-family: var(--ff-fira);
-        font-size: 48px;
+        font-size: var(--fs-section-heading);
+        line-height: var(--lh-heading);
         color: $c-accent;
         margin-bottom: 16px;
     }
 
     p {
-        font-size: 18px;
-        line-height: 1.5;
+        font-size: var(--fs-body);
+        line-height: var(--lh-body);
     }
 }
 
@@ -110,12 +113,13 @@
 
     h3 {
         font-family: var(--ff-fira);
-        font-size: 26px;
+        font-size: var(--fs-project-heading);
+        line-height: var(--lh-heading);
     }
 
     p {
-        font-size: 16px;
-        line-height: 1.5;
+        font-size: var(--fs-body);
+        line-height: var(--lh-body);
         flex-grow: 1;
     }
 }
@@ -124,7 +128,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 12px;
+    font-size: var(--fs-secondary);
     letter-spacing: 2px;
     color: $c-accent;
 
@@ -137,7 +141,7 @@
 
 .github-link {
     color: $c-accent;
-    font-size: 16px;
+    font-size: var(--fs-button);
 }
 
 @keyframes fadeIn {
@@ -165,12 +169,6 @@
 @include respond(675px) {
     .cart-layer {
         padding: 48px 24px 32px;
-    }
-
-    .github-header {
-        h2 {
-            font-size: 32px;
-        }
     }
 
     .github-options {

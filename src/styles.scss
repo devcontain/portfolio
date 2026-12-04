@@ -5,6 +5,21 @@
     --ff-fira: "Fira Sans", system-ui, sans-serif;
     --ff-karla: "Karla", system-ui, sans-serif;
 
+    --fs-hero: 128px;
+    --fs-hero-subtitle: 40px;
+    --fs-section-heading: 64px;
+    --fs-section-subheading: 24px;
+    --fs-project-heading: 24px;
+    --fs-body: 18px;
+    --fs-button: 16px;
+    --fs-secondary: 14px;
+    --fs-validation: 14px;
+    --fs-dashboard-value: 42px;
+    --fs-chart-label: 12px;
+
+    --lh-heading: 1.1;
+    --lh-body: 1.4;
+
     --cc-color: #22d3ee;
     --cc-glow: rgba(34, 211, 238, .75);
     --cc-glow-alpha: 0.75;
@@ -36,6 +51,20 @@ h2 {
     &:hover {
         cursor: default;
     }
+}
+
+.btn-span-one {
+    content-visibility: hidden;
+    font-size: var(--fs-button);
+}
+
+.btn-span-sec {
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+    position: absolute;
+    z-index: 0;
+    font-size: var(--fs-button);
 }
 
 .section-container {
@@ -220,27 +249,42 @@ button {
 @media (max-width: 1450px) {
     :root {
         --section-padding-x: 96px;
+
+        --fs-hero: 112px;
+        --fs-hero-subtitle: 36px;
     }
 }
 
 @media (max-width: 1200px) {
     :root {
         --section-padding-x: 64px;
+
+        --fs-hero: 96px;
+        --fs-hero-subtitle: 32px;
     }
 }
 
 @media (max-width: 950px) {
     :root {
         --section-padding-x: 48px;
+
+        --fs-hero: 80px;
+        --fs-hero-subtitle: 28px;
+        --fs-section-heading: 56px;
+        --fs-dashboard-value: 36px;
     }
 }
 
-/* 
-@media (max-width: 700px) {
+@media (max-width: 590px) {
     :root {
-        --section-padding-x: 32px;
+        --fs-hero: 64px;
+        --fs-hero-subtitle: 24px;
+        --fs-section-heading: 48px;
+        --fs-section-subheading: 22px;
+        --fs-body: 16px;
+        --fs-dashboard-value: 32px;
     }
-} */
+}
 
 @media (max-width: 500px) {
     .logos {
@@ -253,8 +297,27 @@ button {
     }
 }
 
-/* @media (max-width: 490px) {
+@media (max-width: 490px) {
     :root {
-        --section-padding-x: 20px;
+        --fs-hero: 56px;
+        --fs-hero-subtitle: 22px;
+        --fs-section-heading: 42px;
+        --fs-section-subheading: 20px;
+        --fs-project-heading: 22px;
+        --fs-validation: 12px;
+        --fs-dashboard-value: 26px;
     }
-} */
+}
+
+@media (max-width: 350px) {
+    :root {
+        --fs-hero: 48px;
+        --fs-hero-subtitle: 20px;
+        --fs-section-heading: 36px;
+        --fs-section-subheading: 18px;
+        --fs-project-heading: 20px;
+        --fs-button: 14px;
+        --fs-secondary: 12px;
+        --fs-dashboard-value: 24px;
+    }
+}

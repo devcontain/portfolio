@@ -49,8 +49,8 @@
     @include display(flex, center, baseline, column);
     @include position(null, null, null, 536px);
     font-family: var(--ff-karla);
-    font-size: 18px;
-    line-height: 21.6px;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
     border-radius: 30px;
     border: 1px solid $c-accent;
     background-color: rgb(31, 46, 43);
@@ -60,8 +60,8 @@
 
     >h4 {
         font-family: var(--ff-fira);
-        font-size: 64px;
-        line-height: 64px;
+        font-size: var(--fs-section-heading);
+        line-height: var(--lh-heading);
         letter-spacing: -0.03em;
         text-align: left;
         color: $c-accent;
@@ -70,7 +70,7 @@
 
     >div {
         font-family: var(--ff-karla);
-        font-size: 18px;
+        font-size: var(--fs-body);
         text-align: left;
         color: #ffffffad;
     }
@@ -88,15 +88,16 @@
 
 h3 {
     font-family: var(--ff-karla);
-    font-size: 24px;
+    font-size: var(--fs-section-subheading);
+    line-height: var(--lh-heading);
     color: $c-accent;
     padding-bottom: 10px;
 }
 
 h5 {
     font-family: var(--ff-fira);
-    font-size: 24px;
-    line-height: 28.8px;
+    font-size: var(--fs-section-subheading);
+    line-height: var(--lh-heading);
 }
 
 .white {
@@ -146,12 +147,12 @@ img.icon {
 
         >span {
             font-family: var(--ff-fira);
-            font-size: 18px;
-            line-height: 21.6px;
+            font-size: var(--fs-body);
+            line-height: var(--lh-body);
             letter-spacing: -0.03em;
             width: 100%;
             text-align: center;
-            min-height: calc(2 * 21.6px);
+            min-height: calc(2 * var(--fs-body) * var(--lh-body));
         }
     }
 }
@@ -203,15 +204,9 @@ img.icon {
     .skill-set-container {
         @include position($w: 636px);
         gap: 60px;
-        font-size: 22px;
-
-        >h4 {
-            font-size: 84px;
-        }
     }
 
     h3 {
-        font-size: 34px;
         padding-bottom: 14px;
     }
 
@@ -229,14 +224,9 @@ img.icon {
         @include position($w: 536px);
         gap: 46px;
         height: 100%;
-
-        >h4 {
-            font-size: 64px;
-        }
     }
 
     h3 {
-        font-size: 24px;
         padding-bottom: 10px;
     }
 
@@ -259,7 +249,6 @@ img.icon {
 
     .skill-set-container {
         @include position($w: 436px);
-        font-size: 16px;
         gap: 32px;
     }
 
@@ -269,10 +258,6 @@ img.icon {
 
         >div {
             padding-bottom: 16px;
-
-            >span {
-                font-size: 16px;
-            }
         }
     }
 
@@ -286,6 +271,10 @@ img.icon {
 }
 
 @include respond(590px) {
+    #skills {
+        text-align: left;
+    }
+
     .skill-set-container {
         @include position($w: 386px);
         gap: 32px;
@@ -325,10 +314,6 @@ img.icon {
 
     .icon-container-pos {
         width: 380px;
-    }
-
-    h5 {
-        font-size: 20px;
     }
 }
 

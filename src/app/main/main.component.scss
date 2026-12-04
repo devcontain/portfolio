@@ -27,14 +27,16 @@ section.background-color {
 
 h1 {
     font-family: var(--ff-karla);
-    font-size: 128px;
+    font-size: var(--fs-hero);
+    line-height: var(--lh-heading);
     letter-spacing: -0.02em;
     color: $c-fg;
 }
 
 h2 {
     font-family: var(--ff-fira);
-    font-size: 40px;
+    font-size: var(--fs-hero-subtitle);
+    line-height: var(--lh-heading);
     color: $c-fg;
 }
 
@@ -139,7 +141,7 @@ app-marquee {
 
     >a {
         font-family: var(--ff-karla);
-        font-size: 18px;
+        font-size: var(--fs-body);
         text-decoration: none;
         color: #fff;
 
@@ -185,14 +187,6 @@ app-marquee {
 }
 
 @include respond(1400px) {
-    h1 {
-        font-size: 100px;
-    }
-
-    h2 {
-        font-size: 28px;
-    }
-
     /*     .arrow-box {
         margin-left: 124px;
     } */
@@ -224,26 +218,9 @@ app-marquee {
     }
 }
 
-@include respond(1000px) {
-    h1 {
-        font-size: 90px;
-    }
-}
-
-@include respond(740px) {
-    h1 {
-        font-size: 74px;
-    }
-
-    h2 {
-        font-size: 24px;
-    }
-}
-
 @include respond(600px) {
     h1 {
         text-align: center;
-        font-size: 68px;
     }
 
     .headline>div {

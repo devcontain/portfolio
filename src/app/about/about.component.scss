@@ -50,8 +50,8 @@ h3 {
     @include display(flex, flex-start, flex-start, column);
     width: 602px;
     font-family: var(--ff-karla);
-    font-size: 24px;
-    line-height: 21.6px;
+    font-size: var(--fs-section-subheading);
+    line-height: var(--lh-heading);
     color: $c-accent;
     padding-bottom: 10px;
 }
@@ -60,7 +60,8 @@ h3 {
     @include display(flex, center, flex-start, column);
     @include position(null, null, null, 536px);
     font-family: var(--ff-karla);
-    font-size: 18px;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
     border-radius: 30px;
     border: 1px solid $c-accent;
     background-color: rgb(31, 46, 43);
@@ -69,7 +70,8 @@ h3 {
 
     >h4 {
         font-family: var(--ff-fira);
-        font-size: 64px;
+        font-size: var(--fs-section-heading);
+        line-height: var(--lh-heading);
         letter-spacing: -0.03em;
         color: $c-accent;
     }
@@ -82,7 +84,7 @@ h3 {
     >div {
         @include display(flex, center, start, row);
         font-family: var(--ff-karla);
-        font-size: 18px;
+        font-size: var(--fs-body);
         color: #ffffffad;
         gap: 42px;
         padding-bottom: 32px;
@@ -144,19 +146,9 @@ span.hover-text:hover {
 
     .about-me-container {
         width: 636px;
-        font-size: 22px;
-
-        >h4 {
-            font-size: 84px;
-        }
-
-        >div {
-            font-size: 22px;
-        }
     }
 
     h3 {
-        font-size: 34px;
         width: 702px;
         padding-bottom: 14px;
     }
@@ -185,21 +177,17 @@ span.hover-text:hover {
 
     .about-me-container {
         width: 536px;
-        font-size: 18px;
 
         >h4 {
-            font-size: 64px;
             padding-bottom: 16px;
         }
 
         >div {
-            font-size: 16px;
             padding-bottom: 20px;
         }
     }
 
     h3 {
-        font-size: 24px;
         width: 602px;
         padding-bottom: 10px;
     }
@@ -226,20 +214,13 @@ span.hover-text:hover {
 
     .about-me-container {
         width: 436px;
-        font-size: 16px;
-
-        >h4 {
-            font-size: 54px;
-        }
 
         >div {
-            font-size: 16px;
             padding-bottom: 18px;
         }
     }
 
     h3 {
-        font-size: 24px;
         width: 502px;
         padding-bottom: 10px;
     }
@@ -264,12 +245,14 @@ span.hover-text:hover {
         }
     }
 
+    .about-me-text {
+        text-align: left;
+    }
+
     .about-me-container {
         width: 386px;
-        font-size: 16px;
 
         >h4 {
-            font-size: 54px;
             padding-bottom: 14px;
         }
 
@@ -278,13 +261,11 @@ span.hover-text:hover {
         }
 
         >div {
-            font-size: 16px;
             padding-bottom: 14px;
         }
     }
 
     h3 {
-        font-size: 22px;
         width: 452px;
     }
 }
@@ -319,24 +300,17 @@ span.hover-text:hover {
 
     .about-me-container {
         width: 230px;
-        font-size: 16px;
-
-        >h4 {
-            font-size: 44px;
-        }
 
         >span {
             padding-bottom: 14px;
         }
 
         >div {
-            font-size: 16px;
             padding-bottom: 14px;
         }
     }
 
     h3 {
-        font-size: 22px;
         width: 296px;
     }
 }

@@ -29,8 +29,8 @@ section.background-color {
 
         >h1 {
             font-family: var(--ff-fira);
-            font-size: 64px;
-            line-height: 64px;
+            font-size: var(--fs-section-heading);
+            line-height: var(--lh-heading);
             letter-spacing: -.03em;
             color: $c-accent;
             padding-top: 16px;
@@ -39,8 +39,8 @@ section.background-color {
 
         >h2 {
             font-family: var(--ff-karla);
-            font-size: 24px;
-            line-height: 28px;
+            font-size: var(--fs-section-subheading);
+            line-height: var(--lh-heading);
             color: $c-accent;
             padding-bottom: 32px;
         }
@@ -53,7 +53,8 @@ section.background-color {
         >div span {
             display: block;
             font-family: var(--ff-karla);
-            font-size: 18px;
+            font-size: var(--fs-body);
+            line-height: var(--lh-body);
             color: #fff;
             overflow-wrap: anywhere;
             text-align: justify;
@@ -75,8 +76,8 @@ section.background-color {
         >form {
             .contact-question {
                 font-family: var(--ff-fira);
-                font-size: 24px;
-                line-height: 28.8px;
+                font-size: var(--fs-section-subheading);
+                line-height: var(--lh-heading);
                 color: $c-accent;
                 padding-bottom: 32px;
             }
@@ -135,7 +136,8 @@ input {
 .con-police-pos {
     @include display(flex, center, start, column);
     font-family: var(--ff-karla);
-    font-size: 16px;
+    font-size: var(--fs-secondary);
+    line-height: var(--lh-body);
     padding-top: 48px;
     @include position(null, null, 75px);
     cursor: default;
@@ -194,6 +196,8 @@ input {
 }
 
 .validation-slot {
+    font-size: var(--fs-validation);
+    line-height: var(--lh-body);
     min-height: 1.4em;
     margin-top: 6px;
     display: block;
@@ -202,7 +206,8 @@ input {
 input,
 textarea {
     font-family: var(--ff-karla);
-    font-size: 24px;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
     color: $c-accent;
     background-color: $c-bg;
     border: none;
@@ -231,7 +236,7 @@ textarea {
     position: relative;
     padding-left: 35px;
     margin-bottom: 22px;
-    font-size: 22px;
+    font-size: var(--fs-body);
     user-select: none;
 
     &:hover span {
@@ -293,7 +298,8 @@ textarea {
     >span {
         color: $c-accent;
         font-family: var(--ff-fira);
-        font-size: clamp(48px, 3vw, 58px);
+        font-size: var(--fs-section-heading);
+        line-height: var(--lh-heading);
         text-align: center;
         will-change: transform, opacity;
         transform-origin: top center;
@@ -321,7 +327,6 @@ textarea {
     60% {
         opacity: 1;
         transform: translateY(4%) scaleY(0.98);
-        filter: blur(0);
     }
 
     100% {
@@ -365,14 +370,6 @@ textarea {
     }
 }
 
-@include respond(520px) {
-    #contact>div.form-contain {
-        >form>div.con-information-pos {
-            padding: 20px 16px;
-        }
-    }
-}
-
 @include respond(590px) {
     #contact {
         padding-block: 48px;
@@ -380,14 +377,7 @@ textarea {
         >div.contact-me {
             padding-bottom: 48px;
 
-            >h1 {
-                font-size: 48px;
-                line-height: 48px;
-            }
-
             >h2 {
-                font-size: 20px;
-                line-height: 24px;
                 padding-bottom: 16px;
             }
 
@@ -397,7 +387,6 @@ textarea {
 
             >span,
             >div span {
-                font-size: 16px;
                 text-align: left;
             }
 
@@ -409,8 +398,6 @@ textarea {
         >div.form-contain {
             >form {
                 .contact-question {
-                    font-size: 20px;
-                    line-height: 24px;
                     padding-bottom: 16px;
                 }
 
@@ -421,23 +408,15 @@ textarea {
         }
     }
 
-    input,
-    textarea {
-        font-size: 16px;
-    }
-
     textarea {
         box-sizing: border-box;
     }
 
     .validation-slot {
-        font-size: 14px;
         min-height: 40px;
-        line-height: 20px;
     }
 
     .con-police-pos {
-        font-size: 14px;
         padding-top: 24px;
         height: auto;
     }
@@ -448,37 +427,22 @@ textarea {
     }
 }
 
+@include respond(520px) {
+    #contact>div.form-contain {
+        >form>div.con-information-pos {
+            padding: 20px 16px;
+        }
+    }
+}
+
 @include respond(490px) {
     #contact {
         width: 100%;
         box-sizing: border-box;
         padding: 48px 16px;
-
-        >div.contact-me {
-            >h1 {
-                font-size: 42px;
-                line-height: 44px;
-            }
-
-            >h2 {
-                font-size: 18px;
-                line-height: 22px;
-            }
-        }
-
-        >div.form-contain {
-            >form {
-                .contact-question {
-                    font-size: 18px;
-                    line-height: 22px;
-                }
-            }
-        }
     }
 
     .validation-slot {
-        font-size: 12px;
-        line-height: 18px;
         min-height: 36px;
     }
 }
@@ -501,27 +465,10 @@ textarea {
 
 @include respond(350px) {
     #contact {
-        >div.contact-me {
-            >h1 {
-                font-size: 36px;
-                line-height: 38px;
-            }
-
-            >span,
-            >div span {
-                font-size: 14px;
-            }
-        }
-
         >div.form-contain {
             >form {
                 >div.con-information-pos {
                     padding: 16px 12px;
-                }
-
-                .contact-question {
-                    font-size: 17px;
-                    line-height: 21px;
                 }
             }
         }

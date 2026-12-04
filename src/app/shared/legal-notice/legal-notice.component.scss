@@ -34,20 +34,23 @@ section {
     h1 {
         font-family: Fira_Code;
         font-weight: bolder;
-        font-size: 32px;
+        font-size: var(--fs-section-title-small);
+        line-height: var(--lh-heading);
         color: #FFFFFFCC;
     }
 
     p {
         display: block;
         text-align: justify;
-        font-family: Karla;
-        font-size: 18px;
+        font-family: var(--ff-karla);
+        font-size: var(--fs-body);
+        line-height: var(--lh-body);
     }
 
     a {
-        font-family: Karla;
-        font-size: 18px;
+        font-family: var(--ff-karla);
+        font-size: var(--fs-body);
+        line-height: var(--lh-body);
         text-decoration: none;
         color: #FFFFFFCC;
 
@@ -70,10 +73,14 @@ section {
 }
 
 @media (max-width: 700px) {
-
     section>.data-notice {
         padding-right: 16px;
         padding-left: 16px;
     }
+}
 
+@media (max-width: 590px) {
+    section p {
+        text-align: left;
+    }
 }

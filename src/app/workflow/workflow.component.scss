@@ -17,6 +17,8 @@ section.background-color {
     width: 100%;
     box-sizing: border-box;
     font-family: var(--ff-karla);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
     color: $c-fg;
     cursor: default;
     padding-block: 164px;
@@ -75,13 +77,15 @@ section.background-color {
     padding-bottom: 32px;
 
     >h2 {
-        font-size: 64px;
+        font-size: var(--fs-section-heading);
+        line-height: var(--lh-heading);
         font-weight: 700;
         color: $c-accent;
     }
 
     >p {
-        font-size: 18px;
+        font-size: var(--fs-body);
+        line-height: var(--lh-body);
     }
 }
 
@@ -97,7 +101,8 @@ section.background-color {
     gap: 32px;
 
     >h3 {
-        font-size: 42px;
+        font-size: var(--fs-dashboard-value);
+        line-height: var(--lh-heading);
         font-weight: 400;
         letter-spacing: 3px;
     }
@@ -112,7 +117,7 @@ section.background-color {
 
 .status-online {
     gap: 12px;
-    font-size: 18px;
+    font-size: var(--fs-secondary);
     letter-spacing: 1px;
     white-space: nowrap;
 }
@@ -154,12 +159,13 @@ section.background-color {
     padding-left: 48px;
 
     >span {
-        font-size: 16px;
+        font-size: var(--fs-secondary);
         letter-spacing: 1px;
     }
 
     >h4 {
-        font-size: 26px;
+        font-size: var(--fs-project-heading);
+        line-height: var(--lh-heading);
         font-weight: 600;
     }
 }
@@ -173,13 +179,14 @@ section.background-color {
     margin-bottom: 8px;
 
     >h3 {
-        font-size: 26px;
+        font-size: var(--fs-section-subheading);
+        line-height: var(--lh-heading);
         font-weight: 400;
         letter-spacing: 2px;
     }
 
     >span {
-        font-size: 16px;
+        font-size: var(--fs-secondary);
         color: $terminal-muted;
         white-space: nowrap;
     }
@@ -198,14 +205,15 @@ section.background-color {
     color: $c-accent;
 
     >strong {
-        font-size: 42px;
+        font-size: var(--fs-dashboard-value);
+        line-height: var(--lh-heading);
         font-weight: 500;
         font-variant-numeric: tabular-nums;
     }
 
     >span {
         margin-left: 8px;
-        font-size: 16px;
+        font-size: var(--fs-secondary);
         color: $terminal-muted;
     }
 }
@@ -229,9 +237,9 @@ section.background-color {
         box-shadow: none;
         color: $terminal-muted;
         font-family: inherit;
-        font-size: 12px;
+        font-size: var(--fs-chart-label);
         font-weight: 400;
-        line-height: 1.4;
+        line-height: var(--lh-body);
         cursor: pointer;
 
         &:hover,
@@ -271,7 +279,7 @@ section.background-color {
     width: 48px;
     flex-shrink: 0;
     color: $terminal-muted;
-    font-size: 12px;
+    font-size: var(--fs-chart-label);
 
     >span {
         position: absolute;
@@ -308,7 +316,7 @@ section.background-color {
     margin-top: 16px;
     margin-left: 48px;
     color: $terminal-muted;
-    font-size: 12px;
+    font-size: var(--fs-chart-label);
 }
 
 .growth-empty {
@@ -333,13 +341,13 @@ section.background-color {
 }
 
 .session-label {
-    font-size: 16px;
+    font-size: var(--fs-secondary);
 }
 
 .session-details {
     gap: 24px;
     min-height: 32px;
-    font-size: 16px;
+    font-size: var(--fs-secondary);
 
     >.vertical-separator {
         height: 28px;
@@ -347,7 +355,8 @@ section.background-color {
 }
 
 .session-time {
-    font-size: 28px;
+    font-size: var(--fs-project-heading);
+    line-height: var(--lh-heading);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -371,7 +380,8 @@ section.background-color {
     color: $terminal-muted;
 
     >strong {
-        font-size: 24px;
+        font-size: var(--fs-section-subheading);
+        line-height: var(--lh-heading);
         font-weight: 600;
     }
 }
@@ -388,14 +398,6 @@ section.background-color {
 
     .server-status {
         gap: 24px;
-
-        >h3 {
-            font-size: 36px;
-        }
-    }
-
-    .status-online {
-        font-size: 16px;
     }
 
     .current-project {
@@ -415,37 +417,14 @@ section.background-color {
 
     .server-status {
         gap: 16px;
-
-        >h3 {
-            font-size: 32px;
-        }
-    }
-
-    .status-online,
-    .current-project>span,
-    .session-details {
-        font-size: 14px;
     }
 
     .status-online {
         letter-spacing: 0;
     }
-
-    .current-project>h4,
-    .contributions-header>h3 {
-        font-size: 22px;
-    }
-
-    .session-time {
-        font-size: 24px;
-    }
 }
 
 @include respond(950px) {
-
-    .workflow-header>h2 {
-        font-size: 56px;
-    }
 
     .workflow-status {
         grid-template-columns: 1fr;
@@ -486,12 +465,7 @@ section.background-color {
         margin-bottom: 8px;
 
         >h3 {
-            font-size: 20px;
             letter-spacing: 1px;
-        }
-
-        >span {
-            font-size: 14px;
         }
     }
 
@@ -509,14 +483,6 @@ section.background-color {
     .workflow-header {
         gap: 16px;
         padding-bottom: 24px;
-
-        >h2 {
-            font-size: 48px;
-        }
-
-        >p {
-            font-size: 16px;
-        }
     }
 
     .workflow-status,
@@ -525,25 +491,15 @@ section.background-color {
     }
 
     .server-status>h3 {
-        font-size: 28px;
         letter-spacing: 1px;
     }
 
     .status-online {
         gap: 8px;
-        font-size: 12px;
-    }
-
-    .current-project>h4 {
-        font-size: 20px;
     }
 
     .contributions {
         gap: 16px;
-    }
-
-    .growth-total>strong {
-        font-size: 32px;
     }
 
     .growth-buttons {
@@ -552,7 +508,6 @@ section.background-color {
 
     .growth-buttons>button {
         padding: 4px 2px;
-        font-size: 11px;
     }
 
     .growth-plot>svg {
@@ -571,19 +526,6 @@ section.background-color {
     .growth-dates {
         margin-left: 32px;
     }
-
-    .growth-dates,
-    .session-date {
-        font-size: 12px;
-    }
-
-    .session-label {
-        font-size: 14px;
-    }
-
-    .session-time {
-        font-size: 22px;
-    }
 }
 
 @include respond(490px) {
@@ -592,16 +534,8 @@ section.background-color {
         padding: 48px 16px;
     }
 
-    .workflow-header>h2 {
-        font-size: 42px;
-    }
-
     .server-status {
         gap: 8px;
-
-        >h3 {
-            font-size: 26px;
-        }
     }
 
     .status-dot {
@@ -609,29 +543,13 @@ section.background-color {
         height: 8px;
     }
 
-    .contributions-header>h3 {
-        font-size: 18px;
-    }
-
     .growth-controls {
         margin-left: 0;
         gap: 12px;
     }
 
-    .session-details {
-        font-size: 12px;
-    }
-
     .session-active {
         gap: 6px;
-    }
-
-    .session-time {
-        font-size: 20px;
-    }
-
-    .session-inactive>strong {
-        font-size: 18px;
     }
 }
 
