@@ -230,7 +230,9 @@ export class Language {
 
         developmentHistory: 'DEVELOPMENT HISTORY',
         hours: 'Hours',
-        noActivity: 'No development activity recorded yet.'
+        noActivity: 'No development activity recorded yet.',
+
+        latestProject: 'LATEST PROJECT',
     };
 
     public workflowtxtgerman = {
@@ -257,6 +259,8 @@ export class Language {
         developmentHistory: 'ENTWICKLUNGSVERLAUF',
         hours: 'Stunden',
         noActivity: 'Noch keine Entwicklungsaktivität erfasst.',
+
+        latestProject: 'LETZTES PROJEKT'
     };
 
     get currentHeader(): any {

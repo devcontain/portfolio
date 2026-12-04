@@ -214,41 +214,56 @@ export class DevnextService {
     }, this.requestTimeout);
 
     try {
-      const response = await fetch(this.apiUrl, {
-        method: 'GET',
-        cache: 'no-store',
-        signal: controller.signal
-      });
-
-      if (!response.ok) {
-        throw new Error(
-          `DevNext: HTTP ${response.status}`
-        );
-      }
-
-      const data: DevNextSnapshot = await response.json();
-
-      if (
-        data.version !== 1 ||
-        !Number.isFinite(Date.parse(data.heartbeatAt)) ||
-        !Number.isFinite(Date.parse(data.statistics?.generatedAt)) ||
-        !data.statistics?.session ||
-        !Array.isArray(data.activityHistory?.contributions)
-      ) {
-        throw new Error('DevNext: Invalid snapshot');
-      }
-
-      if (!controller.signal.aborted) {
-        this.snapshot.set(data);
-      }
-
+      await this.updateSnapshot(controller);
     } catch (error) {
 
     } finally {
-      clearTimeout(timeout);
-
-      this.requestRunning = false;
-      this.requestController = undefined;
+      this.finishRequest(timeout);
     }
+  }
+
+  private async updateSnapshot(controller: AbortController): Promise<void> {
+    const data = await this.fetchSnapshot(controller);
+
+    if (!this.isSnapshotValid(data)) {
+      throw new Error('DevNext: Invalid snapshot');
+    }
+
+    if (!controller.signal.aborted) {
+      this.snapshot.set(data);
+    }
+  }
+
+  private async fetchSnapshot(
+    controller: AbortController
+  ): Promise<DevNextSnapshot> {
+    const response = await fetch(this.apiUrl, {
+      method: 'GET',
+      cache: 'no-store',
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      throw new Error(`DevNext: HTTP ${response.status}`);
+    }
+
+    return response.json();
+  }
+
+  private isSnapshotValid(data: DevNextSnapshot): boolean {
+    return data.version === 1
+      && Number.isFinite(Date.parse(data.heartbeatAt))
+      && Number.isFinite(Date.parse(data.statistics?.generatedAt))
+      && !!data.statistics?.session
+      && Array.isArray(data.activityHistory?.contributions);
+  }
+
+  private finishRequest(
+    timeout: ReturnType<typeof setTimeout>
+  ): void {
+    clearTimeout(timeout);
+
+    this.requestRunning = false;
+    this.requestController = undefined;
   }
 }

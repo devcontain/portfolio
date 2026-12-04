@@ -24,7 +24,11 @@
             </div>
 
             <div class="current-project">
-                <span>{{ languageService.workflow.currentProject }}</span>
+                <span>
+                    {{ sessionStatus() !== 'inactive'
+                    ? languageService.workflow.currentProject
+                    : languageService.workflow.latestProject }}
+                </span>
                 <h4>{{ currentProject() }}</h4>
             </div>
         </div>
@@ -128,7 +132,7 @@
                         [attr.aria-pressed]="growthPeriod() === 30" (click)="growthPeriod.set(30)">
                         30D
                     </button>
-<!-- 
+                    <!-- 
                     <button type="button" [class.active]="growthPeriod() === 180"
                         [attr.aria-pressed]="growthPeriod() === 180" (click)="growthPeriod.set(180)">
                         180D

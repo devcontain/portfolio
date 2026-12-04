@@ -73,7 +73,7 @@ section {
         gap: 6px;
 
         >a {
-          @include display(flex, flex-start, center);
+          @include display(flex, flex-end, center);
           text-decoration: none;
           width: 130px;
           color: #fff;
@@ -128,7 +128,17 @@ span:hover img {
 @include respond(500px) {
   section {
     >div {
+      >div.place-logo {
+
+        >div.logos,
+        >span {
+          margin-left: -28px;
+        }
+      }
+
       >div.place-links {
+        margin-right: -15px;
+
         >div {
           >a {
             width: 112px;

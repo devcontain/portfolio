@@ -27,6 +27,8 @@ export class WorkflowComponent implements OnInit, OnDestroy {
   readonly sessionActive = this.devnextService.sessionActive;
   readonly sessionPaused = this.devnextService.sessionPaused;
 
+  readonly sessionStatus = this.devnextService.sessionStatus;
+
   readonly currentSessionTime = computed(() =>
     this.formatSessionTime(
       this.devnextService.currentSessionSeconds()
