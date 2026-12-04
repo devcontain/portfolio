@@ -2,6 +2,9 @@
     --section-max-width: 1920px;
     --section-padding-x: 148px;
 
+    --section-padding-y: 148px;
+    --section-content-gap: 96px;
+
     --ff-fira: "Fira Sans", system-ui, sans-serif;
     --ff-karla: "Karla", system-ui, sans-serif;
 
@@ -280,6 +283,13 @@ button {
     }
 }
 
+@media (max-width: 700px) {
+    :root {
+        --section-padding-y: 48px;
+        --section-content-gap: 48px;
+    }
+}
+
 @media (max-width: 590px) {
     :root {
         --fs-hero: 64px;
@@ -304,6 +314,9 @@ button {
 
 @media (max-width: 490px) {
     :root {
+        --section-padding-y: 32px;
+        --section-content-gap: 32px;
+        
         --fs-hero: 56px;
         --fs-hero-subtitle: 22px;
         --fs-section-heading: 42px;

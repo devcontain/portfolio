@@ -11,8 +11,7 @@ section.background-color {
     column-gap: 48px;
     color: $c-fg;
     background-color: $c-bg;
-    padding-top: 64px;
-    padding-bottom: 64px;
+    padding-block: var(--section-padding-y);
 
     >div.contact-me {
         @include display(flex, start, start, column);
@@ -352,10 +351,10 @@ textarea {
         justify-content: space-between;
         align-items: center;
         flex-direction: column;
+        row-gap: var(--section-content-gap);
 
         >div.contact-me {
             width: 100%;
-            padding-bottom: 64px;
             height: unset;
         }
 
@@ -372,10 +371,8 @@ textarea {
 
 @include respond(590px) {
     #contact {
-        padding-block: 48px;
 
         >div.contact-me {
-            padding-bottom: 48px;
 
             >h2 {
                 padding-bottom: 16px;
@@ -439,7 +436,7 @@ textarea {
     #contact {
         width: 100%;
         box-sizing: border-box;
-        padding: 48px 16px;
+        padding-inline: 16px;
     }
 
     .validation-slot {
@@ -448,10 +445,6 @@ textarea {
 }
 
 @include respond(430px) {
-    #contact {
-        padding-top: 48px;
-    }
-
     #contact>div.contact-me {
         >div {
             flex-direction: column;

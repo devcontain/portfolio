@@ -10,8 +10,7 @@ section.background-color {
     min-height: 100%;
     color: $c-fg;
     cursor: default;
-    padding-top: 164px;
-    padding-bottom: 164px;
+    padding-block: var(--section-padding-y);
     background-color: $c-bg;
 
     >div.placed {
@@ -110,29 +109,26 @@ span.hover-text:hover {
 
 @include respond(1600px) {
     #aboutme {
-        padding-top: 64px;
-        padding-bottom: 64px;
-
         >div.placed {
             flex-direction: column;
-            align-items: center;
-            height: 1812px;
+            align-items: flex-start;
+            height: auto;
+            gap: var(--section-content-gap);
 
             .pictures {
                 width: 100%;
-                align-items: center;
-                justify-content: center;
+                height: 692px;
+                align-items: flex-start;
+                justify-content: flex-start;
 
                 >img.front {
                     height: 668px;
                     width: 668px;
-                    /*                     margin-left: 48px; */
                 }
 
                 >img.behind {
                     height: 668px;
                     width: 668px;
-                    /*                     margin-top: 48px; */
                 }
             }
         }
@@ -140,7 +136,8 @@ span.hover-text:hover {
 
     .about-me-text {
         width: 100%;
-        align-items: center;
+        height: auto;
+        align-items: flex-end;
         justify-content: center;
     }
 
@@ -157,9 +154,10 @@ span.hover-text:hover {
 @include respond(950px) {
     #aboutme {
         >div.placed {
-            height: 1512px;
 
             .pictures {
+                height: 606px;
+
                 >img.front {
                     height: 568px;
                     width: 568px;
@@ -196,9 +194,12 @@ span.hover-text:hover {
 @include respond(700px) {
     #aboutme {
         >div.placed {
-            height: 1412px;
+            align-items: center;
 
             .pictures {
+                align-items: center;
+                height: 506px;
+
                 >img.front {
                     height: 468px;
                     width: 468px;
@@ -209,6 +210,10 @@ span.hover-text:hover {
                     width: 468px;
                 }
             }
+        }
+
+        .about-me-text {
+            align-items: center;
         }
     }
 
@@ -229,9 +234,9 @@ span.hover-text:hover {
 @include respond(590px) {
     #aboutme {
         >div.placed {
-            height: 1212px;
 
             .pictures {
+                height: 424px;
                 >img.front {
                     height: 386px;
                     width: 386px;
@@ -272,14 +277,10 @@ span.hover-text:hover {
 
 @include respond(490px) {
     #aboutme {
-        padding-bottom: 16px;
-        padding-top: unset;
-
         >div.placed {
-            height: unset;
-
+            
             .pictures {
-                height: 384px;
+                height: 300px;
 
                 >img.front {
                     height: 300px;

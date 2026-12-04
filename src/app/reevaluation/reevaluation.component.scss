@@ -4,7 +4,7 @@ section {
     @include display(flex, center, center, column);
     background-color: $c-bg;
     color: $c-fg;
-    padding-block: 148px;
+    padding-block: var(--section-padding-y);
 
     >div {
         @include display(flex, center, center, column);

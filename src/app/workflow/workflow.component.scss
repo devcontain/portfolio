@@ -21,7 +21,7 @@ section.background-color {
     line-height: var(--lh-body);
     color: $c-fg;
     cursor: default;
-    padding-block: 164px;
+    padding-block: var(--section-padding-y);
     background-color: $c-bg;
     flex-shrink: 0;
 }
@@ -388,10 +388,6 @@ section.background-color {
 
 @include respond(1450px) {
 
-    #workflow {
-        padding-block: 96px;
-    }
-
     .workflow-status {
         gap: 32px;
     }
@@ -410,10 +406,6 @@ section.background-color {
 }
 
 @include respond(1200px) {
-
-    #workflow {
-        padding-block: 64px;
-    }
 
     .server-status {
         gap: 16px;
@@ -476,10 +468,6 @@ section.background-color {
 
 @include respond(590px) {
 
-    #workflow {
-        padding-block: 48px;
-    }
-
     .workflow-header {
         gap: 16px;
         padding-bottom: 24px;
@@ -531,7 +519,7 @@ section.background-color {
 @include respond(490px) {
 
     #workflow {
-        padding: 48px 16px;
+        padding-inline: 16px;
     }
 
     .server-status {

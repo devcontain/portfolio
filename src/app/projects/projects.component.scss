@@ -4,8 +4,7 @@ $psp: ">div.projects>div.single-project>div.place-single-project";
 
 .background-color {
     background-color: $c-bg;
-    padding-top: 64px;
-    padding-bottom: 64px;
+    padding-block: var(--section-padding-y);
 }
 
 section {

@@ -10,8 +10,7 @@
     overflow: clip;
     background: none;
     --bg-pos: center top;
-    padding-top: 164px;
-    padding-bottom: 164px;
+    padding-block: var(--section-padding-y);
 
     &::before {
         content: '';
@@ -197,8 +196,9 @@ img.icon {
 
 @include respond(1600px) {
     .skill-pos {
-        @include display(flex, space-around, center, column);
+        @include display(flex, space-around, flex-start, column);
         height: auto;
+        gap: var(--section-content-gap);
     }
 
     .skill-set-container {
@@ -212,10 +212,7 @@ img.icon {
 
     .icon-container-pos {
         height: auto;
-    }
-
-    .responsive-pos {
-        padding-bottom: 64px;
+        align-self: flex-end;
     }
 }
 
@@ -223,7 +220,7 @@ img.icon {
     .skill-set-container {
         @include position($w: 536px);
         gap: 46px;
-        height: 100%;
+        height: auto;
     }
 
     h3 {
@@ -244,7 +241,7 @@ img.icon {
     .skill-pos {
         flex-direction: column;
         justify-content: space-around;
-        gap: 24px;
+        align-items: center;
     }
 
     .skill-set-container {
@@ -263,6 +260,7 @@ img.icon {
 
     .icon-container-pos {
         width: 526px;
+        align-self: center;
     }
 
     #skills {
@@ -296,11 +294,6 @@ img.icon {
 }
 
 @include respond(490px) {
-    #skills {
-        padding-top: 48px;
-        padding-bottom: 48px;
-    }
-
     .skill-set-container {
         @include position($w: 248px);
         padding: 24px;
