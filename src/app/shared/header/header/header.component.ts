@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from "@angular/router";
 import { Language } from '../../../global/language';
@@ -115,7 +115,7 @@ export class HeaderComponent {
   backgroundClick() {
     this.scrollbarService.isChecked = false;
     setTimeout(() => {
-      this.logCheckedStatus();
+      this.unlockPageScroll();
     }, 100);
   }
 
@@ -125,14 +125,14 @@ export class HeaderComponent {
 
   set isChecked(value: boolean) {
     this.scrollbarService.isChecked = value;
-    this.logCheckedStatus();
+    this.unlockPageScroll();
   }
 
   /**
    * Update the <html> element class based on scrollbar state
    * Adds 'no-scroll' if checked, removes it otherwise
    */
-  logCheckedStatus(): void {
+  unlockPageScroll(): void {
     const html = document.documentElement;
     if (this.scrollbarService.isChecked) {
       html.classList.add('no-scroll');

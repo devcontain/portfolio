@@ -1,17 +1,17 @@
-import { Component, OnInit } from '@angular/core';
-import { ProjectCartComponent } from './project-cart/project-cart.component';
-import { Carts } from '../global/carts';
+import { Component } from '@angular/core';
+import { ProjectCardComponent } from './project-card/project-card.component';
+import { ProjectCardsService } from '../global/project-cards.service';
 import { Language } from '../global/language';
 import { ToggleScroll } from '../global/togglescroll';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [ProjectCartComponent],
+  imports: [ProjectCardComponent],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss'
 })
-export class ProjectsComponent implements OnInit {
+export class ProjectsComponent {
 
   arrowOutward = '../../assets/img/arrow_outward.png';
 
@@ -24,69 +24,64 @@ export class ProjectsComponent implements OnInit {
   singleProjectBackground = '../../assets/img/single-project-back-ground.png';
 
   constructor(
-    public carts: Carts,
+    public cards: ProjectCardsService,
     public languageService: Language,
     public scrollbarService: ToggleScroll
   ) { }
 
   /**
-   * Lifecycle hook: no initialization logic required
-   */
-  ngOnInit(): void { }
-
-  /**
    * Set hover state for a project preview on mouse enter
-   * @param {string} enterproject - project identifier
+   * @param {string} projectId - project identifier
    * ('preJoin' | 'preElPollo' | 'preGlueck' | 'preDevnext' | 'preDeVault')
    */
-  mouseEnter(enterproject: string): void {
-    this.carts.hoverJoin = enterproject === 'preJoin' ? true : this.carts.hoverJoin;
-    this.carts.hoverElPollo = enterproject === 'preElPollo' ? true : this.carts.hoverElPollo;
-    this.carts.hoverGlueck = enterproject === 'preGlueck' ? true : this.carts.hoverGlueck;
-    this.carts.hoverDevnext = enterproject === 'preDevnext' ? true : this.carts.hoverDevnext;
-    this.carts.hoverDeVault = enterproject === 'preDeVault' ? true : this.carts.hoverDeVault;
+  mouseEnter(projectId: string): void {
+    this.cards.hoverJoin = projectId === 'preJoin' ? true : this.cards.hoverJoin;
+    this.cards.hoverElPollo = projectId === 'preElPollo' ? true : this.cards.hoverElPollo;
+    this.cards.hoverGlueck = projectId === 'preGlueck' ? true : this.cards.hoverGlueck;
+    this.cards.hoverDevnext = projectId === 'preDevnext' ? true : this.cards.hoverDevnext;
+    this.cards.hoverDeVault = projectId === 'preDeVault' ? true : this.cards.hoverDeVault;
   }
 
   /**
    * Reset hover state for a project preview on mouse leave
-   * @param {string} leaveproject - project identifier
+   * @param {string} projectId - project identifier
    * ('leaveJoin' | 'leaveElPollo' | 'leaveGlueck' | 'leaveDevnext' | 'leaveDeVault')
    */
-  mouseLeave(leaveproject: string): void {
-    this.carts.hoverJoin = leaveproject === 'leaveJoin' ? false : this.carts.hoverJoin;
-    this.carts.hoverElPollo = leaveproject === 'leaveElPollo' ? false : this.carts.hoverElPollo;
-    this.carts.hoverGlueck = leaveproject === 'leaveGlueck' ? false : this.carts.hoverGlueck;
-    this.carts.hoverDevnext = leaveproject === 'leaveDevnext' ? false : this.carts.hoverDevnext;
-    this.carts.hoverDeVault = leaveproject === 'leaveDeVault' ? false : this.carts.hoverDeVault;
+  mouseLeave(projectId: string): void {
+    this.cards.hoverJoin = projectId === 'leaveJoin' ? false : this.cards.hoverJoin;
+    this.cards.hoverElPollo = projectId === 'leaveElPollo' ? false : this.cards.hoverElPollo;
+    this.cards.hoverGlueck = projectId === 'leaveGlueck' ? false : this.cards.hoverGlueck;
+    this.cards.hoverDevnext = projectId === 'leaveDevnext' ? false : this.cards.hoverDevnext;
+    this.cards.hoverDeVault = projectId === 'leaveDeVault' ? false : this.cards.hoverDeVault;
   }
 
   /**
    * Handle project selection: disable page scroll, set the selected project
    * flag, and open the project modal
-   * @param {string} ele - project identifier
+   * @param {string} projectId - project identifier
    * ('Join' | 'ElPolloLoco' | 'Glueck' | 'Devnext' | 'DeVault')
    */
-  choosenProject(ele: string): void {
+  selectProject(projectId: string): void {
     const html = document.documentElement;
     html.classList.add('no-scroll');
 
-    this.getSingleProject(ele);
-    this.carts.toggleModal();
+    this.setSelectedProject(projectId);
+    this.cards.toggleModal();
   }
 
   /**
-   * Activate the selected project flag in the carts service
-   * @param {string} ele - project identifier
+   * Activate the selected project flag in the cards service
+   * @param {string} projectId - project identifier
    * ('Join' | 'ElPolloLoco' | 'Glueck' | 'Devnext' | 'DeVault')
    * @returns {boolean | null} true if a matching project flag was set,
    * otherwise null
    */
-  getSingleProject(ele: string): boolean | null {
-    return ele === 'Join' ? this.carts.setJoin = true :
-      ele === 'ElPolloLoco' ? this.carts.setElPolloLoco = true :
-        ele === 'Glueck' ? this.carts.setGlueck = true :
-          ele === 'Devnext' ? this.carts.setDevnext = true :
-            ele === 'DeVault' ? this.carts.setDeVault = true :
+  setSelectedProject(projectId: string): boolean | null {
+    return projectId === 'Join' ? this.cards.setJoin = true :
+      projectId === 'ElPolloLoco' ? this.cards.setElPolloLoco = true :
+        projectId === 'Glueck' ? this.cards.setGlueck = true :
+          projectId === 'Devnext' ? this.cards.setDevnext = true :
+            projectId === 'DeVault' ? this.cards.setDeVault = true :
               null;
   }
 }

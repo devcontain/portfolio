@@ -192,7 +192,7 @@ input {
     padding-bottom: 32px;
 }
 
-.valid-massage {
+.validation-message {
     font-family: var(--ff-karla);
     color: $c-error;
     animation: fadeInUp 200ms ease-out both;
@@ -283,6 +283,18 @@ textarea {
     border: solid $c-accent;
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
+}
+
+.mail-error {
+    color: #ff6b6b;
+    text-align: center;
+    font-size: 16px;
+    margin-top: 16px;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .mail-sent-overlay {

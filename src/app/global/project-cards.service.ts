@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 @Injectable({
     providedIn: 'root',
 })
-export class Carts {
+export class ProjectCardsService {
     modalOpen = false;
 
     public hideModal = false;
@@ -36,7 +36,7 @@ export class Carts {
     /**
      * Reset all project selection flags to false
      */
-    setFalse(): void {
+    resetProjectSelection(): void {
         this.setJoin = false;
         this.setElPolloLoco = false;
         this.setGlueck = false;

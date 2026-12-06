@@ -220,6 +220,21 @@ button {
     font-size: 16px;
 }
 
+.icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid #3dcfb6;
+        outline-offset: 4px;
+    }
+}
+
 @keyframes movingButtontxtInfinite {
     0% {
         content-visibility: visible;

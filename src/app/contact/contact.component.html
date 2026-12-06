@@ -26,7 +26,7 @@
                         placeholder="{{ languageService.contact.mynameis }}">
                     <div class="validation-slot" aria-live="polite">
                         @if(!name.valid && name.touched) {
-                        <span class="valid-massage">{{ languageService.contact.missingname }}</span>
+                        <span class="validation-message">{{ languageService.contact.missingname }}</span>
                         }
                     </div>
                 </div>
@@ -41,7 +41,7 @@
                         pattern="^[A-Za-z0-9](?:[A-Za-z0-9._%+\-]*[A-Za-z0-9])?@[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?)+$">
                     <div class="validation-slot" aria-live="polite">
                         @if(!mail.valid && mail.touched) {
-                        <span class="valid-massage">{{ languageService.contact.missingmail }}</span>
+                        <span class="validation-message">{{ languageService.contact.missingmail }}</span>
                         }
                     </div>
                 </div>
@@ -56,7 +56,7 @@
                         placeholder="{{ languageService.contact.mymassageis }}"></textarea>
                     <div class="validation-slot" aria-live="polite">
                         @if(!message.valid && message.touched) {
-                        <span class="valid-massage">{{ languageService.contact.missingmassage }}</span>
+                        <span class="validation-message">{{ languageService.contact.missingmassage }}</span>
                         }
                     </div>
                 </div>
@@ -79,13 +79,13 @@
 
                 <div class="validation-slot" aria-live="polite">
                     @if((contactForm.submitted || triedSubmit) && !checked) {
-                    <span class="valid-massage">{{ languageService.contact.missingpolicy }}</span>
+                    <span class="validation-message">{{ languageService.contact.missingpolicy }}</span>
                     }
                 </div>
 
                 <div class="con-button-pos">
-                    <button required class="button" type="submit" name="submit-button" form="contact-me" value="Submit"
-                        [class.is-active]="contactForm.form.valid && checked"
+                    <button class="button" type="submit" name="submit-button" form="contact-me" value="Submit"
+                        [class.is-active]="contactForm.form.valid && checked && !isSending" [disabled]="isSending"
                         (click)="onTrySubmit(contactForm, name, mail, message)">
                         <span class="btn-span-one">{{ languageService.contact.button }}</span>
                         <span class="btn-span-sec">{{ languageService.contact.button }}</span>
@@ -93,6 +93,12 @@
                 </div>
             </form>
         </div>
+
+        @if (sentError) {
+        <div class="mail-error" role="alert">
+            {{ languageService.contact.sendError }}
+        </div>
+        }
 
         @if (sentSuccess) {
         <div class="mail-sent-overlay" (click)="sentSuccess = false" role="alert" aria-live="assertive">

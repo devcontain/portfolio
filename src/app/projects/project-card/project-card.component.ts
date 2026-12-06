@@ -1,29 +1,28 @@
 import { Component, OnInit } from '@angular/core';
-import { Carts } from '../../global/carts';
+import { ProjectCardsService } from '../../global/project-cards.service';
 import { Language } from '../../global/language';
 import { LanguageCards } from '../../global/languageCards';
-import { Router } from '@angular/router';
 import { TwoGithubService } from '../../shared/services/two-github.service';
 
-type CartKey = 'setJoin' | 'setElPolloLoco' | 'setGlueckSelbermachen' | 'setDevnext' | 'setDevnextVault';
+type CardKey = 'setJoin' | 'setElPolloLoco' | 'setGlueckSelbermachen' | 'setDevnext' | 'setDevnextVault';
 type LinkKind = 'github' | 'live';
 
 @Component({
-  selector: 'app-project-cart',
+  selector: 'app-project-card',
   standalone: true,
   imports: [],
-  templateUrl: './project-cart.component.html',
-  styleUrl: './project-cart.component.scss'
+  templateUrl: './project-card.component.html',
+  styleUrl: './project-card.component.scss'
 })
-export class ProjectCartComponent implements OnInit {
+export class ProjectCardComponent implements OnInit {
 
   public img = {
-    scssCart: '../../../assets/img/scss-cart.png',
-    htmlCart: '../../../assets/img/html-cart.png',
-    angularCart: '../../../assets/img/Angular-cart.png',
-    typeScriptCart: '../../../assets/img/typeScript-cart.png',
-    javaScriptCart: '../../../assets/img/javaScript-cart.png',
-    firebaseCart: '../../../assets/img/firebase-cart.png',
+    scssCard: '../../../assets/img/scss-cart.png',
+    htmlCard: '../../../assets/img/html-cart.png',
+    angularCard: '../../../assets/img/Angular-cart.png',
+    typeScriptCard: '../../../assets/img/typeScript-cart.png',
+    javaScriptCard: '../../../assets/img/javaScript-cart.png',
+    firebaseCard: '../../../assets/img/firebase-cart.png',
 
     pythonCart: '../../../assets/img/python-green.svg',
     fastApiCart: '../../../assets/img/fastapi-green.svg',
@@ -53,22 +52,22 @@ export class ProjectCartComponent implements OnInit {
   public technologies = [
     // 0 - JOIN
     [
-      { name: 'javaScript', img: this.img.javaScriptCart },
-      { name: 'Firebase', img: this.img.firebaseCart },
-      { name: 'Angular', img: this.img.angularCart }
+      { name: 'javaScript', img: this.img.javaScriptCard },
+      { name: 'Firebase', img: this.img.firebaseCard },
+      { name: 'Angular', img: this.img.angularCard }
     ],
 
     // 1 - El Pollo Loco
     [
-      { name: 'HTML', img: this.img.htmlCart },
-      { name: 'CSS', img: this.img.scssCart },
-      { name: 'JavaScript', img: this.img.javaScriptCart }
+      { name: 'HTML', img: this.img.htmlCard },
+      { name: 'CSS', img: this.img.scssCard },
+      { name: 'JavaScript', img: this.img.javaScriptCard }
     ],
 
     // 2 - Glück-Selbermachen
     [
-      { name: 'Angular', img: this.img.angularCart },
-      { name: 'TypeScript', img: this.img.typeScriptCart }
+      { name: 'Angular', img: this.img.angularCard },
+      { name: 'TypeScript', img: this.img.typeScriptCard }
     ],
 
     // 3 - devnext
@@ -92,7 +91,7 @@ export class ProjectCartComponent implements OnInit {
   public arrowBtnHover: boolean[] = [false, false];
   public currentIndex = 0;
 
-  private readonly order: CartKey[] = [
+  private readonly order: CardKey[] = [
     'setJoin',
     'setElPolloLoco',
     'setGlueckSelbermachen',
@@ -100,7 +99,7 @@ export class ProjectCartComponent implements OnInit {
     'setDevnextVault'
   ];
 
-  private readonly links: Record<CartKey, Record<LinkKind, string | null>> = {
+  private readonly links: Record<CardKey, Record<LinkKind, string | null>> = {
     setJoin: {
       github: 'https://github.com/Simon-Kral/join',
       live: 'https://join.devcontain.de'
@@ -129,10 +128,9 @@ export class ProjectCartComponent implements OnInit {
   };
 
   constructor(
-    public carts: Carts,
+    public cards: ProjectCardsService,
     public languageService: Language,
     public languageServiceCard: LanguageCards,
-    private router: Router,
     public githubService: TwoGithubService
   ) { }
 
@@ -224,24 +222,24 @@ export class ProjectCartComponent implements OnInit {
    * Close modal and clear flags / remove page no-scroll class
    */
   close(): void {
-    this.carts.toggleModal();
-    this.carts.setFalse();
-    setTimeout(() => this.logCheckedStatus(), 100);
+    this.cards.toggleModal();
+    this.cards.resetProjectSelection();
+    setTimeout(() => this.unlockPageScroll(), 100);
   }
 
   /**
    * Remove 'no-scroll' class from <html> element
    */
-  private logCheckedStatus(): void {
+  private unlockPageScroll(): void {
     const html = document.documentElement;
     html.classList.remove('no-scroll');
   }
 
   /**
    * Get active project key based on current index
-   * @returns {CartKey} the active project key
+   * @returns {CardKey} the active project key
    */
-  private get activeKey(): CartKey {
+  private get activeKey(): CardKey {
     return this.order[this.currentIndex];
   }
 
@@ -252,12 +250,12 @@ export class ProjectCartComponent implements OnInit {
    */
   goTo(kind: LinkKind): void {
     if (kind === 'github') {
-      if (this.carts.setJoin) {
+      if (this.cards.setJoin) {
         this.githubService.open('join');
         return;
       }
 
-      if (this.carts.setElPolloLoco) {
+      if (this.cards.setElPolloLoco) {
         this.githubService.open('pollo');
         return;
       }
@@ -280,13 +278,13 @@ export class ProjectCartComponent implements OnInit {
    * Read service flags to set the current index
    */
   private syncIndexFromFlags(): void {
-    if (this.carts.setElPolloLoco) {
+    if (this.cards.setElPolloLoco) {
       this.currentIndex = 1;
-    } else if (this.carts.setGlueck) {
+    } else if (this.cards.setGlueck) {
       this.currentIndex = 2;
-    } else if (this.carts.setDevnext) {
+    } else if (this.cards.setDevnext) {
       this.currentIndex = 3;
-    } else if (this.carts.setDeVault) {
+    } else if (this.cards.setDeVault) {
       this.currentIndex = 4;
     } else {
       this.currentIndex = 0;
@@ -296,13 +294,13 @@ export class ProjectCartComponent implements OnInit {
   }
 
   /**
-   * Reflect current index back into the carts service flags
+   * Reflect current index back into the cards service flags
    */
   private applyFlagsFromIndex(): void {
-    this.carts.setJoin = this.currentIndex === 0;
-    this.carts.setElPolloLoco = this.currentIndex === 1;
-    this.carts.setGlueck = this.currentIndex === 2;
-    this.carts.setDevnext = this.currentIndex === 3;
-    this.carts.setDeVault = this.currentIndex === 4;
+    this.cards.setJoin = this.currentIndex === 0;
+    this.cards.setElPolloLoco = this.currentIndex === 1;
+    this.cards.setGlueck = this.currentIndex === 2;
+    this.cards.setDevnext = this.currentIndex === 3;
+    this.cards.setDeVault = this.currentIndex === 4;
   }
 }

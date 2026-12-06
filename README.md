@@ -1,27 +1,160 @@
-# Portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.0.6.
+# DevContain – Developer Portfolio
 
-## Development server
+**Understanding technology. Building solutions.**
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+DevContain is my personal developer portfolio, built with Angular and TypeScript. It represents my transition from industrial mechatronics and technical maintenance into software development.
 
-## Code scaffolding
+Beyond presenting my projects, this portfolio provides insight into my technical background, development process and continuous learning.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+**Live website:** [devcontain.de](https://devcontain.de/)
 
-## Build
+---
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## About the Project
 
-## Running unit tests
+My professional background in mechatronics has shaped the way I approach technical challenges: understanding systems, identifying problems and developing reliable solutions.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+DevContain extends this approach into software development. The portfolio is not intended to be a static collection of projects, but an evolving platform that reflects my technical progress and growing understanding of modern software systems.
 
-## Running end-to-end tests
+## Features
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+- Responsive, component-based Angular application
+- Bilingual interface (English and German)
+- Persistent language preferences
+- Interactive project presentation
+- GitHub repository and live demo integration
+- Contact form with input validation
+- Live development activity dashboard
+- Dynamic development statistics and history
 
-## Further help
+## Technology Stack
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+| Technology | Purpose |
+|---|---|
+| Angular | Application framework |
+| TypeScript | Application logic and type safety |
+| SCSS | Styling and responsive design |
+| HTML5 | Application structure |
+| RxJS | Reactive state management |
+| Angular Signals | Reactive UI updates |
+| REST / JSON | External data integration |
+| Git & GitHub | Version control |
+| ALL-INKL | Production hosting |
+
+## DevNext Integration
+
+One of the distinctive features of this portfolio is the integration of **DevNext**, my development activity tracking system.
+
+Rather than relying solely on GitHub contributions, DevNext records actual development sessions and provides insight into the time invested in individual projects.
+
+The integrated dashboard displays:
+
+- Current and latest development projects
+- Development session status
+- Recorded development time
+- Git commit statistics
+- Cumulative development history
+- Project activity across multiple repositories
+
+Development activity is recorded independently of Git commits, allowing development time and version control activity to be evaluated separately.
+
+### Data Flow
+
+```text
+Local Development Environment
+             |
+       PowerShell CLI
+             |
+     DevNext Activity Manager
+      Ubuntu / Docker / Node.js
+             |
+       Public JSON API
+             |
+      Angular Portfolio
+```
+
+The Angular application retrieves updated development data through a public JSON endpoint.
+
+DevNext is maintained as a separate project and runs on independently managed server infrastructure.
+
+## Featured Projects
+
+My projects reflect my growth as a developer, with each project bringing new challenges and opportunities to learn.
+
+| Project | Focus |
+|---|---|
+| JOIN | Angular, TypeScript, task management |
+| El Pollo Loco | JavaScript, game development, object-oriented programming |
+| Glück Selbermachen | Angular, web application development |
+| DevNext | Development tracking, backend services, infrastructure and automation |
+
+## Development Principles
+
+My approach to software development is based on the following principles:
+
+- Understand the system before implementing a solution.
+- Identify the cause of a problem rather than treating its symptoms.
+- Keep implementations structured and maintainable.
+- Avoid unnecessary complexity.
+- Learn new technologies through practical implementation.
+- Consider application security and infrastructure beyond the user interface.
+- Continuously evaluate and improve existing solutions.
+
+## Local Development
+
+### Requirements
+
+- Node.js
+- npm
+- Angular CLI
+
+### Installation
+
+```bash
+git clone https://github.com/devcontain/portfolio.git
+cd portfolio
+npm ci
+```
+
+### Development Server
+
+```bash
+ng serve
+```
+
+The application is available at:
+
+http://localhost:4200
+
+### Production Build
+
+```bash
+ng build
+```
+
+## Project Status
+
+**Active development**
+
+DevContain is continuously maintained and expanded alongside my other software projects. Improvements in architecture, usability, responsive design and technical integrations are part of its ongoing development.
+
+Development activity is publicly visible through the integrated DevNext dashboard.
+
+## Author
+
+**Sebastian Peters**
+
+Frontend Developer | Mechatronics Technician
+
+Hannover, Germany
+
+My interests extend beyond frontend development into backend systems, server infrastructure, containerization, automation and application security.
+
+- Portfolio: [devcontain.de](https://devcontain.de/)
+- GitHub: [github.com/devcontain](https://github.com/devcontain)
+- Contact: contact@devcontain.de
+
+---
+
+**Technology changes. The ability to understand systems, solve problems and continuously learn remains.**

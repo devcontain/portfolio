@@ -68,21 +68,21 @@ export class Language {
 
         abouta: 'Who I Am',
         aboutb: 'About Me',
-        aboutc: 'My name is Sebastian. I am technically skilled and consistently take a solution-oriented approach. Complex challenges and well-designed applications motivate me. Modern technologies and the opportunity to continuously develop my skills drive me forward.',
-        aboutd: 'I am flexible when it comes to my working environment and can work effectively both on-site and remotely.',
-        aboute: 'I am open-minded and always looking for new challenges to further develop my knowledge and skills.',
-        aboutf: 'For me, programming is not just about writing code. It is a creative form of problem-solving. My strength lies in turning complex technical challenges into simple, user-friendly solutions. This allows me to help you achieve your goals and bring your ideas to life.',
+        aboutc: 'My name is Sebastian. As a qualified mechatronics technician, I bring years of technical experience to software development, combining my background with a strong interest in complex technical systems.',
+        aboutd: 'I live in Hannover. I value independent and structured work, whether on-site or remotely.',
+        aboute: 'Understanding technical systems, questioning existing solutions and continuously expanding my knowledge are what motivate me.',
+        aboutf: 'To me, programming means understanding problems rather than simply solving them. My interests range from user interfaces and data processing to technical infrastructure. I value reliable, well-structured and maintainable solutions.',
 
         skillsa: 'Technologies',
         skillsb: 'Skill Set',
-        skillsc: 'Throughout my journey, I have worked on a variety of projects, using different frontend technologies and concepts. I am open to exploring new technologies and methods to continuously expand my skills and keep up with developments in web technology.',
+        skillsc: 'My technical focus is development with Angular and TypeScript. Beyond frontend development, I independently explore server infrastructure, containerization, automated deployments and application security. I learn new technologies by applying them to my own projects.',
         skillsd: 'Looking for',
         skillse: 'a specific skill?',
-        skillsf: 'Feel free to contact me. I look forward to expanding my knowledge and taking on new challenges.',
+        skillsf: 'New technologies are not an obstacle to me, but an opportunity to expand my knowledge and put it into practice.',
         skillsbutton: "Let's Talk",
 
         projectsa: 'Featured Projects',
-        projectsb: 'Discover a selection of my work. Explore the projects and see my skills in action.',
+        projectsb: 'My projects reflect my growth as a developer, with each project bringing new challenges and opportunities to learn.',
 
         headercart: 'What Is This Project About?',
         testbtncard: 'Live Demo',
@@ -90,7 +90,7 @@ export class Language {
 
         headerrevaluation: 'What My Colleagues Say About Me',
 
-        footerunderlogoa: 'Web Developer',
+        footerunderlogoa: 'Frontend Developer',
         footerunderlogob: 'Hannover, Germany',
         footerdat: 'Privacy Policy',
         footerimp: 'Legal Notice'
@@ -111,21 +111,21 @@ export class Language {
 
         abouta: 'Wer ich bin',
         aboutb: 'Über mich',
-        aboutc: 'Mein Name ist Sebastian. Ich bin technisch versiert und arbeite konsequent lösungsorientiert. Komplexe Aufgaben und durchdachte Anwendungen motivieren mich. Moderne Technologien und die Möglichkeit, mich kontinuierlich weiterzuentwickeln, treiben mich an.',
-        aboutd: 'Ich bin flexibel in der Wahl meiner Arbeitsumgebung und kann sowohl vor Ort als auch im Homeoffice effektiv arbeiten.',
-        aboute: 'Ich bin aufgeschlossen und suche stets nach neuen Herausforderungen, um meine Kenntnisse und Fähigkeiten weiterzuentwickeln.',
-        aboutf: 'Beim Programmieren geht es für mich nicht nur darum, Code zu schreiben. Es ist eine kreative Form der Problemlösung. Meine Stärke liegt darin, komplexe technische Herausforderungen in einfache, benutzerfreundliche Lösungen zu verwandeln. So unterstütze ich Sie dabei, Ihre Ziele zu erreichen und Ihre Ideen Wirklichkeit werden zu lassen.',
+        aboutc: 'Mein Name ist Sebastian. Als gelernter Mechatroniker bringe ich langjährige technische Berufserfahrung mit. Heute verbinde ich dieses Wissen mit der Softwareentwicklung und meiner Begeisterung für komplexe technische Systeme.',
+        aboutd: 'Ich lebe in Hannover. Eigenständiges und strukturiertes Arbeiten ist für mich sowohl vor Ort als auch im Homeoffice selbstverständlich.',
+        aboute: 'Mich motiviert es, technische Zusammenhänge zu verstehen, bestehende Lösungen zu hinterfragen und mein Wissen kontinuierlich zu erweitern.',
+        aboutf: 'Programmieren bedeutet für mich, Probleme nicht nur zu lösen, sondern ihre Ursachen zu verstehen. Mein Interesse reicht von der Benutzeroberfläche über die Datenverarbeitung bis zur technischen Infrastruktur. Dabei lege ich Wert auf nachvollziehbare, zuverlässige und durchdachte Lösungen.',
 
         skillsa: 'Technologien',
         skillsb: 'Skills',
-        skillsc: 'Auf meinem bisherigen Weg habe ich an vielfältigen Projekten gearbeitet und dabei verschiedene Frontend-Technologien und -Konzepte eingesetzt. Ich bin offen für neue Technologien und Methoden, um meine Fähigkeiten kontinuierlich zu erweitern und mit den Entwicklungen der Webtechnologie Schritt zu halten.',
+        skillsc: 'Mein technischer Schwerpunkt liegt auf der Entwicklung mit Angular und TypeScript. Darüber hinaus beschäftige ich mich eigenständig mit Serverinfrastruktur, Containerisierung, automatisierten Deployments und Anwendungssicherheit. Neue Technologien erschließe ich mir durch die praktische Umsetzung eigener Projekte.',
         skillsd: 'Sie benötigen',
         skillse: 'eine bestimmte Fähigkeit?',
-        skillsf: 'Nehmen Sie Kontakt mit mir auf. Ich freue mich darauf, mein Wissen zu erweitern und neue Herausforderungen anzunehmen.',
+        skillsf: 'Neue Technologien sind für mich kein Hindernis, sondern eine Gelegenheit, bestehendes Wissen zu erweitern und praktisch anzuwenden.',
         skillsbutton: 'Kontakt',
 
         projectsa: 'Projekte',
-        projectsb: 'Entdecken Sie eine Auswahl meiner Arbeiten. Erkunden Sie die Projekte und erleben Sie meine Fähigkeiten in der Praxis.',
+        projectsb: 'Meine Projekte spiegeln meine Entwicklung als Programmierer wider. Jedes Projekt bringt neue Herausforderungen und Möglichkeiten, dazuzulernen.',
 
         headercart: 'Worum geht es bei diesem Projekt?',
         testbtncard: 'Testen',
@@ -133,7 +133,7 @@ export class Language {
 
         headerrevaluation: 'Was meine Kollegen über mich sagen',
 
-        footerunderlogoa: 'Webentwickler',
+        footerunderlogoa: 'Frontend-Entwickler',
         footerunderlogob: 'Hannover, Deutschland',
         footerdat: 'Datenschutz',
         footerimp: 'Impressum'
@@ -152,13 +152,12 @@ export class Language {
     ];
 
     public contacttxtenglish = {
-        headeroverbox: 'Contact me',
-        headbefore: 'Let’s work',
+        headeroverbox: 'Contact',
+        headbefore: 'Building',
         headafter: 'together',
-        underhead: 'Got a problem to solve?',
-        descriptbefore: 'I enjoy turning ideas into results and I’m always curious about new challenges. If you’re looking for someone who brings energy, focus, and reliable value to your projects, I’d be happy to connect.',
-        descriptafter: '',
-        question: 'Need a frontend developer?',
+        underhead: 'Technical experience meets software development.',
+        descriptbefore: 'My goal is to bring my technical background into software development, take responsibility and build sustainable solutions as part of a team. I value knowledge sharing, clear communication and continuous learning.',
+        question: 'Looking for technical talent?',
         reply: 'Let’s talk!',
 
         name: 'What’s your name?',
@@ -176,17 +175,18 @@ export class Language {
         policyafter: 'and agree to the processing of my data as described.',
         missingpolicy: 'Please accept the privacy policy.',
 
+        sendError: 'Your message could not be sent. Please try again.',
+
         button: 'Send'
     };
 
     public contacttxtgerman = {
-        headeroverbox: 'Kontaktieren Sie mich',
-        headbefore: 'Lassen Sie uns',
-        headafter: 'zusammenarbeiten',
-        underhead: 'Haben Sie ein Problem zu lösen?',
-        descriptbefore: 'Ich habe Freude daran, Ideen in Ergebnisse zu verwandeln und bin immer neugierig auf neue Herausforderungen. Wenn Sie jemanden suchen, der Energie, Fokus und verlässlichen Mehrwert in Ihre Projekte bringt, freue ich mich auf den Austausch.',
-        descriptafter: '',
-        question: 'Brauchen Sie einen Frontend-Entwickler?',
+        headeroverbox: 'Kontakt',
+        headbefore: 'Gemeinsam',
+        headafter: 'weiterentwickeln',
+        underhead: 'Technisches Verständnis trifft Softwareentwicklung.',
+        descriptbefore: 'Mein Ziel ist es, meine technische Berufserfahrung langfristig in die Softwareentwicklung einzubringen, Verantwortung zu übernehmen und gemeinsam mit einem Team nachhaltige Lösungen zu entwickeln. Dabei sind mir fachlicher Austausch, klare Kommunikation und kontinuierliches Lernen besonders wichtig.',
+        question: 'Sie suchen technische Verstärkung?',
         reply: 'Lassen Sie uns sprechen!',
 
         name: 'Wie ist Ihr Name?',
@@ -204,12 +204,14 @@ export class Language {
         policyafter: 'gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu.',
         missingpolicy: 'Bitte akzeptieren Sie die Datenschutzerklärung.',
 
-        button: 'Absenden'
+        sendError: 'Die Nachricht konnte nicht gesendet werden. Bitte versuche es erneut.',
+
+        button: 'Gesendet'
     };
 
     public workflowtxtenglish = {
-        header: 'Workflow',
-        description: 'Track sessions, commits and continuous project progress.',
+        header: 'Development Activity',
+        description: 'Continuous learning, measurable development time and transparent project progress.',
         currentProject: 'CURRENTLY WORKING ON',
         developmentActivity: 'DEVELOPMENT ACTIVITY',
         calendarYear: 'Calendar year',
@@ -237,7 +239,7 @@ export class Language {
 
     public workflowtxtgerman = {
         header: 'Arbeitsablauf',
-        description: 'Entwicklungssitzungen, Commits und kontinuierlicher Projektfortschritt.',
+        description: 'Kontinuierliche Weiterentwicklung, messbarer Zeitaufwand und transparenter Projektfortschritt.',
         currentProject: 'AKTUELLES PROJEKT',
         developmentActivity: 'ENTWICKLUNGSAKTIVITÄT',
         calendarYear: 'Kalenderjahr',

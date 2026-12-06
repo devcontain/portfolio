@@ -2,12 +2,12 @@ import { Component, inject } from '@angular/core';
 import { FormsModule, NgForm, NgModel } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Language } from '../global/language';
-import { RouterLink, Router } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [FormsModule,RouterLink],
+  imports: [FormsModule, RouterLink],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss'
 })
@@ -23,11 +23,12 @@ export class ContactComponent {
     message: "",
   }
 
-  name: any;
   checked: boolean = false;
-  formchech: any = true;
   mailTest = false;
   triedSubmit = false;
+
+  sentError = false;
+  isSending = false;
 
   post = {
     endPoint: 'https://devcontain.de/sendMail.php',
@@ -35,12 +36,12 @@ export class ContactComponent {
     options: {
       headers: {
         'Content-Type': 'text/plain',
-        responseType: 'text',
       },
+      responseType: 'text' as const,
     },
   };
 
-  constructor(public languageService: Language, private router: Router) { }
+  constructor(public languageService: Language) { }
 
   /**
    * Mark fields as touched when form invalid or checkbox not checked
@@ -62,22 +63,66 @@ export class ContactComponent {
   }
 
   /**
-   * Submit handler: validates, optionally mocks, else sends HTTP request
-   * @param {NgForm} form - template-driven form instance
+   * Validate the form and initiate the mail submission
+   * @param {NgForm} form Angular contact form
    * @returns {void}
    */
   sendMail(form: NgForm): void {
-    if (!form.submitted || !form.form.valid) return;
+    if (!this.canSendMail(form)) return;
+
+    this.sentError = false;
 
     if (this.mailTest) {
       this.onSuccess(form);
       return;
     }
 
-    this.sendRequest()
-      .subscribe({
-        next: () => this.onSuccess(form),
-      });
+    this.submitMail(form);
+  }
+
+  /**
+   * Check whether the form meets all submission requirements
+   * @param {NgForm} form Angular contact form
+   * @returns {boolean} Whether mail submission is allowed
+   */
+  private canSendMail(form: NgForm): boolean {
+    return form.submitted
+      && form.form.valid
+      && this.checked
+      && !this.isSending;
+  }
+
+  /**
+   * Handle successful mail submission and reset the sending state
+   * @param {NgForm} form Angular contact form
+   * @returns {void}
+   */
+  private handleMailSuccess(form: NgForm): void {
+    this.isSending = false;
+    this.onSuccess(form);
+  }
+
+  /**
+   * Handle failed mail submission and set the error state
+   * @returns {void}
+   */
+  private handleMailError(): void {
+    this.isSending = false;
+    this.sentError = true;
+  }
+
+  /**
+   * Execute the mail request and handle its response
+   * @param {NgForm} form Angular contact form
+   * @returns {void}
+   */
+  private submitMail(form: NgForm): void {
+    this.isSending = true;
+
+    this.sendRequest().subscribe({
+      next: () => this.handleMailSuccess(form),
+      error: () => this.handleMailError(),
+    });
   }
 
   /**
@@ -87,7 +132,7 @@ export class ContactComponent {
   private sendRequest() {
     const url = this.post.endPoint;
     const body = this.post.body(this.contactData);
-    return this.http.post(url, body);
+    return this.http.post(url, body, this.post.options);
   }
 
   /**

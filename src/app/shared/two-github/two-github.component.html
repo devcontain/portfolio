@@ -3,11 +3,11 @@
   <div class="cart-layer" (click)="$event.stopPropagation()">
 
     <div class="closes-wrap">
-      <img class="close" [src]="closeIcon" (mouseenter)="onCloseEnter()" (mouseleave)="onCloseLeave()" (click)="close()"
-        alt="Close" />
+      <button class="icon-button" type="button" aria-label="Close GitHub selection" (mouseenter)="onCloseEnter()"
+        (mouseleave)="onCloseLeave()" (focus)="onCloseEnter()" (blur)="onCloseLeave()" (click)="close()">
+        <img class="close" [src]="closeIcon" alt="">
+      </button>
     </div>
-
-
 
     <div class="github-header">
       <h2>GitHub Portfolios</h2>

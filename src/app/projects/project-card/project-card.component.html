@@ -2,8 +2,10 @@
   <div (click)="$event.stopPropagation()" class="cart-layer">
 
     <div class="closes-wrap">
-      <img class="closes" [src]="closeIcon" (mouseenter)="onCloseEnter()" (mouseleave)="onCloseLeave()"
-        (click)="close()" alt="Close">
+      <button class="icon-button" type="button" aria-label="Close project" (mouseenter)="onCloseEnter()"
+        (mouseleave)="onCloseLeave()" (focus)="onCloseEnter()" (blur)="onCloseLeave()" (click)="close()">
+        <img class="closes" [src]="closeIcon" alt="">
+      </button>
     </div>
 
     <div class="cart-main">
@@ -11,15 +13,15 @@
       <div class="project-left">
 
         <div class="project-number">
-          @if (this.carts.setJoin) {
+          @if (this.cards.setJoin) {
           <h4>{{ languageServiceCard.join.cardnumber }}</h4>
-          } @else if (this.carts.setElPolloLoco) {
+          } @else if (this.cards.setElPolloLoco) {
           <h4>{{ languageServiceCard.loco.cardnumber }}</h4>
-          } @else if (this.carts.setGlueck) {
+          } @else if (this.cards.setGlueck) {
           <h4>{{ languageServiceCard.glueck.cardnumber }}</h4>
-          } @else if (this.carts.setDevnext) {
+          } @else if (this.cards.setDevnext) {
           <h4>{{ languageServiceCard.devnext.cardnumber }}</h4>
-          } @else if (this.carts.setDeVault) {
+          } @else if (this.cards.setDeVault) {
           <h4>{{ languageServiceCard.devault.cardnumber }}</h4>
           }
         </div>
@@ -27,15 +29,15 @@
         <div class="project-description">
 
           <div class="project-headers">
-            @if (this.carts.setJoin) {
+            @if (this.cards.setJoin) {
             <h1>{{ languageServiceCard.join.headercard }}</h1>
-            } @else if (this.carts.setElPolloLoco) {
+            } @else if (this.cards.setElPolloLoco) {
             <h1>{{ languageServiceCard.loco.headercard }}</h1>
-            } @else if (this.carts.setGlueck) {
+            } @else if (this.cards.setGlueck) {
             <h1>{{ languageServiceCard.glueck.headercard }}</h1>
-            } @else if (this.carts.setDevnext) {
+            } @else if (this.cards.setDevnext) {
             <h1>{{ languageServiceCard.devnext.headercard }}</h1>
-            } @else if (this.carts.setDeVault) {
+            } @else if (this.cards.setDeVault) {
             <h1>{{ languageServiceCard.devault.headercard }}</h1>
             }
           </div>
@@ -43,15 +45,15 @@
           <div class="project-info">
             <h2>{{ languageService.currentHeader.headercart }}</h2>
 
-            @if (this.carts.setJoin) {
+            @if (this.cards.setJoin) {
             <span>{{ languageServiceCard.join.descriptcard }}</span>
-            } @else if (this.carts.setElPolloLoco) {
+            } @else if (this.cards.setElPolloLoco) {
             <span>{{ languageServiceCard.loco.descriptcard }}</span>
-            } @else if (this.carts.setGlueck) {
+            } @else if (this.cards.setGlueck) {
             <span>{{ languageServiceCard.glueck.descriptcard }}</span>
-            } @else if (this.carts.setDevnext) {
+            } @else if (this.cards.setDevnext) {
             <span>{{ languageServiceCard.devnext.descriptcard }}</span>
-            } @else if (this.carts.setDeVault) {
+            } @else if (this.cards.setDeVault) {
             <span>{{ languageServiceCard.devault.descriptcard }}</span>
             }
           </div>
@@ -70,15 +72,15 @@
           <div class="place-btn">
             <div class="btn-gap">
 
-              <button [disabled]="this.carts.setDeVault" (mouseenter)="!this.carts.setDeVault && onArrowBtnEnter(0)"
-                (mouseleave)="!this.carts.setDeVault && onArrowBtnLeave(0)" (click)="goTo('github')">
+              <button [disabled]="this.cards.setDeVault" (mouseenter)="!this.cards.setDeVault && onArrowBtnEnter(0)"
+                (mouseleave)="!this.cards.setDeVault && onArrowBtnLeave(0)" (click)="goTo('github')">
                 <span class="btn-cart">GitHub</span>
                 <img class="btn-arrow" [src]="arrowBtnSrc(0)" alt="">
               </button>
 
-              <button [disabled]="this.carts.setDeVault || this.carts.setDevnext"
-                (mouseenter)="!this.carts.setDeVault && !this.carts.setDevnext && onArrowBtnEnter(1)"
-                (mouseleave)="!this.carts.setDeVault && !this.carts.setDevnext && onArrowBtnLeave(1)"
+              <button [disabled]="this.cards.setDeVault || this.cards.setDevnext"
+                (mouseenter)="!this.cards.setDeVault && !this.cards.setDevnext && onArrowBtnEnter(1)"
+                (mouseleave)="!this.cards.setDeVault && !this.cards.setDevnext && onArrowBtnLeave(1)"
                 (click)="goTo('live')">
                 <span class="btn-cart">
                   {{ languageService.currentHeader.testbtncard }}
@@ -96,15 +98,15 @@
 
         <!-- PROJEKTBILD -->
         <div class="cart-radius">
-          @if (this.carts.setJoin) {
+          @if (this.cards.setJoin) {
           <img class="cart-preview" [src]="img.joinPreviewCart" alt="Preview">
-          } @else if (this.carts.setElPolloLoco) {
+          } @else if (this.cards.setElPolloLoco) {
           <img class="cart-preview" [src]="img.polloPreviewCart" alt="Preview">
-          } @else if (this.carts.setGlueck) {
+          } @else if (this.cards.setGlueck) {
           <img class="cart-preview" [src]="img.glueckPreviewCart" alt="Preview">
-          } @else if (this.carts.setDevnext) {
+          } @else if (this.cards.setDevnext) {
           <img class="cart-preview" [src]="img.devnextPreviewCart" alt="Preview">
-          } @else if (this.carts.setDeVault) {
+          } @else if (this.cards.setDeVault) {
           <img class="cart-preview grayscaled-picture" [src]="img.deVaultPreviewCart" alt="Preview">
           }
         </div>

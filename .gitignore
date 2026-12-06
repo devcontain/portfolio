@@ -42,11 +42,4 @@ testem.log
 Thumbs.db
 
 # Images
-*.png
-*.jpg
-*.jpeg
-*.webp
-*.gif
-*.svg
-*.avif
-*.ico
+/src/assets/img/personal.png

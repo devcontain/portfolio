@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { FooterComponent } from './shared/footer/footer/footer.component';
-/* import { CustomCursorComponent } from './shared/custom-cursor/custom-cursor.component'; */
 import { HeaderComponent } from './shared/header/header/header.component';
 import { TwoGithubComponent } from './shared/two-github/two-github.component';
 
@@ -13,7 +12,6 @@ import { TwoGithubComponent } from './shared/two-github/two-github.component';
     CommonModule,
     RouterOutlet,
     FooterComponent,
-    /* CustomCursorComponent, */
     HeaderComponent,
     TwoGithubComponent,
   ],
