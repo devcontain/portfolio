@@ -237,6 +237,7 @@ span.hover-text:hover {
 
             .pictures {
                 height: 424px;
+
                 >img.front {
                     height: 386px;
                     width: 386px;
@@ -278,7 +279,7 @@ span.hover-text:hover {
 @include respond(490px) {
     #aboutme {
         >div.placed {
-            
+
             .pictures {
                 height: 300px;
 
@@ -307,6 +308,8 @@ span.hover-text:hover {
         }
 
         >div {
+            flex-direction: column;
+            align-items: flex-start;
             padding-bottom: 14px;
         }
     }

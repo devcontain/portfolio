@@ -6,14 +6,6 @@
   background: $c-bg;
 }
 
-html,
-body {
-  min-height: 100%;
-  overflow-x: hidden;
-  min-height: 100svh;
-  margin: 0px;
-}
-
 section {
   @include display(flex, null, null, row);
   @include position($h: 310px);
@@ -76,14 +68,17 @@ section {
         >a {
           @include display(flex, flex-end, center);
           text-decoration: none;
-          width: 130px;
+          min-width: 130px;
           color: #fff;
           font-family: var(--ff-fira);
+          white-space: nowrap;
+          text-align: right;
           gap: 6px;
 
           >img.green-point {
             @include position($h: 8px, $w: 8px);
             visibility: hidden;
+            flex-shrink: 0;
           }
         }
 
@@ -160,7 +155,7 @@ span:hover img {
 
         >div {
           >a {
-            width: 112px;
+            min-width: 112px;
           }
         }
       }

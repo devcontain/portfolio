@@ -39,6 +39,14 @@
 html {
     scrollbar-width: thin;
     scrollbar-color: #07aa8c #021814;
+    background-color: #1c1c1c;
+    min-height: 100%;
+}
+
+body {
+    background-color: #1c1c1c;
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
 html.no-scroll {
@@ -316,7 +324,7 @@ button {
     :root {
         --section-padding-y: 32px;
         --section-content-gap: 32px;
-        
+
         --fs-hero: 56px;
         --fs-hero-subtitle: 22px;
         --fs-section-heading: 42px;
