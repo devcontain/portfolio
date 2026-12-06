@@ -20,7 +20,7 @@
     animation: fadeIn 220ms ease-out both;
 }
 
-.cart-layer {
+.card-layer {
     position: relative;
     width: 100%;
     max-width: 900px;
@@ -167,7 +167,7 @@
 }
 
 @include respond(675px) {
-    .cart-layer {
+    .card-layer {
         padding: 48px 24px 32px;
     }
 

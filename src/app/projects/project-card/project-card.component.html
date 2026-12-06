@@ -1,5 +1,5 @@
 <div (click)="close()" class="preview">
-  <div (click)="$event.stopPropagation()" class="cart-layer">
+  <div (click)="$event.stopPropagation()" class="card-layer">
 
     <div class="closes-wrap">
       <button class="icon-button" type="button" aria-label="Close project" (mouseenter)="onCloseEnter()"
@@ -8,20 +8,19 @@
       </button>
     </div>
 
-    <div class="cart-main">
-
+    <div class="card-main">
       <div class="project-left">
 
         <div class="project-number">
-          @if (this.cards.setJoin) {
+          @if (cards.selectedProject() === 'Join') {
           <h4>{{ languageServiceCard.join.cardnumber }}</h4>
-          } @else if (this.cards.setElPolloLoco) {
+          } @else if (cards.selectedProject() === 'ElPolloLoco') {
           <h4>{{ languageServiceCard.loco.cardnumber }}</h4>
-          } @else if (this.cards.setGlueck) {
+          } @else if (cards.selectedProject() === 'Glueck') {
           <h4>{{ languageServiceCard.glueck.cardnumber }}</h4>
-          } @else if (this.cards.setDevnext) {
+          } @else if (cards.selectedProject() === 'Devnext') {
           <h4>{{ languageServiceCard.devnext.cardnumber }}</h4>
-          } @else if (this.cards.setDeVault) {
+          } @else if (cards.selectedProject() === 'DeVault') {
           <h4>{{ languageServiceCard.devault.cardnumber }}</h4>
           }
         </div>
@@ -29,15 +28,15 @@
         <div class="project-description">
 
           <div class="project-headers">
-            @if (this.cards.setJoin) {
+            @if (cards.selectedProject() === 'Join') {
             <h1>{{ languageServiceCard.join.headercard }}</h1>
-            } @else if (this.cards.setElPolloLoco) {
+            } @else if (cards.selectedProject() === 'ElPolloLoco') {
             <h1>{{ languageServiceCard.loco.headercard }}</h1>
-            } @else if (this.cards.setGlueck) {
+            } @else if (cards.selectedProject() === 'Glueck') {
             <h1>{{ languageServiceCard.glueck.headercard }}</h1>
-            } @else if (this.cards.setDevnext) {
+            } @else if (cards.selectedProject() === 'Devnext') {
             <h1>{{ languageServiceCard.devnext.headercard }}</h1>
-            } @else if (this.cards.setDeVault) {
+            } @else if (cards.selectedProject() === 'DeVault') {
             <h1>{{ languageServiceCard.devault.headercard }}</h1>
             }
           </div>
@@ -45,15 +44,15 @@
           <div class="project-info">
             <h2>{{ languageService.currentHeader.headercart }}</h2>
 
-            @if (this.cards.setJoin) {
+            @if (cards.selectedProject() === 'Join') {
             <span>{{ languageServiceCard.join.descriptcard }}</span>
-            } @else if (this.cards.setElPolloLoco) {
+            } @else if (cards.selectedProject() === 'ElPolloLoco') {
             <span>{{ languageServiceCard.loco.descriptcard }}</span>
-            } @else if (this.cards.setGlueck) {
+            } @else if (cards.selectedProject() === 'Glueck') {
             <span>{{ languageServiceCard.glueck.descriptcard }}</span>
-            } @else if (this.cards.setDevnext) {
+            } @else if (cards.selectedProject() === 'Devnext') {
             <span>{{ languageServiceCard.devnext.descriptcard }}</span>
-            } @else if (this.cards.setDeVault) {
+            } @else if (cards.selectedProject() === 'DeVault') {
             <span>{{ languageServiceCard.devault.descriptcard }}</span>
             }
           </div>
@@ -61,10 +60,10 @@
 
         <div class="project-footer">
           <div class="project-technologies">
-            @for (tech of technologies[currentIndex]; track tech.name) {
+            @for (tech of technologies[currentIndex()]; track tech.name) {
             <div class="technology">
               <img [class.svg-icon]="tech.img.endsWith('.svg')" [src]="tech.img" [alt]="tech.name">
-              <span class="cart-font-icon">{{ tech.name }}</span>
+              <span class="card-font-icon">{{ tech.name }}</span>
             </div>
             }
           </div>
@@ -72,17 +71,18 @@
           <div class="place-btn">
             <div class="btn-gap">
 
-              <button [disabled]="this.cards.setDeVault" (mouseenter)="!this.cards.setDeVault && onArrowBtnEnter(0)"
-                (mouseleave)="!this.cards.setDeVault && onArrowBtnLeave(0)" (click)="goTo('github')">
-                <span class="btn-cart">GitHub</span>
+              <button [disabled]="cards.selectedProject() === 'DeVault'"
+                (mouseenter)="cards.selectedProject() !== 'DeVault' && onArrowBtnEnter(0)"
+                (mouseleave)="cards.selectedProject() !== 'DeVault' && onArrowBtnLeave(0)" (click)="goTo('github')">
+                <span class="btn-card">GitHub</span>
                 <img class="btn-arrow" [src]="arrowBtnSrc(0)" alt="">
               </button>
 
-              <button [disabled]="this.cards.setDeVault || this.cards.setDevnext"
-                (mouseenter)="!this.cards.setDeVault && !this.cards.setDevnext && onArrowBtnEnter(1)"
-                (mouseleave)="!this.cards.setDeVault && !this.cards.setDevnext && onArrowBtnLeave(1)"
+              <button [disabled]="cards.selectedProject() === 'DeVault' || cards.selectedProject() === 'Devnext'"
+                (mouseenter)="cards.selectedProject() !== 'DeVault' && cards.selectedProject() !== 'Devnext' && onArrowBtnEnter(1)"
+                (mouseleave)="cards.selectedProject() !== 'DeVault' && cards.selectedProject() !== 'Devnext' && onArrowBtnLeave(1)"
                 (click)="goTo('live')">
-                <span class="btn-cart">
+                <span class="btn-card">
                   {{ languageService.currentHeader.testbtncard }}
                 </span>
                 <img class="btn-arrow" [src]="arrowBtnSrc(1)" alt="">
@@ -93,21 +93,18 @@
         </div>
       </div>
 
-      <!-- RECHTE SPALTE -->
-      <div class="cart-rightside-pos">
-
-        <!-- PROJEKTBILD -->
-        <div class="cart-radius">
-          @if (this.cards.setJoin) {
-          <img class="cart-preview" [src]="img.joinPreviewCart" alt="Preview">
-          } @else if (this.cards.setElPolloLoco) {
-          <img class="cart-preview" [src]="img.polloPreviewCart" alt="Preview">
-          } @else if (this.cards.setGlueck) {
-          <img class="cart-preview" [src]="img.glueckPreviewCart" alt="Preview">
-          } @else if (this.cards.setDevnext) {
-          <img class="cart-preview" [src]="img.devnextPreviewCart" alt="Preview">
-          } @else if (this.cards.setDeVault) {
-          <img class="cart-preview grayscaled-picture" [src]="img.deVaultPreviewCart" alt="Preview">
+      <div class="card-rightside-pos">
+        <div class="card-radius">
+          @if (cards.selectedProject() === 'Join') {
+          <img class="card-preview" [src]="img.joinPreviewCart" alt="Preview">
+          } @else if (cards.selectedProject() === 'ElPolloLoco') {
+          <img class="card-preview" [src]="img.polloPreviewCart" alt="Preview">
+          } @else if (cards.selectedProject() === 'Glueck') {
+          <img class="card-preview" [src]="img.glueckPreviewCart" alt="Preview">
+          } @else if (cards.selectedProject() === 'Devnext') {
+          <img class="card-preview" [src]="img.devnextPreviewCart" alt="Preview">
+          } @else if (cards.selectedProject() === 'DeVault') {
+          <img class="card-preview grayscaled-picture" [src]="img.deVaultPreviewCart" alt="Preview">
           }
         </div>
       </div>

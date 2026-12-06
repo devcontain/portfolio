@@ -13,7 +13,7 @@
                     <div class="place-single-project">
                         <div>
                             <h3>Join</h3>
-                            @if (this.cards.hoverJoin === true) {
+                            @if (cards.hoverJoin()) {
                             <img class="project-pre-image" [src]="arrowOutward">
                             }
                         </div>
@@ -43,7 +43,7 @@
                     <div class="place-single-project">
                         <div>
                             <h3>El Pollo Loco</h3>
-                            @if (this.cards.hoverElPollo === true) {
+                            @if (cards.hoverElPollo()) {
                             <img class="project-pre-image" [src]="arrowOutward">
                             }
                         </div>
@@ -73,7 +73,7 @@
                     <div class="place-single-project">
                         <div>
                             <h3>Glück-Selbermachen</h3>
-                            @if (this.cards.hoverGlueck === true) {
+                            @if (cards.hoverGlueck()) {
                             <img class="project-pre-image" [src]="arrowOutward">
                             }
                         </div>
@@ -103,7 +103,7 @@
                     <div class="place-single-project">
                         <div>
                             <h3>devnext</h3>
-                            @if (this.cards.hoverDevnext === true) {
+                            @if (cards.hoverDevnext()) {
                             <img class="project-pre-image" [src]="arrowOutward">
                             }
                         </div>
@@ -138,7 +138,7 @@
                     <div class="place-single-project">
                         <div>
                             <h3>devnext Vault</h3>
-                            @if (this.cards.hoverDeVault === true) {
+                            @if (cards.hoverDeVault()) {
                             <img class="project-pre-image" [src]="arrowOutward">
                             }
                         </div>
@@ -166,27 +166,27 @@
 
         <div class="preview-projects">
             <div>
-                @if (this.cards.hoverJoin === true) {
+                @if (cards.hoverJoin()) {
                 <div class="set-background join-position">
                     <img class="pre" [src]="joinPreview">
                     <img class="back" [src]="singleProjectBackground">
                 </div>
-                } @else if (this.cards.hoverElPollo === true) {
+                } @else if (cards.hoverElPollo()) {
                 <div class="set-background loco-position">
                     <img class="pre" [src]="polloLocoPreview">
                     <img class="back" [src]="singleProjectBackground">
                 </div>
-                } @else if (this.cards.hoverGlueck === true) {
+                } @else if (cards.hoverGlueck()) {
                 <div class="set-background glueck-position">
                     <img class="pre" [src]="glueckPreview">
                     <img class="back" [src]="singleProjectBackground">
                 </div>
-                } @else if (this.cards.hoverDevnext === true) {
+                } @else if (cards.hoverDevnext()) {
                 <div class="set-background devnext-position">
                     <img class="pre" [src]="devnextPreview">
                     <img class="back" [src]="singleProjectBackground">
                 </div>
-                } @else if (this.cards.hoverDeVault === true) {
+                } @else if (cards.hoverDeVault()) {
                 <div class="set-background devault-position">
                     <img class="pre grayscaled-picture" [src]="deVaultPreview">
                     <img class="back grayscaled-picture" [src]="singleProjectBackground">
@@ -197,7 +197,7 @@
     </section>
 </div>
 
-@if (cards.hideModal) {
+@if (cards.hideModal()) {
 <div class="modal-portal">
     <app-project-card></app-project-card>
 </div>

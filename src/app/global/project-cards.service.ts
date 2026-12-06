@@ -1,24 +1,23 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
+
+export type ProjectId = 'Join' | 'ElPolloLoco' | 'Glueck' | 'Devnext' | 'DeVault';
 
 @Injectable({
     providedIn: 'root',
 })
 export class ProjectCardsService {
-    modalOpen = false;
 
-    public hideModal = false;
+    readonly modalOpen = signal(false);
+    readonly hideModal = signal(false);
 
-    public hoverJoin = false;
-    public hoverElPollo = false;
-    public hoverGlueck = false;
-    public hoverDevnext = false;
-    public hoverDeVault = false;
+    readonly hoverJoin = signal(false);
+    readonly hoverElPollo = signal(false);
+    readonly hoverGlueck = signal(false);
+    readonly hoverDevnext = signal(false);
+    readonly hoverDeVault = signal(false);
 
-    public setJoin = false;
-    public setElPolloLoco = false;
-    public setGlueck = false;
-    public setDevnext = false;
-    public setDeVault = false;
+    private readonly selection = signal<ProjectId | null>(null);
+    readonly selectedProject = this.selection.asReadonly();
 
     public join: string = '';
     public elpolloloco: string = '';
@@ -28,19 +27,26 @@ export class ProjectCardsService {
 
     /**
      * Toggle modal visibility flag
+     * @returns {void}
      */
     toggleModal(): void {
-        this.hideModal = !this.hideModal;
+        this.hideModal.update(value => !value);
     }
 
     /**
-     * Reset all project selection flags to false
+     * Set the currently selected project
+     * @param {ProjectId} projectId - project identifier
+     * @returns {void}
+     */
+    selectProject(projectId: ProjectId): void {
+        this.selection.set(projectId);
+    }
+
+    /**
+     * Reset the current project selection
+     * @returns {void}
      */
     resetProjectSelection(): void {
-        this.setJoin = false;
-        this.setElPolloLoco = false;
-        this.setGlueck = false;
-        this.setDevnext = false;
-        this.setDeVault = false;
+        this.selection.set(null);
     }
 }

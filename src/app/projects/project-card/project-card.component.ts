@@ -1,28 +1,27 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { ProjectCardsService } from '../../global/project-cards.service';
+import { Component, ChangeDetectionStrategy, signal, computed } from '@angular/core';
+import { ProjectCardsService, ProjectId } from '../../global/project-cards.service';
 import { Language } from '../../global/language';
 import { LanguageCards } from '../../global/languageCards';
 import { TwoGithubService } from '../../shared/services/two-github.service';
 
-type CardKey = 'setJoin' | 'setElPolloLoco' | 'setGlueckSelbermachen' | 'setDevnext' | 'setDevnextVault';
 type LinkKind = 'github' | 'live';
 
 @Component({
-    selector: 'app-project-card',
-    imports: [],
-    templateUrl: './project-card.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './project-card.component.scss'
+  selector: 'app-project-card',
+  imports: [],
+  templateUrl: './project-card.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './project-card.component.scss'
 })
-export class ProjectCardComponent implements OnInit {
+export class ProjectCardComponent {
 
   public img = {
-    scssCard: '../../../assets/img/scss-cart.png',
-    htmlCard: '../../../assets/img/html-cart.png',
-    angularCard: '../../../assets/img/Angular-cart.png',
-    typeScriptCard: '../../../assets/img/typeScript-cart.png',
-    javaScriptCard: '../../../assets/img/javaScript-cart.png',
-    firebaseCard: '../../../assets/img/firebase-cart.png',
+    scssCard: '../../../assets/img/scss-card.png',
+    htmlCard: '../../../assets/img/html-card.png',
+    angularCard: '../../../assets/img/Angular-card.png',
+    typeScriptCard: '../../../assets/img/typeScript-card.png',
+    javaScriptCard: '../../../assets/img/javaScript-card.png',
+    firebaseCard: '../../../assets/img/firebase-card.png',
 
     pythonCart: '../../../assets/img/python-green.svg',
     fastApiCart: '../../../assets/img/fastapi-green.svg',
@@ -33,8 +32,8 @@ export class ProjectCardComponent implements OnInit {
     grafanaCart: '../../../assets/img/grafana-green.svg',
     prometheusCart: '../../../assets/img/prometheus-green.svg',
 
-    joinPreviewCart: '../../assets/img/joinPreview-cart.png',
-    polloPreviewCart: '../../assets/img/elPolloPreview-cart.png',
+    joinPreviewCart: '../../assets/img/joinPreview-card.png',
+    polloPreviewCart: '../../assets/img/elPolloPreview-card.png',
     glueckPreviewCart: '../../assets/img/glueck-card.png',
     devnextPreviewCart: '../../assets/img/devnext-card.png',
     deVaultPreviewCart: '../../assets/img/deVault-card.png',
@@ -86,46 +85,49 @@ export class ProjectCardComponent implements OnInit {
     ]
   ];
 
-  public isNextHovered = false;
-  public isCloseHovered = false;
-  public arrowBtnHover: boolean[] = [false, false];
-  public currentIndex = 0;
+  readonly isNextHovered = signal(false);
+  readonly isCloseHovered = signal(false);
+  readonly arrowBtnHover = signal<boolean[]>([false, false]);
 
-  private readonly order: CardKey[] = [
-    'setJoin',
-    'setElPolloLoco',
-    'setGlueckSelbermachen',
-    'setDevnext',
-    'setDevnextVault'
+  private readonly order: ProjectId[] = [
+    'Join',
+    'ElPolloLoco',
+    'Glueck',
+    'Devnext',
+    'DeVault'
   ];
 
-  private readonly links: Record<CardKey, Record<LinkKind, string | null>> = {
-    setJoin: {
+  private readonly links: Record<ProjectId, Record<LinkKind, string | null>> = {
+    Join: {
       github: 'https://github.com/Simon-Kral/join',
       live: 'https://join.devcontain.de'
     },
 
-    setElPolloLoco: {
+    ElPolloLoco: {
       github: 'https://github.com/beekeepaz/El-pollo-loco',
       live: 'https://devcontain.de/elpollo/'
     },
 
-    setGlueckSelbermachen: {
+    Glueck: {
       github: 'https://github.com/devcontain/glueck-clean',
       live: 'https://glück-selbermachen.de/'
     },
 
-    setDevnext: {
+    Devnext: {
       github: 'https://github.com/devcontain/devnext',
       live: null
     },
 
-    setDevnextVault: {
+    DeVault: {
       github: null,
       live: null
     }
-
   };
+
+  readonly currentIndex = computed(() => {
+    const project = this.cards.selectedProject();
+    return project ? this.order.indexOf(project) : 0;
+  });
 
   constructor(
     public cards: ProjectCardsService,
@@ -135,38 +137,31 @@ export class ProjectCardComponent implements OnInit {
   ) { }
 
   /**
-   * Initialize view state from service flags
-   */
-  ngOnInit(): void {
-    this.syncIndexFromFlags();
-  }
-
-  /**
    * Show “next” hover frame
    */
   onNextEnter(): void {
-    this.isNextHovered = true;
+    this.isNextHovered.set(true);
   }
 
   /**
    * Hide “next” hover frame
    */
   onNextLeave(): void {
-    this.isNextHovered = false;
+    this.isNextHovered.set(false);
   }
 
   /**
    * Set close icon to hover state
    */
   onCloseEnter(): void {
-    this.isCloseHovered = true;
+    this.isCloseHovered.set(true);
   }
 
   /**
    * Reset close icon hover state
    */
   onCloseLeave(): void {
-    this.isCloseHovered = false;
+    this.isCloseHovered.set(false);
   }
 
   /**
@@ -174,7 +169,9 @@ export class ProjectCardComponent implements OnInit {
    * @param {number} idx - arrow button index (0 or 1)
    */
   onArrowBtnEnter(idx: number): void {
-    this.arrowBtnHover[idx] = true;
+    this.arrowBtnHover.update(values =>
+      values.map((value, index) => index === idx ? true : value)
+    );
   }
 
   /**
@@ -182,7 +179,9 @@ export class ProjectCardComponent implements OnInit {
    * @param {number} idx - arrow button index (0 or 1)
    */
   onArrowBtnLeave(idx: number): void {
-    this.arrowBtnHover[idx] = false;
+    this.arrowBtnHover.update(values =>
+      values.map((value, index) => index === idx ? false : value)
+    );
   }
 
   /**
@@ -190,7 +189,9 @@ export class ProjectCardComponent implements OnInit {
    * @returns {string} image URL for the close icon
    */
   get closeIcon(): string {
-    return this.isCloseHovered ? this.img.closeHover : this.img.closeDefault;
+    return this.isCloseHovered()
+      ? this.img.closeHover
+      : this.img.closeDefault;
   }
 
   /**
@@ -199,7 +200,9 @@ export class ProjectCardComponent implements OnInit {
    * @returns {string} image URL for the arrow button
    */
   arrowBtnSrc(idx: number): string {
-    return this.arrowBtnHover[idx] ? this.img.arrowBtnHover : this.img.arrowBtnDefault;
+    return this.arrowBtnHover()[idx]
+      ? this.img.arrowBtnHover
+      : this.img.arrowBtnDefault;
   }
 
   /**
@@ -207,7 +210,7 @@ export class ProjectCardComponent implements OnInit {
    * @returns {boolean} true when not hovered
    */
   get showNextFirst(): boolean {
-    return !this.isNextHovered;
+    return !this.isNextHovered();
   }
 
   /**
@@ -215,11 +218,11 @@ export class ProjectCardComponent implements OnInit {
    * @returns {boolean} true when hovered
    */
   get showNextSecond(): boolean {
-    return this.isNextHovered;
+    return this.isNextHovered();
   }
 
   /**
-   * Close modal and clear flags / remove page no-scroll class
+   * Close modal, reset project selection and remove page no-scroll class
    */
   close(): void {
     this.cards.toggleModal();
@@ -236,71 +239,36 @@ export class ProjectCardComponent implements OnInit {
   }
 
   /**
-   * Get active project key based on current index
-   * @returns {CardKey} the active project key
-   */
-  private get activeKey(): CardKey {
-    return this.order[this.currentIndex];
-  }
-
-  /**
    * Opens the selected project link or handles GitHub navigation through the GitHub service.
-   * @param {LinkKind} kind - The type of project link to open. 
+   * @param {LinkKind} kind - The type of project link to open.
    * @returns {void}
    */
   goTo(kind: LinkKind): void {
+    const project = this.cards.selectedProject();
+    if (!project) return;
+
     if (kind === 'github') {
-      if (this.cards.setJoin) {
+      if (project === 'Join') {
         this.githubService.open('join');
         return;
       }
 
-      if (this.cards.setElPolloLoco) {
+      if (project === 'ElPolloLoco') {
         this.githubService.open('pollo');
         return;
       }
     }
 
-    const url = this.links[this.activeKey][kind];
+    const url = this.links[project][kind];
     if (!url) return;
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   /**
-   * Advance to the next project and sync service flags
+   * Advance to the next project and update the selected project
    */
   nextProject(): void {
-    this.currentIndex = (this.currentIndex + 1) % this.order.length;
-    this.applyFlagsFromIndex();
-  }
-
-  /**
-   * Read service flags to set the current index
-   */
-  private syncIndexFromFlags(): void {
-    if (this.cards.setElPolloLoco) {
-      this.currentIndex = 1;
-    } else if (this.cards.setGlueck) {
-      this.currentIndex = 2;
-    } else if (this.cards.setDevnext) {
-      this.currentIndex = 3;
-    } else if (this.cards.setDeVault) {
-      this.currentIndex = 4;
-    } else {
-      this.currentIndex = 0;
-    }
-
-    this.applyFlagsFromIndex();
-  }
-
-  /**
-   * Reflect current index back into the cards service flags
-   */
-  private applyFlagsFromIndex(): void {
-    this.cards.setJoin = this.currentIndex === 0;
-    this.cards.setElPolloLoco = this.currentIndex === 1;
-    this.cards.setGlueck = this.currentIndex === 2;
-    this.cards.setDevnext = this.currentIndex === 3;
-    this.cards.setDeVault = this.currentIndex === 4;
+    const nextIndex = (this.currentIndex() + 1) % this.order.length;
+    this.cards.selectProject(this.order[nextIndex]);
   }
 }

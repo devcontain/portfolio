@@ -1,15 +1,15 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component } from '@angular/core';
 import { ProjectCardComponent } from './project-card/project-card.component';
-import { ProjectCardsService } from '../global/project-cards.service';
+import { ProjectCardsService, ProjectId } from '../global/project-cards.service';
 import { Language } from '../global/language';
 import { ToggleScroll } from '../global/togglescroll';
 
 @Component({
-    selector: 'app-projects',
-    imports: [ProjectCardComponent],
-    templateUrl: './projects.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './projects.component.scss'
+  selector: 'app-projects',
+  standalone: true,
+  imports: [ProjectCardComponent],
+  templateUrl: './projects.component.html',
+  styleUrl: './projects.component.scss'
 })
 export class ProjectsComponent {
 
@@ -35,11 +35,11 @@ export class ProjectsComponent {
    * ('preJoin' | 'preElPollo' | 'preGlueck' | 'preDevnext' | 'preDeVault')
    */
   mouseEnter(projectId: string): void {
-    this.cards.hoverJoin = projectId === 'preJoin' ? true : this.cards.hoverJoin;
-    this.cards.hoverElPollo = projectId === 'preElPollo' ? true : this.cards.hoverElPollo;
-    this.cards.hoverGlueck = projectId === 'preGlueck' ? true : this.cards.hoverGlueck;
-    this.cards.hoverDevnext = projectId === 'preDevnext' ? true : this.cards.hoverDevnext;
-    this.cards.hoverDeVault = projectId === 'preDeVault' ? true : this.cards.hoverDeVault;
+    if (projectId === 'preJoin') this.cards.hoverJoin.set(true);
+    if (projectId === 'preElPollo') this.cards.hoverElPollo.set(true);
+    if (projectId === 'preGlueck') this.cards.hoverGlueck.set(true);
+    if (projectId === 'preDevnext') this.cards.hoverDevnext.set(true);
+    if (projectId === 'preDeVault') this.cards.hoverDeVault.set(true);
   }
 
   /**
@@ -48,40 +48,24 @@ export class ProjectsComponent {
    * ('leaveJoin' | 'leaveElPollo' | 'leaveGlueck' | 'leaveDevnext' | 'leaveDeVault')
    */
   mouseLeave(projectId: string): void {
-    this.cards.hoverJoin = projectId === 'leaveJoin' ? false : this.cards.hoverJoin;
-    this.cards.hoverElPollo = projectId === 'leaveElPollo' ? false : this.cards.hoverElPollo;
-    this.cards.hoverGlueck = projectId === 'leaveGlueck' ? false : this.cards.hoverGlueck;
-    this.cards.hoverDevnext = projectId === 'leaveDevnext' ? false : this.cards.hoverDevnext;
-    this.cards.hoverDeVault = projectId === 'leaveDeVault' ? false : this.cards.hoverDeVault;
+    if (projectId === 'leaveJoin') this.cards.hoverJoin.set(false);
+    if (projectId === 'leaveElPollo') this.cards.hoverElPollo.set(false);
+    if (projectId === 'leaveGlueck') this.cards.hoverGlueck.set(false);
+    if (projectId === 'leaveDevnext') this.cards.hoverDevnext.set(false);
+    if (projectId === 'leaveDeVault') this.cards.hoverDeVault.set(false);
   }
 
   /**
    * Handle project selection: disable page scroll, set the selected project
-   * flag, and open the project modal
-   * @param {string} projectId - project identifier
+   * and open the project modal
+   * @param {ProjectId} projectId - project identifier
    * ('Join' | 'ElPolloLoco' | 'Glueck' | 'Devnext' | 'DeVault')
    */
-  selectProject(projectId: string): void {
+  selectProject(projectId: ProjectId): void {
     const html = document.documentElement;
     html.classList.add('no-scroll');
 
-    this.setSelectedProject(projectId);
+    this.cards.selectProject(projectId);
     this.cards.toggleModal();
-  }
-
-  /**
-   * Activate the selected project flag in the cards service
-   * @param {string} projectId - project identifier
-   * ('Join' | 'ElPolloLoco' | 'Glueck' | 'Devnext' | 'DeVault')
-   * @returns {boolean | null} true if a matching project flag was set,
-   * otherwise null
-   */
-  setSelectedProject(projectId: string): boolean | null {
-    return projectId === 'Join' ? this.cards.setJoin = true :
-      projectId === 'ElPolloLoco' ? this.cards.setElPolloLoco = true :
-        projectId === 'Glueck' ? this.cards.setGlueck = true :
-          projectId === 'Devnext' ? this.cards.setDevnext = true :
-            projectId === 'DeVault' ? this.cards.setDeVault = true :
-              null;
   }
 }
