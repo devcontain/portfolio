@@ -1,7 +1,7 @@
 
 import { Component } from '@angular/core';
 import { Language } from '../global/language';
-import { CommonModule } from '@angular/common';
+
 
 type Direction = 'left' | 'right';
 
@@ -13,7 +13,7 @@ interface CardGeometry {
 
 @Component({
     selector: 'app-reevaluation',
-    imports: [CommonModule],
+    imports: [],
     templateUrl: './reevaluation.component.html',
     styleUrl: './reevaluation.component.scss'
 })
