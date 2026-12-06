@@ -6,17 +6,16 @@ import { HeaderComponent } from './shared/header/header/header.component';
 import { TwoGithubComponent } from './shared/two-github/two-github.component';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [
-    CommonModule,
-    RouterOutlet,
-    FooterComponent,
-    HeaderComponent,
-    TwoGithubComponent,
-  ],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+    selector: 'app-root',
+    imports: [
+        CommonModule,
+        RouterOutlet,
+        FooterComponent,
+        HeaderComponent,
+        TwoGithubComponent,
+    ],
+    templateUrl: './app.component.html',
+    styleUrl: './app.component.scss'
 })
 export class AppComponent {
   title = 'portfolio';

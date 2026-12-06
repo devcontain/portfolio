@@ -13,7 +13,6 @@ interface CardGeometry {
 
 @Component({
     selector: 'app-reevaluation',
-    standalone: true,
     imports: [CommonModule],
     templateUrl: './reevaluation.component.html',
     styleUrl: './reevaluation.component.scss'

@@ -10,11 +10,10 @@ interface GrowthPoint {
 }
 
 @Component({
-  selector: 'app-workflow',
-  standalone: true,
-  imports: [],
-  templateUrl: './workflow.component.html',
-  styleUrl: './workflow.component.scss'
+    selector: 'app-workflow',
+    imports: [],
+    templateUrl: './workflow.component.html',
+    styleUrl: './workflow.component.scss'
 })
 export class WorkflowComponent implements OnInit, OnDestroy {
 

@@ -8,19 +8,18 @@ import { ContactComponent } from "./../contact/contact.component";
 import { WorkflowComponent } from '../workflow/workflow.component';
 
 @Component({
-  selector: 'app-generate',
-  standalone: true,
-  imports: [
-    MainComponent,
-    AboutComponent,
-    SkillsComponent,
-    ProjectsComponent,
-    WorkflowComponent,
-    ReevaluationComponent,
-    ContactComponent,
-  ],
-  templateUrl: './generate.component.html',
-  styleUrl: './generate.component.scss'
+    selector: 'app-generate',
+    imports: [
+        MainComponent,
+        AboutComponent,
+        SkillsComponent,
+        ProjectsComponent,
+        WorkflowComponent,
+        ReevaluationComponent,
+        ContactComponent,
+    ],
+    templateUrl: './generate.component.html',
+    styleUrl: './generate.component.scss'
 })
 export class GenerateComponent {
 

@@ -5,11 +5,10 @@ import { Language } from '../global/language';
 import { TwoGithubService } from '../shared/services/two-github.service';
 
 @Component({
-  selector: 'app-main',
-  standalone: true,
-  imports: [MarqueeComponent],
-  templateUrl: './main.component.html',
-  styleUrl: './main.component.scss'
+    selector: 'app-main',
+    imports: [MarqueeComponent],
+    templateUrl: './main.component.html',
+    styleUrl: './main.component.scss'
 })
 export class MainComponent implements OnInit {
   name = "Angular " + VERSION.major;

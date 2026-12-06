@@ -4,11 +4,10 @@ import { Language } from './../../global/language';
 import { LanguageLaw } from '../../global/languageLaw';
 
 @Component({
-  selector: 'app-legal-notice',
-  standalone: true,
-  imports: [],
-  templateUrl: './legal-notice.component.html',
-  styleUrl: './legal-notice.component.scss',
+    selector: 'app-legal-notice',
+    imports: [],
+    templateUrl: './legal-notice.component.html',
+    styleUrl: './legal-notice.component.scss'
 })
 export class LegalNoticeComponent {
   public img = {

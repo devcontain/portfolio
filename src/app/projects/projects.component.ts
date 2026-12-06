@@ -5,11 +5,10 @@ import { Language } from '../global/language';
 import { ToggleScroll } from '../global/togglescroll';
 
 @Component({
-  selector: 'app-projects',
-  standalone: true,
-  imports: [ProjectCardComponent],
-  templateUrl: './projects.component.html',
-  styleUrl: './projects.component.scss'
+    selector: 'app-projects',
+    imports: [ProjectCardComponent],
+    templateUrl: './projects.component.html',
+    styleUrl: './projects.component.scss'
 })
 export class ProjectsComponent {
 
