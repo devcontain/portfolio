@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy, inject } from '@angular/core';
+import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Language } from '../../global/language';
 import { Subscription } from 'rxjs';
 
@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs';
   selector: 'app-marquee',
   standalone: true,
   templateUrl: './marquee.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './marquee.component.scss'
 })
 export class MarqueeComponent implements AfterViewInit, OnDestroy {

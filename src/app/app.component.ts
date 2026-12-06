@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterOutlet } from '@angular/router';
 import { FooterComponent } from './shared/footer/footer/footer.component';
@@ -14,6 +14,7 @@ import { TwoGithubComponent } from './shared/two-github/two-github.component';
     TwoGithubComponent
 ],
     templateUrl: './app.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './app.component.scss'
 })
 export class AppComponent {

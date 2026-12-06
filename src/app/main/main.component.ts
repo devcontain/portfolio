@@ -1,4 +1,4 @@
-import { Component, VERSION, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, VERSION, OnInit, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from "@angular/router";
 import { MarqueeComponent } from '../main/marquee/marquee.component';
 import { Language } from '../global/language';
@@ -8,6 +8,7 @@ import { TwoGithubService } from '../shared/services/two-github.service';
     selector: 'app-main',
     imports: [MarqueeComponent],
     templateUrl: './main.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './main.component.scss'
 })
 export class MainComponent implements OnInit {

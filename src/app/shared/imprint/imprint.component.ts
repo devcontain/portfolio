@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Language } from './../../global/language';
 import { LanguageLaw } from '../../global/languageLaw';
@@ -7,6 +7,7 @@ import { LanguageLaw } from '../../global/languageLaw';
     selector: 'app-imprint',
     imports: [],
     templateUrl: './imprint.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './imprint.component.scss'
 })
 export class ImprintComponent {

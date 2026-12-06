@@ -1,5 +1,5 @@
 
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Language } from '../global/language';
 
 
@@ -15,6 +15,7 @@ interface CardGeometry {
     selector: 'app-reevaluation',
     imports: [],
     templateUrl: './reevaluation.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './reevaluation.component.scss'
 })
 export class ReevaluationComponent {

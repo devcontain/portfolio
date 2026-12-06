@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, signal, computed, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, signal, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DevnextService } from '../shared/services/devnext.service';
 import { Language } from '../global/language';
 
@@ -13,6 +13,7 @@ interface GrowthPoint {
     selector: 'app-workflow',
     imports: [],
     templateUrl: './workflow.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './workflow.component.scss'
 })
 export class WorkflowComponent implements OnInit, OnDestroy {

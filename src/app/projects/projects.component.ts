@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ProjectCardComponent } from './project-card/project-card.component';
 import { ProjectCardsService } from '../global/project-cards.service';
 import { Language } from '../global/language';
@@ -8,6 +8,7 @@ import { ToggleScroll } from '../global/togglescroll';
     selector: 'app-projects',
     imports: [ProjectCardComponent],
     templateUrl: './projects.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './projects.component.scss'
 })
 export class ProjectsComponent {

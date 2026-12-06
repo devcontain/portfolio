@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MainComponent } from './../main/main.component';
 import { AboutComponent } from './../about/about.component';
 import { SkillsComponent } from './../skills/skills.component';
@@ -19,6 +19,7 @@ import { WorkflowComponent } from '../workflow/workflow.component';
         ContactComponent,
     ],
     templateUrl: './generate.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './generate.component.scss'
 })
 export class GenerateComponent {

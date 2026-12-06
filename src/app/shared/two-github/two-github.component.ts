@@ -1,10 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { TwoGithubService, HubType } from '../services/two-github.service';
 
 @Component({
     selector: 'app-two-github',
     imports: [],
     templateUrl: './two-github.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './two-github.component.scss'
 })
 export class TwoGithubComponent {

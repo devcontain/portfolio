@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ProjectCardsService } from '../../global/project-cards.service';
 import { Language } from '../../global/language';
 import { LanguageCards } from '../../global/languageCards';
@@ -11,6 +11,7 @@ type LinkKind = 'github' | 'live';
     selector: 'app-project-card',
     imports: [],
     templateUrl: './project-card.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './project-card.component.scss'
 })
 export class ProjectCardComponent implements OnInit {
