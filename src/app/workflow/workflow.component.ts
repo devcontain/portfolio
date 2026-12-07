@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, signal, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DevnextService } from '../shared/services/devnext.service';
-import { Language } from '../global/language';
-import { ToggleScroll } from '../global/togglescroll';
+import { Language } from '../shared/language/language';
+import { ScrollService } from '../shared/services/scroll.service';
 
 type GrowthMetric = 'hours' | 'commits' | 'sessions';
 
@@ -20,7 +20,7 @@ interface GrowthPoint {
 export class WorkflowComponent implements OnInit, OnDestroy {
 
   private readonly devnextService = inject(DevnextService);
-  private readonly scrollbarService = inject(ToggleScroll);
+  private readonly scrollbarService = inject(ScrollService);
   public readonly languageService = inject(Language);
 
   readonly serverOnline = this.devnextService.serverOnline;

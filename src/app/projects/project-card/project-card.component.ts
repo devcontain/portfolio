@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy, signal, computed } from '@angular/core';
-import { ProjectCardsService, ProjectId } from '../../global/project-cards.service';
-import { Language } from '../../global/language';
-import { LanguageCards } from '../../global/languageCards';
+import { ProjectCardsService, ProjectId } from '../../shared/services/project-cards.service';
+import { Language } from '../../shared/language/language';
+import { LanguageCards } from '../../shared/language/languageCards'; 
 import { TwoGithubService } from '../../shared/services/two-github.service';
 
 type LinkKind = 'github' | 'live';

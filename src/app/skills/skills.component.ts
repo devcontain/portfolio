@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { Language } from '../global/language';
-import { ToggleScroll } from '../global/togglescroll';
+import { Language } from '../shared/language/language';
+import { ScrollService } from '../shared/services/scroll.service';
 
 @Component({
   selector: 'app-skills',
@@ -13,7 +13,7 @@ export class SkillsComponent {
 
   constructor(
     public languageService: Language,
-    private scrollbarService: ToggleScroll
+    private scrollbarService: ScrollService
   ) { }
 
   get toggleValue(): string {

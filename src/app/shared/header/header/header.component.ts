@@ -1,8 +1,8 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from "@angular/router";
-import { Language } from '../../../global/language';
-import { ToggleScroll } from '../../../global/togglescroll';
+import { Language } from '../../language/language'; 
+import { ScrollService } from '../../../shared/services/scroll.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -18,7 +18,7 @@ export class HeaderComponent {
 
   constructor(
     private router: Router,
-    public scrollbarService: ToggleScroll
+    public scrollbarService: ScrollService
   ) { }
 
   /**

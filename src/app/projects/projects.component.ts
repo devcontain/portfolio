@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { ProjectCardComponent } from './project-card/project-card.component';
-import { ProjectCardsService, ProjectId } from '../global/project-cards.service';
-import { Language } from '../global/language';
-import { ToggleScroll } from '../global/togglescroll';
+import { ProjectCardsService, ProjectId } from '../shared/services/project-cards.service';
+import { Language } from '../shared/language/language';
+import { ScrollService } from '../shared/services/scroll.service';
 
 @Component({
   selector: 'app-projects',
@@ -26,7 +26,7 @@ export class ProjectsComponent {
   constructor(
     public cards: ProjectCardsService,
     public languageService: Language,
-    public scrollbarService: ToggleScroll
+    public scrollbarService: ScrollService
   ) { }
 
   /**

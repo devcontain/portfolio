@@ -1,6 +1,6 @@
 
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { Language } from '../global/language';
+import { Language } from '../shared/language/language';
 
 
 type Direction = 'left' | 'right';

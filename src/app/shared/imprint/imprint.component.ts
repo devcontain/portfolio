@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
-import { Language } from './../../global/language';
-import { LanguageLaw } from '../../global/languageLaw';
+import { Language } from '../language/language'; 
+import { LanguageLaw } from '../language/languageLaw'; 
 
 @Component({
     selector: 'app-imprint',

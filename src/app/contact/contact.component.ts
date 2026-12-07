@@ -1,7 +1,7 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule, NgForm, NgModel } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { Language } from '../global/language';
+import { Language } from '../shared/language/language';
 import { RouterLink } from '@angular/router';
 
 @Component({

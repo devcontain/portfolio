@@ -1,14 +1,14 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
-import { Language } from './../../global/language';
-import { LanguageLaw } from '../../global/languageLaw';
+import { Language } from '../language/language';
+import { LanguageLaw } from '../language/languageLaw';
 
 @Component({
-    selector: 'app-legal-notice',
-    imports: [],
-    templateUrl: './legal-notice.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './legal-notice.component.scss'
+  selector: 'app-legal-notice',
+  imports: [],
+  templateUrl: './legal-notice.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './legal-notice.component.scss'
 })
 export class LegalNoticeComponent {
   public img = {

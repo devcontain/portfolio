@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 @Injectable({
     providedIn: 'root',
 })
-export class ToggleScroll {
+export class ScrollService {
 
     public isChecked: boolean = false;
 

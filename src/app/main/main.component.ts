@@ -1,9 +1,9 @@
 import { Component, VERSION, OnInit, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from "@angular/router";
 import { MarqueeComponent } from '../main/marquee/marquee.component';
-import { Language } from '../global/language';
+import { Language } from '../shared/language/language';
 import { TwoGithubService } from '../shared/services/two-github.service';
-import { ToggleScroll } from '../global/togglescroll';
+import { ScrollService } from '../shared/services/scroll.service';
 
 @Component({
   selector: 'app-main',
@@ -35,7 +35,7 @@ export class MainComponent implements OnInit {
     private router: Router,
     public languageService: Language,
     public githubService: TwoGithubService,
-    private scrollbarService: ToggleScroll
+    private scrollbarService: ScrollService
   ) { }
 
   /**

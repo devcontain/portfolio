@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { Language } from '../../../global/language';
+import { Language } from '../../language/language'; 
 import { RouterLink, Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { TwoGithubService } from '../../services/two-github.service';
