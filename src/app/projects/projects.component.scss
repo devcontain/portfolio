@@ -1,16 +1,18 @@
-@use '../scss_global/global.style' as *;
 
 $psp: ">div.projects>div.single-project>div.place-single-project";
 
 .background-color {
-    background-color: $c-bg;
+    background-color: var(--c-bg);
     padding-top: 64px;
     padding-bottom: var(--section-padding-y);
 }
 
 section {
-    @include display(flex, space-between, center, row);
-    color: $c-fg;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+    color: var(--c-fg);
     gap: 48px;
     cursor: default;
 
@@ -29,14 +31,19 @@ section {
     }
 
     >div {
-        @include display(flex, center, null, column);
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
         width: 880px;
         max-width: 100%;
         min-width: 0;
         height: 100%;
 
         .portfolio-header {
-            @include display(flex, center, start, column);
+            display: flex;
+            justify-content: center;
+            align-items: start;
+            flex-direction: column;
             padding-bottom: 32px;
 
             h1 {
@@ -44,7 +51,7 @@ section {
                 font-family: var(--ff-fira);
                 font-size: var(--fs-section-heading);
                 line-height: var(--lh-heading);
-                color: $c-accent;
+                color: var(--c-accent);
                 overflow-wrap: anywhere;
             }
 
@@ -53,11 +60,12 @@ section {
                 font-family: var(--ff-karla);
                 font-size: var(--fs-section-subheading);
                 line-height: var(--lh-heading);
-                color: $c-accent;
+                color: var(--c-accent);
             }
 
             span {
-                @include position(null, null, auto, 456px);
+                height: auto;
+                width: 456px;
                 max-width: 100%;
                 padding-bottom: 0px;
                 font-family: var(--ff-karla);
@@ -71,13 +79,20 @@ section {
             min-width: 0;
 
             .single-project {
-                @include display(flex, center, center, column);
-                @include position(null, null, 109px, 100%);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                height: 109px;
+                width: 100%;
                 min-width: 0;
                 transition: background-color 0.3s ease, transform 0.3s ease;
 
                 .place-single-project {
-                    @include display(flex, space-between, center, row);
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    flex-direction: row;
                     width: 800px;
                     max-width: 100%;
                     min-width: 0;
@@ -100,7 +115,10 @@ section {
                     }
 
                     >div {
-                        @include display(flex, center, center, row);
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        flex-direction: row;
                         gap: 4px;
                         min-width: 0;
                     }
@@ -114,7 +132,10 @@ section {
                     }
 
                     .project-status {
-                        @include display(flex, center, center, row);
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        flex-direction: row;
                         min-width: 0;
 
                         span:last-child {
@@ -130,7 +151,7 @@ section {
                             &.working {
                                 width: 10px;
                                 height: 10px;
-                                background-color: $c-accent;
+                                background-color: var(--c-accent);
                                 box-shadow: 0 0 0 0 rgba(112, 224, 0, 0.5);
                                 animation: pulse 1.75s infinite;
                             }
@@ -138,12 +159,12 @@ section {
                             &.planned {
                                 width: 8px;
                                 height: 8px;
-                                border: 2px solid $c-accent;
+                                border: 2px solid var(--c-accent);
                                 background-color: transparent;
                             }
 
                             &.check {
-                                color: $c-accent;
+                                color: var(--c-accent);
                                 font-size: 16px;
                                 font-weight: 600;
                             }
@@ -152,7 +173,7 @@ section {
                 }
 
                 &:hover {
-                    background-color: rgba($c-accent, .32);
+                    background-color: rgba(61, 207, 182, .32);
                     cursor: pointer;
                 }
             }
@@ -189,13 +210,14 @@ section {
 }
 
 .short-line {
-    @include position(null, null, 25px, 1px);
-    background-color: $c-accent;
+    height: 25px;
+    width: 1px;
+    background-color: var(--c-accent);
 }
 
 .longe-line {
-    @include position(null, null, 1px);
-    background-color: $c-accent;
+    height: 1px;
+    background-color: var(--c-accent);
 }
 
 .project-pre-image {
@@ -212,14 +234,19 @@ img.back {
 }
 
 img.pre {
-    @include position(absolute, 1, 300px, 500px);
+    position: absolute;
+    z-index: 1;
+    height: 300px;
+    width: 500px;
     left: 0;
     top: 0;
     translate: 0 -50%;
 }
 
 img.back {
-    @include position(absolute, null, 300px, 500px);
+    position: absolute;
+    height: 300px;
+    width: 500px;
     left: 0;
     top: 0;
     translate: 0 -50%;
@@ -228,8 +255,13 @@ img.back {
 }
 
 .set-background {
-    @include display(flex, baseline, center, column);
-    @include position(relative, null, 100%, 100%);
+    display: flex;
+    justify-content: baseline;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    height: 100%;
+    width: 100%;
     animation: previewFadeIn .35s ease both;
 }
 
@@ -273,7 +305,7 @@ img.back {
     }
 }
 
-@include respond(1500px) {
+@media (max-width: 1500px) {
     section {
         justify-content: flex-start;
         gap: 0;
@@ -303,7 +335,7 @@ img.back {
     }
 }
 
-@include respond(850px) {
+@media (max-width: 850px) {
     section {
         >div {
             #{$psp} {
@@ -314,7 +346,7 @@ img.back {
     }
 }
 
-@include respond(490px) {
+@media (max-width: 490px) {
     section {
         padding-inline: 16px;
 

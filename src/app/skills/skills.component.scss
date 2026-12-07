@@ -1,10 +1,15 @@
-@use '../scss_global/global.style' as *;
 
 #skills {
-    @include display(flex, space-around, center, column);
-    @include position(relative, 2, auto, 100%);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+    height: auto;
+    width: 100%;
     height: 100%;
-    color: $c-fg;
+    color: var(--c-fg);
     cursor: default;
     text-align: justify;
     overflow: clip;
@@ -30,7 +35,7 @@
         position: absolute;
         inset: 0;
         z-index: 0;
-        background-color: rgba($c-bg, 0.85);
+        background-color: rgba(28, 28, 28, 0.85);
         pointer-events: none;
     }
 
@@ -45,13 +50,16 @@
 }
 
 .skill-set-container {
-    @include display(flex, center, baseline, column);
-    @include position(null, null, null, 536px);
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    flex-direction: column;
+    width: 536px;
     font-family: var(--ff-karla);
     font-size: var(--fs-body);
     line-height: var(--lh-body);
     border-radius: 30px;
-    border: 1px solid $c-accent;
+    border: 1px solid var(--c-accent);
     background-color: rgb(31, 46, 43);
     color: #fff;
     padding: 32px;
@@ -63,7 +71,7 @@
         line-height: var(--lh-heading);
         letter-spacing: -0.03em;
         text-align: left;
-        color: $c-accent;
+        color: var(--c-accent);
         overflow-wrap: anywhere;
     }
 
@@ -76,11 +84,17 @@
 }
 
 .header-pos {
-    @include display(flex, baseline, baseline, column);
+    display: flex;
+    justify-content: baseline;
+    align-items: baseline;
+    flex-direction: column;
 }
 
 .skill-pos {
-    @include display(flex, space-between, flex-start, row);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-direction: row;
     width: 100%;
     height: 706px;
 }
@@ -89,7 +103,7 @@ h3 {
     font-family: var(--ff-karla);
     font-size: var(--fs-section-subheading);
     line-height: var(--lh-heading);
-    color: $c-accent;
+    color: var(--c-accent);
     padding-bottom: 10px;
 }
 
@@ -104,39 +118,55 @@ h5 {
 }
 
 .green {
-    color: $c-accent;
+    color: var(--c-accent);
     padding-left: 14px;
 }
 
 .width {
-    @include display(flex, baseline, baseline, row);
+    display: flex;
+    justify-content: baseline;
+    align-items: baseline;
+    flex-direction: row;
     width: 100%;
 }
 
 img.icon {
-    @include position(null, 99, 32px, 32px);
+    z-index: 99;
+    height: 32px;
+    width: 32px;
 }
 
 .icon-container-pos {
-    @include display(flex, flex-end, center, column);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-direction: column;
     width: 632px;
     height: 100%;
 }
 
 .icons {
-    @include position(null, null, auto, 100%);
-    @include display(flex, start, center);
+    height: auto;
+    width: 100%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
     flex-wrap: wrap;
     gap: 72px;
 
     >div {
-        @include display(flex, center, center, column);
-        @include position(null, null, 116px, 104px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 116px;
+        width: 104px;
         position: relative;
         gap: 16px;
 
         >img {
-            @include position(null, null, 60px, 60px);
+            height: 60px;
+            width: 60px;
             transition: transform .25s ease, filter .95s ease;
         }
 
@@ -179,7 +209,7 @@ img.icon {
     section.background-color {
         display: flex;
         justify-content: center;
-        background-color: $c-bg;
+        background-color: var(--c-bg);
     }
 
     #skills {
@@ -194,15 +224,18 @@ img.icon {
     }
 }
 
-@include respond(1600px) {
+@media (max-width: 1600px) {
     .skill-pos {
-        @include display(flex, space-around, flex-start, column);
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start;
+        flex-direction: column;
         height: auto;
         gap: var(--section-content-gap);
     }
 
     .skill-set-container {
-        @include position($w: 636px);
+        width: 636px;
         gap: 60px;
     }
 
@@ -216,9 +249,9 @@ img.icon {
     }
 }
 
-@include respond(950px) {
+@media (max-width: 950px) {
     .skill-set-container {
-        @include position($w: 536px);
+        width: 536px;
         gap: 46px;
         height: auto;
     }
@@ -237,7 +270,7 @@ img.icon {
     }
 }
 
-@include respond(700px) {
+@media (max-width: 700px) {
     .skill-pos {
         flex-direction: column;
         justify-content: space-around;
@@ -245,12 +278,12 @@ img.icon {
     }
 
     .skill-set-container {
-        @include position($w: 436px);
+        width: 436px;
         gap: 32px;
     }
 
     .icons {
-        @include position($w: 512px);
+        width: 512px;
         gap: 28px;
 
         >div {
@@ -268,13 +301,13 @@ img.icon {
     }
 }
 
-@include respond(590px) {
+@media (max-width: 590px) {
     #skills {
         text-align: left;
     }
 
     .skill-set-container {
-        @include position($w: 386px);
+        width: 386px;
         gap: 32px;
     }
 
@@ -293,9 +326,9 @@ img.icon {
     }
 }
 
-@include respond(490px) {
+@media (max-width: 490px) {
     .skill-set-container {
-        @include position($w: 248px);
+        width: 248px;
         padding: 24px;
         gap: 32px;
     }
@@ -310,7 +343,7 @@ img.icon {
     }
 }
 
-@include respond(370px) {
+@media (max-width: 370px) {
     .icons>div .bubble {
         width: 170px;
         height: auto;

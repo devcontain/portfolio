@@ -1,37 +1,54 @@
-@use '../scss_global/global.style' as *;
 
 section.background-color {
-    @include display(flex, center, center, row);
-    background-color: $c-bg;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    background-color: var(--c-bg);
 }
 
 #aboutme {
-    @include display(flex, center, center, row);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
     min-height: 100%;
-    color: $c-fg;
+    color: var(--c-fg);
     cursor: default;
     padding-block: var(--section-padding-y);
-    background-color: $c-bg;
+    background-color: var(--c-bg);
 
     >div.placed {
-        @include display(flex, space-between, center, row);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-direction: row;
         width: 100%;
         height: 706px;
 
         .pictures {
-            @include display(flex, flex-start, flex-start, column);
+            display: flex;
+            justify-content: flex-start;
+            align-items: flex-start;
+            flex-direction: column;
             width: 616px;
             height: 100%;
 
             >img.front {
-                @include position(absolute, 2, 568px, 568px);
+                position: absolute;
+                z-index: 2;
+                height: 568px;
+                width: 568px;
                 border-radius: 30px;
                 margin-left: 48px;
                 object-fit: cover;
             }
 
             >img.behind {
-                @include position(absolute, 1, 568px, 568px);
+                position: absolute;
+                z-index: 1;
+                height: 568px;
+                width: 568px;
                 margin-top: 24px;
             }
         }
@@ -39,30 +56,39 @@ section.background-color {
 }
 
 .about-me-text {
-    @include display(flex, flex-end, flex-end, column);
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    flex-direction: column;
     width: 602px;
     height: 100%;
     text-align: justify;
 }
 
 h3 {
-    @include display(flex, flex-start, flex-start, column);
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
     width: 602px;
     font-family: var(--ff-karla);
     font-size: var(--fs-section-subheading);
     line-height: var(--lh-heading);
-    color: $c-accent;
+    color: var(--c-accent);
     padding-bottom: 10px;
 }
 
 .about-me-container {
-    @include display(flex, center, flex-start, column);
-    @include position(null, null, null, 536px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    width: 536px;
     font-family: var(--ff-karla);
     font-size: var(--fs-body);
     line-height: var(--lh-body);
     border-radius: 30px;
-    border: 1px solid $c-accent;
+    border: 1px solid var(--c-accent);
     background-color: rgb(31, 46, 43);
     color: #FFFFFF;
     padding: 32px;
@@ -72,16 +98,21 @@ h3 {
         font-size: var(--fs-section-heading);
         line-height: var(--lh-heading);
         letter-spacing: -0.03em;
-        color: $c-accent;
+        color: var(--c-accent);
     }
 
     >span {
-        @include display(flex, center, center, null);
+        display: flex;
+        justify-content: center;
+        align-items: center;
         padding-bottom: 24px;
     }
 
     >div {
-        @include display(flex, center, start, row);
+        display: flex;
+        justify-content: center;
+        align-items: start;
+        flex-direction: row;
         font-family: var(--ff-karla);
         font-size: var(--fs-body);
         color: #ffffffad;
@@ -95,7 +126,10 @@ h3 {
 }
 
 img.icon {
-    @include position(absolute, 99, 26px, 21px);
+    position: absolute;
+    z-index: 99;
+    height: 26px;
+    width: 21px;
     object-fit: contain;
 }
 
@@ -107,7 +141,7 @@ span.hover-text:hover {
     color: #ffffffed;
 }
 
-@include respond(1600px) {
+@media (max-width: 1600px) {
     #aboutme {
         >div.placed {
             flex-direction: column;
@@ -151,7 +185,7 @@ span.hover-text:hover {
     }
 }
 
-@include respond(950px) {
+@media (max-width: 950px) {
     #aboutme {
         >div.placed {
 
@@ -191,7 +225,7 @@ span.hover-text:hover {
     }
 }
 
-@include respond(700px) {
+@media (max-width: 700px) {
     #aboutme {
         >div.placed {
             align-items: center;
@@ -231,7 +265,7 @@ span.hover-text:hover {
     }
 }
 
-@include respond(590px) {
+@media (max-width: 590px) {
     #aboutme {
         >div.placed {
 
@@ -276,7 +310,7 @@ span.hover-text:hover {
     }
 }
 
-@include respond(490px) {
+@media (max-width: 490px) {
     #aboutme {
         >div.placed {
 

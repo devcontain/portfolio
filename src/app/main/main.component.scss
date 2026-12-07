@@ -1,26 +1,40 @@
-@use '../scss_global/global.style' as *;
 
 section.background-color {
-    @include display(flex, center, center, row);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
     background: linear-gradient(55.22deg, #1C1C1C 36.26%, #08463B 93.28%);
 }
 
 #banner {
-    @include display(flex, center, center, row);
-    @include position(relative, null, 100vh, 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    position: relative;
+    height: 100vh;
+    width: 100%;
     margin-inline: auto;
 }
 
 .headline {
-    @include display(flex, center, center, column);
-    @include position(null, null, 100%, 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
     top: 316px;
     left: 343px;
     gap: 12px;
 
     >div {
-        @include display(flex, center);
-        @include position(null, 6, 48px, 363px);
+        display: flex;
+        justify-content: center;
+        z-index: 6;
+        height: 48px;
+        width: 363px;
         gap: 48px;
     }
 }
@@ -30,38 +44,47 @@ h1 {
     font-size: var(--fs-hero);
     line-height: var(--lh-heading);
     letter-spacing: -0.02em;
-    color: $c-fg;
+    color: var(--c-fg);
 }
 
 h2 {
     font-family: var(--ff-fira);
     font-size: var(--fs-hero-subtitle);
     line-height: var(--lh-heading);
-    color: $c-fg;
+    color: var(--c-fg);
 }
 
 app-marquee {
-    @include display(flex, null, flex-end);
-    @include position(absolute, 5, 100%, 100%);
+    display: flex;
+    align-items: flex-end;
+    position: absolute;
+    z-index: 5;
+    height: 100%;
+    width: 100%;
     white-space: nowrap;
     overflow: hidden;
 }
 
 %icon-32 {
-    @include position(null, null, 32px, 32px);
+    height: 32px;
+    width: 32px;
     background-size: contain;
     background-repeat: no-repeat;
 }
 
 %badge {
-    @include display(flex, center, center);
-    border: 1px solid $c-accent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--c-accent);
     border-radius: 16px;
 }
 
 .arrow-box {
     @extend %badge;
-    @include position(absolute, null, 48px, 32px);
+    position: absolute;
+    height: 48px;
+    width: 32px;
     left: -16px;
     bottom: 264px;
 }
@@ -73,14 +96,22 @@ app-marquee {
 }
 
 .line-content {
-    @include display(flex, space, flex-end);
-    @include position(absolute, null, 100vh, 100%);
+    display: flex;
+    justify-content: space;
+    align-items: flex-end;
+    position: absolute;
+    height: 100vh;
+    width: 100%;
     inset: 0;
 }
 
 .line {
-    @include display(flex, space-between, flex-end);
-    @include position(relative, null, 100vh, 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    height: 100vh;
+    width: 100%;
 }
 
 .line-left-pos,
@@ -97,7 +128,7 @@ app-marquee {
     left: 0;
     height: 240px;
     width: 1px;
-    background-color: $c-accent;
+    background-color: var(--c-accent);
 }
 
 .line-right {
@@ -106,17 +137,21 @@ app-marquee {
     right: 0;
     height: 200px;
     width: 1px;
-    background-color: $c-accent;
+    background-color: var(--c-accent);
 }
 
 .git-pos {
-    @include display(flex, center, center);
-    @include position(absolute, 999999);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    z-index: 999999;
     right: -27px;
     bottom: 214px;
 
     >img:last-child {
-        @include position(null, null, 8px, 8px);
+        height: 8px;
+        width: 8px;
         visibility: hidden;
         margin-left: 4px;
     }
@@ -132,7 +167,8 @@ app-marquee {
 }
 
 .mail-pos {
-    @include position(absolute, 999999);
+    position: absolute;
+    z-index: 999999;
     right: 0;
     translate: 36% 0;
     bottom: 258px;
@@ -146,20 +182,23 @@ app-marquee {
         color: #fff;
 
         &:hover {
-            color: $c-accent;
+            color: var(--c-accent);
         }
     }
 }
 
 .mail-img-pos {
-    @include display(none, center, center);
+    display: none;
+    justify-content: center;
+    align-items: center;
     position: absolute;
     z-index: 999999;
     right: -27px;
     bottom: 252px;
 
     >img:last-child {
-        @include position(null, null, 8px, 8px);
+        height: 8px;
+        width: 8px;
         visibility: hidden;
         margin-left: 4px;
     }
@@ -186,7 +225,7 @@ app-marquee {
     }
 }
 
-@include respond(1400px) {
+@media (max-width: 1400px) {
     /*     .arrow-box {
         margin-left: 124px;
     } */
@@ -208,7 +247,7 @@ app-marquee {
     } */
 }
 
-@include respond(1100px) {
+@media (max-width: 1100px) {
     .mail-pos {
         display: none;
     }
@@ -218,7 +257,7 @@ app-marquee {
     }
 }
 
-@include respond(600px) {
+@media (max-width: 600px) {
     h1 {
         text-align: center;
     }
@@ -229,7 +268,7 @@ app-marquee {
     }
 }
 
-@include respond(515px) {
+@media (max-width: 515px) {
     .headline {
         padding-bottom: 200px;
     }

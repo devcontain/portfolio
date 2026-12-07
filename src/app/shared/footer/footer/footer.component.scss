@@ -1,32 +1,36 @@
-@use '../../../scss_global/global.style' as *;
 
 .background-color {
   display: flex;
   justify-content: center;
-  background: $c-bg;
+  background: var(--c-bg);
 }
 
 section {
-  @include display(flex, null, null, row);
-  @include position($h: 310px);
+  display: flex;
+  flex-direction: row;
+  height: 310px;
   position: relative;
-  background-color: $c-bg;
-  color: $c-fg;
+  background-color: var(--c-bg);
+  color: var(--c-fg);
 
   >div {
-    @include display(flex, space-between, flex-end, row);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-direction: row;
     width: 100%;
     padding-bottom: 32px;
-    background: $c-bg;
+    background: var(--c-bg);
 
     >span {
-      @include display(flex, flex-end);
-      @include position($p: absolute);
+      display: flex;
+      justify-content: flex-end;
+      position: absolute;
       left: 50%;
       top: 65%;
       translate: -50% 0;
       font-family: var(--ff-fira);
-      color: $c-accent;
+      color: var(--c-accent);
       white-space: nowrap;
     }
 
@@ -35,7 +39,10 @@ section {
     }
 
     >div.place-logo {
-      @include display(flex, flex-end, flex-start, column);
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      flex-direction: column;
       width: auto;
 
       >div.logos {
@@ -57,16 +64,22 @@ section {
     }
 
     >div.place-links {
-      @include display(flex, center, flex-end, column);
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      flex-direction: column;
       width: auto;
       gap: 10px;
 
       >div {
-        @include display(flex, center);
+        display: flex;
+        justify-content: center;
         gap: 6px;
 
         >a {
-          @include display(flex, flex-end, center);
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
           text-decoration: none;
           min-width: 130px;
           color: #fff;
@@ -76,14 +89,15 @@ section {
           gap: 6px;
 
           >img.green-point {
-            @include position($h: 8px, $w: 8px);
+            height: 8px;
+            width: 8px;
             visibility: hidden;
             flex-shrink: 0;
           }
         }
 
         >a:hover {
-          color: $c-accent;
+          color: var(--c-accent);
           cursor: pointer;
         }
 
@@ -103,13 +117,16 @@ span:hover img {
   visibility: hidden;
 }
 
-@include respond(720px) {
+@media (max-width: 720px) {
   section {
     height: auto;
     min-height: 388px;
 
     >div {
-      @include display(flex, space-between, flex-end, row);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-direction: row;
       padding-bottom: 112px;
 
       >span {
@@ -122,7 +139,7 @@ span:hover img {
   }
 }
 
-@include respond(500px) {
+@media (max-width: 500px) {
   section {
     >div {
       padding-bottom: 170px;

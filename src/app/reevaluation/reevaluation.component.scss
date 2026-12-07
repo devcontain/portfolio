@@ -1,18 +1,23 @@
-@use '../scss_global/global.style' as *;
 
 section {
-    @include display(flex, center, center, column);
-    background-color: $c-bg;
-    color: $c-fg;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: var(--c-bg);
+    color: var(--c-fg);
     padding-block: var(--section-padding-y);
 
     >div {
-        @include display(flex, center, center, column);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
         width: 100%;
         overflow: hidden;
 
         >h1 {
-            color: $c-accent;
+            color: var(--c-accent);
             font-family: var(--ff-fira);
             font-size: 32px;
             text-align: center;
@@ -61,7 +66,10 @@ img.quotes {
 }
 
 .single-comment-field {
-    @include display(flex, center, center, column);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
     position: absolute;
     top: 50%;
     left: var(--from-x);
@@ -69,7 +77,7 @@ img.quotes {
     height: var(--from-height);
     translate: 0 -50%;
     box-sizing: border-box;
-    border: 1px solid $c-accent;
+    border: 1px solid var(--c-accent);
     background-color: #2b3a37;
     border-radius: 16px;
     font-family: var(--ff-fira);
@@ -77,7 +85,10 @@ img.quotes {
     user-select: none;
 
     >span {
-        @include display(flex, center, center, column);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
         width: 90%;
         gap: 48px;
         text-align: center;
@@ -116,14 +127,17 @@ img.quotes {
     pointer-events: none;
 
     background: linear-gradient(to right,
-            $c-bg var(--section-edge),
-            rgba($c-bg, 0) calc(var(--section-edge) + var(--shadow-transition)),
-            rgba($c-bg, 0) calc(100% - var(--section-edge) - var(--shadow-transition)),
-            $c-bg calc(100% - var(--section-edge)));
+            var(--c-bg) var(--section-edge),
+            rgba(28, 28, 28, 0) calc(var(--section-edge) + var(--shadow-transition)),
+            rgba(28, 28, 28, 0) calc(100% - var(--section-edge) - var(--shadow-transition)),
+            var(--c-bg) calc(100% - var(--section-edge)));
 }
 
 .place-name {
-    @include display(flex, center, center, row);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
     width: 100%;
     min-height: 32px;
     gap: 16px;
@@ -133,11 +147,13 @@ img.quotes {
     height: 1px;
     width: 200px;
     flex-shrink: 1;
-    background-color: $c-accent;
+    background-color: var(--c-accent);
 }
 
 .place-arrows {
-    @include display(flex, center, center);
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
     margin-top: 32px;
     padding-top: 32px;
@@ -186,7 +202,9 @@ img.quotes {
 }
 
 .point-slider {
-    @include display(flex, center, center);
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 12px;
     height: 12px;
     margin: 5px;
@@ -202,7 +220,7 @@ img.quotes {
     touch-action: pan-y;
 }
 
-@include respond(800px) {
+@media (max-width: 800px) {
     .comment-field {
         --card-center-width: 500px;
         --card-side-width: 500px;
@@ -211,7 +229,7 @@ img.quotes {
     }
 }
 
-@include respond(715px) {
+@media (max-width: 715px) {
     .comment-field {
         --card-center-width: 400px;
         --card-side-width: 400px;
@@ -224,13 +242,13 @@ img.quotes {
     }
 }
 
-@include respond(550px) {
+@media (max-width: 550px) {
     .box-shadow {
         display: none;
     }
 }
 
-@include respond(480px) {
+@media (max-width: 480px) {
     .comment-field {
         --card-center-width: min(284px, calc(100% - 36px));
         --card-side-width: var(--card-center-width);

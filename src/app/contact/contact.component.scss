@@ -1,20 +1,27 @@
-@use '../scss_global/global.style' as *;
 
 section.background-color {
-    @include display(flex, center, center, row);
-    background-color: $c-bg;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    background-color: var(--c-bg);
 }
 
 #contact {
-    @include display(flex, space-between, center);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-inline: auto;
     column-gap: 48px;
-    color: $c-fg;
-    background-color: $c-bg;
+    color: var(--c-fg);
+    background-color: var(--c-bg);
     padding-block: var(--section-padding-y);
 
     >div.contact-me {
-        @include display(flex, start, start, column);
+        display: flex;
+        justify-content: start;
+        align-items: start;
+        flex-direction: column;
         height: 857.95px;
         overflow-x: hidden;
         min-width: 0;
@@ -31,7 +38,7 @@ section.background-color {
             font-size: var(--fs-section-heading);
             line-height: var(--lh-heading);
             letter-spacing: -.03em;
-            color: $c-accent;
+            color: var(--c-accent);
             padding-top: 16px;
             overflow-wrap: anywhere;
         }
@@ -40,7 +47,7 @@ section.background-color {
             font-family: var(--ff-karla);
             font-size: var(--fs-section-subheading);
             line-height: var(--lh-heading);
-            color: $c-accent;
+            color: var(--c-accent);
             padding-bottom: 32px;
         }
 
@@ -60,7 +67,7 @@ section.background-color {
         }
 
         >div span.farbcode-green {
-            color: $c-accent;
+            color: var(--c-accent);
             padding-left: 6px;
         }
     }
@@ -77,13 +84,13 @@ section.background-color {
                 font-family: var(--ff-fira);
                 font-size: var(--fs-section-subheading);
                 line-height: var(--lh-heading);
-                color: $c-accent;
+                color: var(--c-accent);
                 padding-bottom: 32px;
             }
 
             >div.longe-line {
                 height: 1px;
-                background-color: $c-accent;
+                background-color: var(--c-accent);
                 width: 100%;
                 transition: opacity .2s ease-in-out;
             }
@@ -96,7 +103,10 @@ section.background-color {
             }
 
             >div.con-information-pos {
-                @include display(flex, center, flex-start, column);
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+                flex-direction: column;
                 padding: 32px;
                 height: 100%;
             }
@@ -133,23 +143,29 @@ input {
 }
 
 .con-police-pos {
-    @include display(flex, center, start, column);
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    flex-direction: column;
     font-family: var(--ff-karla);
     font-size: var(--fs-secondary);
     line-height: var(--lh-body);
     padding-top: 48px;
-    @include position(null, null, 75px);
+    height: 75px;
     cursor: default;
 
     >div {
-        @include display(flex, center, center, row);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: row;
 
         >span {
             overflow-wrap: anywhere;
             cursor: default;
 
             >a {
-                color: $c-accent;
+                color: var(--c-accent);
                 padding: 0 6px;
                 text-decoration: none;
 
@@ -187,14 +203,15 @@ input {
 }
 
 .con-button-pos {
-    @include display(flex, center);
+    display: flex;
+    justify-content: center;
     margin-top: 32px;
     padding-bottom: 32px;
 }
 
 .validation-message {
     font-family: var(--ff-karla);
-    color: $c-error;
+    color: var(--c-error);
     animation: fadeInUp 200ms ease-out both;
 }
 
@@ -211,24 +228,26 @@ textarea {
     font-family: var(--ff-karla);
     font-size: var(--fs-body);
     line-height: var(--lh-body);
-    color: $c-accent;
-    background-color: $c-bg;
+    color: var(--c-accent);
+    background-color: var(--c-bg);
     border: none;
     outline: none;
 }
 
 input {
-    @include position(null, null, 32px, 100%);
+    height: 32px;
+    width: 100%;
     box-sizing: border-box;
 }
 
 ::placeholder {
     font: inherit;
-    color: $c-accent;
+    color: var(--c-accent);
 }
 
 textarea {
-    @include position(null, null, 100%, 100%);
+    height: 100%;
+    width: 100%;
     resize: none;
     overflow: hidden;
     min-block-size: 3.5rlh;
@@ -260,8 +279,8 @@ textarea {
     left: 0;
     height: 18px;
     width: 18px;
-    background-color: $c-bg;
-    border: 2px solid $c-accent;
+    background-color: var(--c-bg);
+    border: 2px solid var(--c-accent);
     border-radius: 3px;
 
     &:after {
@@ -280,7 +299,7 @@ textarea {
     top: 3px;
     width: 3px;
     height: 8px;
-    border: solid $c-accent;
+    border: solid var(--c-accent);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
 }
@@ -309,7 +328,7 @@ textarea {
     animation: overlayFade 220ms ease-out both;
 
     >span {
-        color: $c-accent;
+        color: var(--c-accent);
         font-family: var(--ff-fira);
         font-size: var(--fs-section-heading);
         line-height: var(--lh-heading);
@@ -359,7 +378,7 @@ textarea {
     }
 }
 
-@include respond(1600px) {
+@media (max-width: 1600px) {
     #contact {
         height: auto;
         justify-content: space-between;
@@ -383,7 +402,7 @@ textarea {
     }
 }
 
-@include respond(590px) {
+@media (max-width: 590px) {
     #contact {
 
         >div.contact-me {
@@ -438,7 +457,7 @@ textarea {
     }
 }
 
-@include respond(520px) {
+@media (max-width: 520px) {
     #contact>div.form-contain {
         >form>div.con-information-pos {
             padding: 20px 16px;
@@ -446,7 +465,7 @@ textarea {
     }
 }
 
-@include respond(490px) {
+@media (max-width: 490px) {
     #contact {
         width: 100%;
         box-sizing: border-box;
@@ -458,7 +477,7 @@ textarea {
     }
 }
 
-@include respond(430px) {
+@media (max-width: 430px) {
     #contact>div.contact-me {
         >div {
             flex-direction: column;
@@ -470,7 +489,7 @@ textarea {
     }
 }
 
-@include respond(350px) {
+@media (max-width: 350px) {
     #contact {
         >div.form-contain {
             >form {

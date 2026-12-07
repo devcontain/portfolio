@@ -1,31 +1,47 @@
-@use '../../../scss_global/global.style' as *;
 
 section {
-    @include display(flex, center, center, row);
-    @include position(absolute, null, 98px, 100%);
-    color: $c-fg;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    position: absolute;
+    height: 98px;
+    width: 100%;
+    color: var(--c-fg);
     background: linear-gradient(0deg,
             rgba(0, 0, 0, 0) 13.56%,
             rgba(0, 0, 0, 0.6) 84.01%);
 
     >div.contentmax {
-        @include display(flex, space-between, center, row);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-direction: row;
 
         >div.menu {
-            @include display(flex, start, center, row);
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            flex-direction: row;
             z-index: 99;
             gap: 24px;
 
             nav {
-                @include display(flex, start, center, row);
+                display: flex;
+                justify-content: start;
+                align-items: center;
+                flex-direction: row;
                 width: 100%;
                 gap: 28px;
 
                 >a {
-                    @include display(flex, center, center, column);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    flex-direction: column;
                     font-family: var(--ff-fira);
                     font-size: 20px;
-                    color: $c-fg;
+                    color: var(--c-fg);
                     text-decoration: none;
                     margin-top: 6px;
                     white-space: nowrap;
@@ -36,7 +52,7 @@ section {
 
                     &:hover {
                         cursor: pointer;
-                        color: $c-accent;
+                        color: var(--c-accent);
 
                         img {
                             visibility: visible;
@@ -47,16 +63,24 @@ section {
         }
 
         >div.second {
-            @include display(flex, end, center, row);
+            display: flex;
+            justify-content: end;
+            align-items: center;
+            flex-direction: row;
             z-index: 100;
         }
     }
 }
 
 .background {
-    @include display(flex, center, center, row);
-    @include position(null, 1, 29px, 76px);
-    border: 1px solid $c-accent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    z-index: 1;
+    height: 29px;
+    width: 76px;
+    border: 1px solid var(--c-accent);
     border-radius: 22px;
 
     &:hover {
@@ -78,16 +102,18 @@ input[type="radio"].toggle {
 
     &+label {
         cursor: pointer;
-        color: rgba($c-accent, 0.5);
+        color: rgba(61, 207, 182, 0.5);
 
         &:hover {
             background: none;
-            color: $c-accent;
+            color: var(--c-accent);
         }
 
         &:after {
-            @include position(absolute, -1, 28px);
-            background: $c-accent;
+            position: absolute;
+            z-index: -1;
+            height: 28px;
+            background: var(--c-accent);
             border-radius: 18px;
             content: "";
             transition: left 200ms cubic-bezier(0.77, 0, 0.175, 1);
@@ -123,14 +149,19 @@ input[type="radio"].toggle {
 }
 
 .toggle_button {
-    @include display(none, space-between, null, column);
-    @include position(relative, 9999, 23px, 30px);
+    display: none;
+    justify-content: space-between;
+    flex-direction: column;
+    position: relative;
+    z-index: 9999;
+    height: 23px;
+    width: 30px;
 
     &:hover {
         cursor: pointer;
 
         .bar {
-            background-color: $c-accent;
+            background-color: var(--c-accent);
         }
     }
 }
@@ -152,7 +183,7 @@ nav {
 
 /* RESPONSIVE */
 
-@include respond(1000px) {
+@media (max-width: 1000px) {
 
     #toggle_button:checked~.menu {
         display: flex;
@@ -164,16 +195,28 @@ nav {
 
     section {
         >div.contentmax {
-            @include display(flex, space-between, center, row-reverse);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-direction: row-reverse;
 
             >div.menu {
-                @include display(none, center, center, row);
-                @include position(fixed, 9999999999, auto, auto);
+                display: none;
+                justify-content: center;
+                align-items: center;
+                flex-direction: row;
+                position: fixed;
+                z-index: 9999999999;
+                height: auto;
+                width: auto;
                 inset: 0;
                 background-color: rgba(6, 21, 19, 0.76);
 
                 nav {
-                    @include display(flex, center, center, column);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    flex-direction: column;
                     height: min-content;
                     width: 300px;
                     max-width: calc(100% - 2 * var(--section-padding-x));
@@ -182,10 +225,10 @@ nav {
                     right: var(--section-padding-x);
                     padding: 24px 0;
                     background: linear-gradient(55.22deg,
-                            $c-bg 36.26%,
+                            var(--c-bg) 36.26%,
                             #08463B 93.28%);
                     border-radius: 30px;
-                    border: 1px solid $c-accent;
+                    border: 1px solid var(--c-accent);
                     box-sizing: border-box;
                 }
             }
