@@ -111,7 +111,7 @@ export class WorkflowComponent implements OnInit, OnDestroy {
     const startIndex = Math.max(
       0,
       cumulative.length - period,
-      historicalTotal === 0 ? firstActivity : 0
+      firstActivity
     );
 
     const visible = cumulative.slice(startIndex);
