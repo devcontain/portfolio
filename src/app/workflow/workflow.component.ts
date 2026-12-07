@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, signal, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DevnextService } from '../shared/services/devnext.service';
 import { Language } from '../global/language';
+import { ToggleScroll } from '../global/togglescroll';
 
 type GrowthMetric = 'hours' | 'commits' | 'sessions';
 
@@ -10,15 +11,16 @@ interface GrowthPoint {
 }
 
 @Component({
-    selector: 'app-workflow',
-    imports: [],
-    templateUrl: './workflow.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './workflow.component.scss'
+  selector: 'app-workflow',
+  imports: [],
+  templateUrl: './workflow.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './workflow.component.scss'
 })
 export class WorkflowComponent implements OnInit, OnDestroy {
 
   private readonly devnextService = inject(DevnextService);
+  private readonly scrollbarService = inject(ToggleScroll);
   public readonly languageService = inject(Language);
 
   readonly serverOnline = this.devnextService.serverOnline;
@@ -294,15 +296,6 @@ export class WorkflowComponent implements OnInit, OnDestroy {
    * @param id - ID of the target element.
    */
   scrollToId(id: string): void {
-    const sliderElement = document.getElementById(id);
-
-    if (sliderElement) {
-      const offsetTop = sliderElement.offsetTop;
-
-      window.scrollTo({
-        top: offsetTop,
-        behavior: 'smooth'
-      });
-    }
+    this.scrollbarService.scrollToIdNative(id);
   }
 }

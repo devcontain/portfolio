@@ -62,8 +62,7 @@ export class ProjectsComponent {
    * ('Join' | 'ElPolloLoco' | 'Glueck' | 'Devnext' | 'DeVault')
    */
   selectProject(projectId: ProjectId): void {
-    const html = document.documentElement;
-    html.classList.add('no-scroll');
+    this.scrollbarService.lockScroll('project-card');
 
     this.cards.selectProject(projectId);
     this.cards.toggleModal();

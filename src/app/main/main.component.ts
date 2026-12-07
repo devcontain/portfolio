@@ -3,13 +3,14 @@ import { Router } from "@angular/router";
 import { MarqueeComponent } from '../main/marquee/marquee.component';
 import { Language } from '../global/language';
 import { TwoGithubService } from '../shared/services/two-github.service';
+import { ToggleScroll } from '../global/togglescroll';
 
 @Component({
-    selector: 'app-main',
-    imports: [MarqueeComponent],
-    templateUrl: './main.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './main.component.scss'
+  selector: 'app-main',
+  imports: [MarqueeComponent],
+  templateUrl: './main.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './main.component.scss'
 })
 export class MainComponent implements OnInit {
   name = "Angular " + VERSION.major;
@@ -33,7 +34,8 @@ export class MainComponent implements OnInit {
   constructor(
     private router: Router,
     public languageService: Language,
-    public githubService: TwoGithubService
+    public githubService: TwoGithubService,
+    private scrollbarService: ToggleScroll
   ) { }
 
   /**
@@ -57,48 +59,7 @@ export class MainComponent implements OnInit {
    * @returns {void}
    */
   public scrollToId(id: string, duration = 800): void {
-    const target = document.getElementById(id);
-    if (!target) return;
-
-    const { start, distance } = this.scrollMetrics(target);
-    this.rafTween(duration, t => {
-      window.scrollTo(0, start + distance * this.easeInOut(t));
-    });
-  }
-
-  /**
-   * Compute current scroll position and distance to a target element
-   * @param {HTMLElement} el - element to measure
-   * @returns {{start: number, distance: number}} current scrollY and delta to element
-   */
-  private scrollMetrics(el: HTMLElement): { start: number; distance: number } {
-    const start = window.pageYOffset;
-    const end = el.getBoundingClientRect().top + start;
-    return { start, distance: end - start };
-  }
-
-  /**
-   * Quadratic ease-in-out mapping (0..1 -> 0..1)
-   * @param {number} t - normalized time in [0,1]
-   * @returns {number} eased value in [0,1]
-   */
-  private easeInOut(t: number): number {
-    return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
-  }
-
-  /**
-   * requestAnimationFrame tween helper running for a fixed duration
-   * @param {number} duration - duration in ms
-   * @param {(t: number) => void} frame - callback receiving progress (0..1)
-   */
-  private rafTween(duration: number, frame: (t: number) => void): void {
-    const t0 = performance.now();
-    const step = (now: number) => {
-      const t = Math.min((now - t0) / duration, 1);
-      frame(t);
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    this.scrollbarService.scrollToId(id, duration);
   }
 
   /**

@@ -6,11 +6,11 @@ import { ToggleScroll } from '../../../global/togglescroll';
 import { CommonModule } from '@angular/common';
 
 @Component({
-    selector: 'app-header',
-    imports: [FormsModule, CommonModule],
-    templateUrl: './header.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: './header.component.scss'
+  selector: 'app-header',
+  imports: [FormsModule, CommonModule],
+  templateUrl: './header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
 
@@ -39,64 +39,7 @@ export class HeaderComponent {
    * @returns {void}
    */
   public scrollToId(id: string, duration = 800): void {
-    if (this.tryScroll(id, duration)) return;
-
-    this.router.navigate(['/']).then(() =>
-      setTimeout(() => this.tryScroll(id, duration), 0)
-    );
-  }
-
-  /**
-   * Attempt to smoothly scroll to an element by ID
-   * @param {string} id - target element ID
-   * @param {number} duration - animation duration in milliseconds
-   * @returns {boolean} true if the element was found and scrolling started, false otherwise
-   */
-  private tryScroll(id: string, duration: number): boolean {
-    const el = document.getElementById(id);
-    if (!el) return false;
-
-    const { start, distance } = this.scrollMetrics(el);
-    this.rafTween(duration, t => window.scrollTo(0, start + distance * this.easeInOut(t)));
-    return true;
-  }
-
-  private scrollMetrics(el: HTMLElement): { start: number; distance: number } {
-    const start = window.pageYOffset;
-    const rect = el.getBoundingClientRect();
-
-    let end = rect.top + start;
-
-    if (el.id === 'workflow') {
-      end += (rect.height - window.innerHeight) / 2;
-    }
-
-    return { start, distance: end - start };
-  }
-
-  /**
-   * Calculate scroll metrics for a target element
-   * @param {HTMLElement} el - element to measure position of
-   * @returns {{start: number, distance: number}} start offset and distance to target element
-   */
-  private easeInOut(t: number): number {
-    return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
-  }
-
-  /**
-   * Run a requestAnimationFrame loop for a given duration and call a frame callback
-   * @param {number} duration - animation duration in milliseconds
-   * @param {(t: number) => void} frame - callback executed on each frame with progress (0..1)
-   * @returns {void}
-   */
-  private rafTween(duration: number, frame: (t: number) => void): void {
-    const t0 = performance.now();
-    const step = (now: number) => {
-      const t = Math.min((now - t0) / duration, 1);
-      frame(t);
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    this.scrollbarService.scrollToId(id, duration, true, true);
   }
 
   /**

@@ -153,7 +153,7 @@ export class Language {
 
     public contacttxtenglish = {
         headeroverbox: 'Contact',
-        headbefore: 'Building',
+        headbefore: 'Let’s work',
         headafter: 'together',
         underhead: 'Technical experience meets software development.',
         descriptbefore: 'My goal is to bring my technical background into software development, take responsibility and build sustainable solutions as part of a team. I value knowledge sharing, clear communication and continuous learning.',
@@ -182,8 +182,8 @@ export class Language {
 
     public contacttxtgerman = {
         headeroverbox: 'Kontakt',
-        headbefore: 'Gemeinsam',
-        headafter: 'weiterentwickeln',
+        headbefore: 'Lass uns',
+        headafter: 'loslegen',
         underhead: 'Technisches Verständnis trifft Softwareentwicklung.',
         descriptbefore: 'Mein Ziel ist es, meine technische Berufserfahrung langfristig in die Softwareentwicklung einzubringen, Verantwortung zu übernehmen und gemeinsam mit einem Team nachhaltige Lösungen zu entwickeln. Dabei sind mir fachlicher Austausch, klare Kommunikation und kontinuierliches Lernen besonders wichtig.',
         question: 'Sie suchen technische Verstärkung?',
