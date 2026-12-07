@@ -1,4 +1,3 @@
-
 #skills {
     display: flex;
     justify-content: space-around;
@@ -340,6 +339,21 @@ img.icon {
 
     .icon-container-pos {
         width: 380px;
+    }
+
+    .skill-pos {
+        padding-inline: 16px;
+    }
+
+    .responsive-pos {
+        width: 100%;
+    }
+
+    .skill-set-container {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 24px;
+        gap: 32px;
     }
 }
 
