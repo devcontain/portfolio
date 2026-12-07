@@ -23,9 +23,9 @@
     width: 100%;
     max-width: 900px;
     max-height: calc(100dvh - 32px);
-    overflow-y: auto;
-    overflow-x: hidden;
-    overscroll-behavior: contain;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
     padding: 64px;
     box-sizing: border-box;
 
@@ -42,6 +42,16 @@
     color: var(--c-fg);
 
     animation: cardPop 240ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.card-content {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding-right: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-accent) transparent;
 }
 
 .close {
@@ -205,5 +215,16 @@
 
     .closes-wrap {
         transform: translateY(0px);
+    }
+}
+
+@media (max-height: 790px) {
+    .closes-wrap {
+        margin-bottom: -40px;
+        transform: none;
+    }
+
+    .github-header h2 {
+        padding-right: 40px;
     }
 }
