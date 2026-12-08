@@ -45,11 +45,11 @@
 }
 
 .card-content {
+    padding: 14px;
     min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
-    padding-right: 8px;
     scrollbar-width: thin;
     scrollbar-color: var(--c-accent) transparent;
 }
